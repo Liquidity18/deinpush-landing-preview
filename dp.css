@@ -24,6 +24,10 @@ h2{font-weight:900;font-size:36px;line-height:1.1;margin-top:8px}
 /* Primär-Button wie „Instagram Follower kaufen“ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 20px;border-radius:10px;background:var(--brand-blue);color:#fff;font:700 15px/1 Figtree;border:0;cursor:pointer;box-shadow:0 2px 4px rgba(0,16,75,.2);transition:background-color .2s}
 .btn:hover{background:var(--brand-blue-dark)}
+.btn.cta{position:relative;overflow:hidden;min-width:350px;min-height:58px;font-size:17px}
+.btn.cta::before{content:"";position:absolute;left:-30px;top:0;bottom:0;width:150px;background:linear-gradient(90deg,rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-22deg);transition:left .5s}
+.btn.cta:hover::before{left:-10px}
+.btn.cta>*{position:relative}
 .btn.sm{min-height:44px;padding:0 18px}
 .btn.ghost{background:#fff;color:var(--brand-navy);border:1px solid var(--line);box-shadow:none}
 .btn.white{background:#fff;color:var(--brand-blue)}
@@ -44,15 +48,17 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 header .bar{max-width:1380px;margin:0 auto;height:72px;padding:0 30px;display:flex;align-items:center;justify-content:space-between}
 header .logo img{height:39px;width:auto}
 header nav{display:flex;align-items:center;gap:28px}
-header nav a{display:inline-flex;align-items:center;gap:4px;font:800 16px/1 Figtree;color:var(--brand-navy);white-space:nowrap}
+header nav a{display:inline-flex;align-items:center;gap:4px;font:600 17px/1 Figtree;color:var(--brand-navy);white-space:nowrap}
 header nav a:hover,header .kt:hover{color:var(--brand-blue)}
-header .right{display:flex;align-items:center;gap:20px}
-header .kt{display:inline-flex;align-items:center;gap:8px;font:800 16px/1 Figtree;color:var(--brand-navy)}
+header .right{display:flex;align-items:center;gap:24px}
+header .right .dv{width:1px;height:40px;background:var(--line)}
+header{border-bottom:1px solid var(--line)}
+header .kt{display:inline-flex;align-items:center;gap:8px;font:600 17px/1 Figtree;color:var(--brand-navy)}
 
 /* hero – Hintergrund von dein-push.de */
 .hero{overflow:hidden;background:#fff}
-.hero .bgi{position:absolute;inset:0;z-index:0;background:url(https://dein-push.de/img/adhero/hero-bg.webp) top center no-repeat;pointer-events:none}
-.hero .fade{position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to bottom,transparent,#fff);z-index:0;pointer-events:none}
+.hero .bgi{position:absolute;inset:0;z-index:0;background:#F9FAFB url(hero-bg.webp) top center/max(1920px,100%) auto no-repeat;pointer-events:none}
+.hero .fade{position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to bottom,rgba(249,250,251,0),#fff);z-index:0;pointer-events:none}
 .hero .in{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:40px 16px;text-align:center;display:flex;flex-direction:column;align-items:center}
 @media(min-width:768px){.hero .in{padding:64px 30px}}
 .badge-top{display:inline-flex;align-items:center;gap:8px;border-radius:10px;background:#fff;padding:8px 12px;font:700 13px/19.5px Figtree;color:var(--brand-link);box-shadow:0 2px 8px rgba(0,16,75,.12),0 0 0 1px #DDE5F4}
