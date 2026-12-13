@@ -7,6 +7,11 @@
 <link rel="stylesheet" href="dp.css">
 </head>
 <body>
+<div class="xbar"><div class="bgd"></div><div class="in">
+ <span class="t"><em>🎄</em>Merry Christmas-Special!</span>
+ <span class="m"><span class="long">Mit dem Code</span><span class="code">XMAS20</span><span class="long">– 20% Rabatt auf alles ab 25 € Bestellwert.</span><span class="short">20% Rabatt ab 25 €!</span></span>
+ <div class="cdn" id="xcd"><div><b class="d">13</b><span>Tage</span></div><i></i><div><b class="h">7</b><span>Std</span></div><i></i><div><b class="mi">43</b><span>Min</span></div></div>
+</div></div>
 <header>
  <div class="bar">
   <a class="logo" href="#"><img src="deinpush-logo.svg" alt="DeinPush" width="175" height="40"></a>
@@ -304,6 +309,9 @@ $('#footPl').innerHTML=TABS.map(p=>`<span><img src="${PF[p]}-a.svg" alt="">${p}<
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Countdown Announcement-Leiste */
+(function(){const end=new Date('2026-12-26T23:59:59+01:00').getTime();const el=document.getElementById('xcd');if(!el)return;const up=()=>{let t=Math.max(0,end-Date.now())/1000;el.querySelector('.d').textContent=Math.floor(t/86400);el.querySelector('.h').textContent=Math.floor(t%86400/3600);el.querySelector('.mi').textContent=Math.floor(t%3600/60)};up();setInterval(up,30000)})();
 </script>
 </body>
 </html>

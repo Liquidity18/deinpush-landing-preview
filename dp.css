@@ -276,3 +276,19 @@ footer .bot a:hover{color:var(--brand-blue)}
  header .bar{padding:0 16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Announcement-Leiste – wie aktuell auf dein-push.de */
+.xbar{position:relative;isolation:isolate;overflow:hidden;background:#204D35;color:#fff}
+.xbar .bgd{position:absolute;inset:0;background:url(https://dein-push.de/img/weihnachten/leiste-gruen.webp) center/cover no-repeat;pointer-events:none}
+.xbar .in{position:relative;z-index:1;max-width:1320px;margin:0 auto;min-height:56px;height:56px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 32px}
+.xbar .t{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:700 18px/20px Figtree}
+.xbar .t em{font-style:normal;font-size:20px;line-height:1}
+.xbar .m{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:500 16px/1 Figtree}
+.xbar .code{display:inline-flex;align-items:center;font:700 16px/18px Figtree;color:#fff;background:#F09636;border-radius:50px;padding:2px 8px 1px;border:0;height:auto;letter-spacing:0;cursor:default}
+.xbar .cdn{display:flex;align-items:stretch;flex-shrink:0;border-radius:8px;background:#fff;padding:4px 6px;margin-left:4px}
+.xbar .cdn div{display:flex;min-width:26px;flex-direction:column;align-items:center;justify-content:center;padding:0 6px}
+.xbar .cdn b{font:800 16px/1 Figtree;color:#EA3347;font-variant-numeric:tabular-nums}
+.xbar .cdn span{margin-top:3px;font:500 10px/1 Figtree;color:#595959}
+.xbar .cdn i{margin:auto 0;height:20px;width:1px;background:rgba(30,12,53,.12)}
+@media(max-width:1023px){.xbar .bgd{background-image:url(https://dein-push.de/img/weihnachten/leiste-gruen-mobil.webp)}.xbar .in{height:auto;padding:6px 16px;gap:10px}.xbar .t{font-size:15px}.xbar .m{font-size:13px;white-space:normal}.xbar .m .long{display:none}}
+@media(min-width:1024px){.xbar .m .short{display:none}}
