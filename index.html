@@ -9,291 +9,306 @@
 @font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(figtree-700.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(figtree-800.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:900;font-display:swap;src:url(figtree-900.woff2) format('woff2')}
-:root{--navy:#00104B;--text:#333F6F;--mute:#666F93;--blue:#0071F3;--blue2:#0068E0;--sky:#E5F1FF;--sky2:#B9D9FB;--line:#E4E7EC;--bg2:#EFF0FC;--r:18px}
+/* DeinPush design tokens – identisch zu dein-push.de (:root ohne data-theme) */
+:root{--brand-blue:#0071F3;--brand-blue-dark:#0066DD;--brand-link:#0068E0;--brand-navy:#00104B;--brand-sky:#E5F1FF;--brand-soft:#F4F6FF;--brand-text:#333F6F;--muted:#59617E;--line:#E4E7ED;--line2:#E7ECF6;--grad:#EFF0FC}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;font:500 16px/1.6 Figtree,system-ui,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;font:400 16px/1.5 Figtree,system-ui,sans-serif;color:var(--brand-text);background:#fff;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-h1,h2,h3{color:var(--navy);margin:0;letter-spacing:-.01em}
-h2{font-weight:900;font-size:clamp(32px,4.4vw,52px);line-height:1.15}
-h3{font-weight:800}
-.hl{color:var(--blue)}
-.pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:8px;background:#fff;border:1px solid var(--line);font:800 12px/1 Figtree;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
-.lead{font-size:17px;color:var(--text);max-width:640px;margin:14px auto 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:10px;background:var(--blue);color:#fff;font:700 16px/1 Figtree;border:0;cursor:pointer;transition:background .2s,transform .2s}
-.btn:hover{background:var(--blue2)}
-.btn.sm{height:42px;padding:0 18px;font-size:15px}
-.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.btn.white{background:#fff;color:var(--blue)}
+button{font-family:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 30px}}
+h1,h2,h3{color:var(--brand-navy);margin:0}
+.hl{color:var(--brand-blue)}
+/* Eyebrow-Label wie „WARUM DEINPUSH?“ */
+.pill{display:inline-block;font:800 14px/16px Figtree;text-transform:uppercase;color:var(--brand-link);border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px}
+/* Abschnitts-Überschrift */
+h2{font-weight:900;font-size:36px;line-height:1.1;margin-top:8px}
+@media(min-width:768px){h2{font-size:56px;line-height:66px}}
+.lead{margin:8px auto 0;max-width:760px;font:500 16px/24px Figtree;color:var(--brand-text)}
+/* Primär-Button wie „Instagram Follower kaufen“ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 20px;border-radius:10px;background:var(--brand-blue);color:#fff;font:700 15px/1 Figtree;border:0;cursor:pointer;box-shadow:0 2px 4px rgba(0,16,75,.2);transition:background-color .2s}
+.btn:hover{background:var(--brand-blue-dark)}
+.btn.sm{min-height:44px;padding:0 18px}
+.btn.ghost{background:#fff;color:var(--brand-navy);border:1px solid var(--line);box-shadow:none}
+.btn.white{background:#fff;color:var(--brand-blue)}
 .center{text-align:center}
 section{position:relative}
-.hero{overflow:hidden}
-.sec{padding:96px 0}
-.soft{background:linear-gradient(#fff,var(--bg2))}
-.soft2{background:linear-gradient(var(--bg2),#fff)}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.sec{padding:40px 0 80px}
+@media(min-width:768px){.sec{padding:40px 0 120px}}
+.soft{background:linear-gradient(180deg,var(--grad) 0%,#fff 58%)}
+.soft2{background:linear-gradient(180deg,#fff 0%,var(--grad) 100%)}
+.bgimg{position:absolute;inset:0;background-position:top;background-repeat:no-repeat;background-size:100% auto;pointer-events:none}
+/* Karte wie „24/7 Kundenservice“ */
+.card{background:#fff;border:1px solid var(--line);border-radius:24px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 
-/* promo + header */
-.promo{background:var(--navy);color:#fff;font:700 13px/1 Figtree;text-align:center;padding:10px 12px}
-.promo b{background:var(--blue);padding:3px 8px;border-radius:6px;margin:0 4px}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;height:68px;gap:28px}
-header .logo img{height:34px;width:auto}
-header nav{display:flex;gap:28px;margin-left:auto;font:800 15px/1 Figtree;color:var(--navy)}
-header nav a{display:flex;align-items:center;gap:4px}
-header nav a:hover{color:var(--blue)}
-header .btn{margin-left:12px}
+/* header – wie dein-push.de */
+header{position:sticky;top:0;z-index:50;background:#fff}
+header .bar{max-width:1380px;margin:0 auto;height:72px;padding:0 30px;display:flex;align-items:center;justify-content:space-between}
+header .logo img{height:39px;width:auto}
+header nav{display:flex;align-items:center;gap:28px}
+header nav a{display:inline-flex;align-items:center;gap:4px;font:800 16px/1 Figtree;color:var(--brand-navy);white-space:nowrap}
+header nav a:hover,header .kt:hover{color:var(--brand-blue)}
+header .right{display:flex;align-items:center;gap:20px}
+header .kt{display:inline-flex;align-items:center;gap:8px;font:800 16px/1 Figtree;color:var(--brand-navy)}
 
-/* hero */
-.hero{padding:72px 0 0;text-align:center;background:radial-gradient(900px 420px at 50% 0,#E8F1FF 0,rgba(232,241,255,0) 70%),linear-gradient(#fff 60%,var(--bg2))}
-.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;border:2px solid rgba(0,113,243,.07);pointer-events:none}
-.hero::before{width:900px;height:900px;left:-520px;top:-160px}
-.hero::after{width:700px;height:700px;right:-420px;top:120px}
-.hero h1{font-weight:900;font-size:clamp(40px,6.2vw,72px);line-height:1.04;margin-top:18px}
-.rot{display:inline-block;position:relative;color:var(--blue);min-width:4ch;text-align:left}
+/* hero – Hintergrund von dein-push.de */
+.hero{overflow:hidden;background:#fff}
+.hero .bgi{position:absolute;inset:0;z-index:0;background:url(https://dein-push.de/img/adhero/hero-bg.webp) top center no-repeat;pointer-events:none}
+.hero .fade{position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to bottom,transparent,#fff);z-index:0;pointer-events:none}
+.hero .in{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:40px 16px;text-align:center;display:flex;flex-direction:column;align-items:center}
+@media(min-width:768px){.hero .in{padding:64px 30px}}
+.badge-top{display:inline-flex;align-items:center;gap:8px;border-radius:10px;background:#fff;padding:8px 12px;font:700 13px/19.5px Figtree;color:var(--brand-link);box-shadow:0 2px 8px rgba(0,16,75,.12),0 0 0 1px #DDE5F4}
+.badge-top i{width:1px;height:20px;background:#B8C5D9}
+.badge-top span.s{font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.hero h1{margin-top:24px;font-weight:900;line-height:1.05;letter-spacing:-.01em;font-size:clamp(30px,4vw,56px)}
+.rot{display:inline-block;color:var(--brand-blue)}
 .rot span{display:inline-block;transition:opacity .35s,transform .35s,filter .35s}
-.rot span.out{opacity:0;transform:translateY(-18px);filter:blur(6px)}
-.rot span.pre{opacity:0;transform:translateY(18px);filter:blur(6px)}
-.hero .btn{height:60px;padding:0 32px;font-size:17px;margin-top:30px;box-shadow:0 10px 24px -10px rgba(0,113,243,.6)}
-.hero .btn i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2)}
-.checks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font:700 14px/1 Figtree;color:var(--text)}
+.rot span.out{opacity:0;transform:translateY(-14px);filter:blur(6px)}
+.rot span.pre{opacity:0;transform:translateY(14px);filter:blur(6px)}
+.hero .cta{margin-top:28px;min-width:320px}
+.checks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font:700 14px/1 Figtree;color:var(--brand-text)}
 .checks span{display:flex;align-items:center;gap:6px}
-.checks svg{color:var(--blue)}
-.rating{display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:40px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font:700 14px/1 Figtree;color:var(--navy)}
-.stars{display:inline-flex;gap:2px;color:#FFB800}
-.avs{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px;font:700 14px/1 Figtree;color:var(--mute)}
-.avs .avrow{display:flex}
-.avs img,.avs .du{width:38px;height:38px;border-radius:50%;border:2px solid #fff;margin-left:-10px;object-fit:cover;background:#ddd}
-.avs .du{display:grid;place-items:center;background:var(--blue);color:#fff;font:900 11px/1 Figtree}
+.checks svg{color:var(--brand-blue)}
+.trustrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;margin-top:20px}
+.rating{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 Figtree;color:var(--brand-navy)}
+.stars{display:inline-flex;gap:2px;color:#00B67A}
+.avs{display:flex;align-items:center;gap:10px;white-space:nowrap;font:700 14px/1 Figtree;color:var(--muted)}
+.avs .avrow{display:flex;padding-left:10px}
+.avs img,.avs .du{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin-left:-10px;object-fit:cover;background:#ddd}
+.avs .du{display:grid;place-items:center;background:var(--brand-blue);color:#fff;font:900 10px/1 Figtree}
+.vsep{width:1px;height:24px;background:#E4E4E7}
 
-/* platform card */
-.pcard{position:relative;margin:56px auto 0;max-width:1000px;display:grid;grid-template-columns:1.15fr 1fr;gap:0;overflow:hidden;text-align:left;box-shadow:0 1px 6px rgba(0,0,0,.06),0 2px 32px rgba(0,0,0,.08);border-radius:22px;background:#fff}
-.pcard .l{padding:34px 34px 30px}
-.pcard h3{font-size:26px;margin-top:14px}
-.pcard p{margin:8px 0 0;font-size:15px}
-.plats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
-.plat{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;border-radius:12px;border:1px solid var(--line);background:#fff;font:800 13px/1 Figtree;color:var(--navy);cursor:pointer;transition:all .2s}
-.plat img{width:24px;height:24px}
-.plat .c{display:none}
-.plat:hover{border-color:var(--sky2);background:#F7FAFF}
-.plat.on{border-color:var(--blue);background:var(--sky);box-shadow:inset 0 0 0 1px var(--blue)}
-.plat.on .m{display:none}.plat.on .c{display:block}
-.pcard .r{position:relative;background:linear-gradient(160deg,#EAF3FF,#D6E8FF);min-height:300px;overflow:hidden}
-.live{position:absolute;left:24px;right:24px;top:24px;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border-radius:14px;box-shadow:0 8px 24px -12px rgba(0,16,75,.25)}
-.live .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff}
+/* Plattform-Karte – Aufbau wie die Angebots-Karte im Hero */
+.pcard{margin-top:32px;width:100%;max-width:1100px;border-radius:18px;border:1px solid var(--line2);background:#fff;padding:12px;box-shadow:0 18px 50px -24px rgba(0,16,75,.35);text-align:left}
+@media(min-width:768px){.pcard{padding:16px}}
+.tabs{display:flex;gap:4px;border-radius:16px;border:1px solid var(--line);background:#EEF0F3;padding:6px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;border-radius:12px;border:1px solid transparent;padding:6px 16px;font:800 17px/1.4 Figtree;color:var(--muted);background:none;cursor:pointer;transition:color .2s}
+.tab img{width:36px;height:36px}
+.tab:hover{color:var(--brand-navy)}
+.tab.on{border-color:var(--line);background:#fff;color:var(--brand-navy)}
+.pbody{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+.pbody .l{padding:20px 12px 8px}
+.pbody h3{font:800 24px/32px Figtree;margin-top:12px}
+.pbody p{margin:8px 0 0;font:500 16px/24px Figtree}
+.pbody .btn{margin-top:20px;width:100%;max-width:420px}
+.pbody .r{position:relative;border-radius:12px;background:var(--brand-sky);min-height:280px;overflow:hidden}
+.live{position:absolute;left:16px;right:16px;top:16px;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,16,75,.08)}
+.live .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand-blue);color:#fff;flex:none}
 .live small{display:flex;align-items:center;gap:6px;font:800 11px/1 Figtree;color:#18A957;letter-spacing:.05em}
 .live small::before{content:'';width:7px;height:7px;border-radius:50%;background:#18A957;box-shadow:0 0 0 4px rgba(24,169,87,.18)}
-.live div div{font:700 14px/1.3 Figtree;color:var(--navy);margin-top:3px}
-.globe{position:absolute;left:50%;bottom:-150px;width:340px;height:340px;transform:translateX(-50%)}
+.live div div{font:700 14px/1.3 Figtree;color:var(--brand-navy);margin-top:3px}
+.globe{position:absolute;left:50%;bottom:-150px;width:330px;height:330px;transform:translateX(-50%)}
+.ptrust{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;margin-top:16px;padding-top:16px;border-top:1px solid #EDF0F6}
+.ptrust img{height:24px;width:auto}
 
 /* logos */
-.logos{padding:72px 0 80px;text-align:center}
-.logos h2{font-size:clamp(22px,2.4vw,30px);font-weight:800}
-.marq{position:relative;overflow:hidden;margin-top:34px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.logos{padding:56px 0 72px;text-align:center}
+.logos h2{font-size:28px;line-height:35px;font-weight:900}
+.marq{position:relative;overflow:hidden;margin-top:30px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .marq .tr{display:flex;width:max-content;animation:mq 40s linear infinite}
 .marq img{height:56px;width:auto;margin:0 34px;opacity:.6;filter:grayscale(1);transition:opacity .2s,filter .2s}
 .marq img:hover{opacity:1;filter:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* text reveal */
-.tx{padding:110px 0 70px}
-.tx .box{max-width:760px;margin:0 auto}
-.tx p{font:800 clamp(26px,3.3vw,40px)/1.32 Figtree;letter-spacing:-.015em;margin:0 0 34px;color:var(--navy)}
-.tx p .w{color:#C6CCE0;transition:color .25s}
-.tx p .w.on{color:var(--navy)}
-.tile{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:.3em;background:var(--sky);color:var(--blue);vertical-align:-.22em;margin:0 .1em;transition:transform .3s,background .3s}
+.tx{padding:96px 0 64px}
+.tx .box{max-width:780px;margin:0 auto}
+.tx p{font:900 clamp(26px,3.2vw,40px)/1.3 Figtree;letter-spacing:-.01em;margin:0 0 32px;color:var(--brand-navy)}
+.tx p .w{color:#C3C9DC;transition:color .25s}
+.tx p .w.on{color:var(--brand-navy)}
+.tile{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:.3em;background:var(--brand-sky);color:var(--brand-blue);vertical-align:-.22em;margin:0 .1em;transition:transform .3s,background .3s,color .3s}
 .tile svg{width:.7em;height:.7em}
-.tile.on{background:var(--blue);color:#fff;transform:rotate(-6deg) scale(1.06)}
-.loved{display:flex;align-items:center;justify-content:center;gap:10px;margin:40px 0 24px;font:900 26px/1.2 Figtree;color:var(--navy)}
-.loved svg{color:var(--blue)}
+.tile.on{background:var(--brand-blue);color:#fff;transform:rotate(-6deg) scale(1.06)}
+.loved{display:flex;align-items:center;justify-content:center;gap:10px;margin:36px 0 22px;font:900 28px/35px Figtree;color:var(--brand-navy)}
+.loved svg{color:var(--brand-blue)}
 .chips{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.chips .tr{display:flex;gap:14px;width:max-content;animation:mq 50s linear infinite}
-.chip{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;background:#fff;border:1px solid var(--line);border-radius:14px;white-space:nowrap}
+.chips .tr{display:flex;gap:12px;width:max-content;animation:mq 50s linear infinite}
+.chip{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;white-space:nowrap}
 .chip img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.chip b{display:block;font:800 14px/1.2 Figtree;color:var(--navy)}
-.chip span{display:block;font:500 12px/1.4 Figtree;color:var(--mute)}
+.chip b{display:block;font:800 14px/1.2 Figtree;color:var(--brand-navy)}
+.chip span{display:block;font:500 12px/1.4 Figtree;color:var(--muted)}
 .chip em{font-style:normal;font:700 12px/1.4 Figtree;color:#18A957}
 
 /* steps */
 .steps-head{text-align:center}
-.steps-head .ico{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 18px;border-radius:16px;background:var(--sky);color:var(--blue)}
-.steps{margin-top:70px;display:flex;flex-direction:column;gap:90px}
+.steps{margin-top:64px;display:flex;flex-direction:column;gap:80px}
 .step{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .step:nth-child(even) .txt{order:2}
-.step .num{font:900 64px/1 Figtree;color:var(--sky2);letter-spacing:-.03em}
-.step h3{font-size:clamp(24px,2.4vw,32px);line-height:1.2;margin-top:6px}
-.step p{margin:14px 0 0;font-size:17px}
-.step .tag{display:inline-flex;margin-top:18px;align-items:center;gap:8px;font:700 14px/1 Figtree;color:var(--blue)}
-.mock{position:relative;padding:34px;border-radius:24px;background:linear-gradient(160deg,#EAF3FF,#D3E6FF);min-height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.mock::after{content:'';position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:24px solid rgba(255,255,255,.35)}
-.ui{position:relative;z-index:1;width:100%;max-width:420px;background:#fff;border-radius:18px;box-shadow:0 18px 40px -20px rgba(0,16,75,.35);padding:22px}
-.ui h4{margin:0;font:800 16px/1.2 Figtree;color:var(--navy);display:flex;align-items:center;justify-content:space-between}
-.ui h4 small{font:800 11px/1 Figtree;padding:5px 8px;border-radius:6px;background:var(--sky);color:var(--blue)}
-.ui .sub{font:500 13px/1.45 Figtree;color:var(--mute);margin-top:6px}
-.field{display:flex;align-items:center;gap:8px;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;color:var(--mute);font-size:15px;margin-top:16px}
-.ui .btn{width:100%;margin-top:10px;height:48px}
-.secure{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:12px;font:700 12px/1 Figtree;color:var(--mute)}
-.avatar-c{width:64px;height:64px;margin:16px auto 0;border-radius:50%;background:var(--sky);display:grid;place-items:center;color:var(--blue)}
-.row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px}
-.row img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.step .num{display:inline-block;font:800 14px/16px Figtree;color:var(--brand-link);border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px}
+.step h3{font:900 clamp(26px,2.6vw,36px)/1.15 Figtree;margin-top:12px}
+.step p{margin:12px 0 0;font:500 16px/24px Figtree}
+.mock{border-radius:24px;border:1px solid var(--line);background:#fff;padding:12px}
+.mock .art{position:relative;border-radius:12px;background:var(--brand-sky);aspect-ratio:800/560;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+.ui{position:relative;z-index:1;width:100%;max-width:420px;background:#fff;border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,16,75,.12);padding:20px}
+.ui h4{margin:0;font:800 16px/1.2 Figtree;color:var(--brand-navy);display:flex;align-items:center;justify-content:space-between}
+.ui h4 small{font:800 11px/1 Figtree;padding:5px 8px;border-radius:6px;background:var(--brand-sky);color:var(--brand-link)}
+.ui .sub{font:500 13px/1.45 Figtree;color:var(--muted);margin-top:6px}
+.field{display:flex;align-items:center;gap:8px;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;color:var(--muted);font-size:15px;margin-top:16px}
+.ui .btn{width:100%;margin-top:10px;min-height:48px}
+.secure{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:12px;font:700 12px/1 Figtree;color:var(--muted)}
+.avatar-c{width:60px;height:60px;margin:14px auto 0;border-radius:50%;background:var(--brand-sky);display:grid;place-items:center;color:var(--brand-blue)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.row img{width:34px;height:34px;border-radius:50%;object-fit:cover}
 .row .f{flex:1;min-width:0}
-.row b{display:block;font:800 14px/1.2 Figtree;color:var(--navy)}
-.row span{display:block;font:500 12px/1.4 Figtree;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .k{display:flex;gap:10px;font:700 12px/1 Figtree;color:var(--mute)}
-.row .doc{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--sky);color:var(--blue);flex:none}
-.badge{font:800 11px/1 Figtree;padding:6px 8px;border-radius:7px;background:var(--sky);color:var(--blue)}
+.row b{display:block;font:800 14px/1.2 Figtree;color:var(--brand-navy)}
+.row span{display:block;font:500 12px/1.4 Figtree;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .k{display:flex;gap:10px;font:700 12px/1 Figtree;color:var(--muted);white-space:nowrap}
+.row .doc{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--brand-sky);flex:none}
+.badge{font:800 11px/1 Figtree;padding:6px 8px;border-radius:6px;background:var(--brand-sky);color:var(--brand-link)}
 .badge.g{background:#E6F7EE;color:#18A957}
 .tiles2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.tiles2 div{height:92px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:800 13px/1 Figtree}
-.prog{display:flex;align-items:center;gap:8px;margin-top:12px;padding:12px;border-radius:12px;background:#F6F8FC;font:700 13px/1 Figtree;color:var(--text)}
+.tiles2 div{height:88px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:800 13px/1 Figtree}
+.prog{display:flex;align-items:center;gap:8px;margin-top:12px;padding:12px;border-radius:10px;background:var(--brand-soft);font:700 13px/1 Figtree;color:var(--brand-text)}
 .prog i{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
-.prog i b{display:block;height:100%;width:62%;background:var(--blue);border-radius:6px;animation:pg 2.6s ease-in-out infinite}
+.prog i b{display:block;height:100%;width:62%;background:var(--brand-blue);border-radius:6px;animation:pg 2.6s ease-in-out infinite}
 @keyframes pg{0%{width:8%}100%{width:96%}}
-.spark{display:flex;align-items:flex-end;gap:5px;height:60px;margin-top:14px}
-.spark i{flex:1;border-radius:5px 5px 2px 2px;background:var(--sky2)}
-.spark i:last-child{background:var(--blue)}
-.note{font:500 11px/1.4 Figtree;color:var(--mute);margin-top:10px}
-.post{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.spark{display:flex;align-items:flex-end;gap:5px;height:56px;margin-top:12px}
+.spark i{flex:1;border-radius:5px 5px 2px 2px;background:#B9D9FB}
+.spark i:last-child{background:var(--brand-blue)}
+.note{font:500 11px/1.4 Figtree;color:var(--muted);margin-top:10px}
+.post{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:4px}
 .post .hd{display:flex;align-items:center;gap:10px}
-.post p{margin:10px 0 0;font:500 14px/1.5 Figtree;color:var(--text)}
-.follow{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:#F6F8FC}
-.follow b{flex:1;font:800 14px/1 Figtree;color:var(--navy)}
-.follow a{font:800 13px/1 Figtree;color:#fff;background:var(--blue);padding:8px 12px;border-radius:8px}
+.post p{margin:10px 0 0;font:500 14px/1.5 Figtree;color:var(--brand-text)}
+.follow{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--brand-soft)}
+.follow b{flex:1;font:800 14px/1 Figtree;color:var(--brand-navy)}
+.follow a{font:700 13px/1 Figtree;color:#fff;background:var(--brand-blue);padding:9px 12px;border-radius:8px}
 
-/* why */
-.why .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;text-align:left}
-.why .card{padding:12px 12px 26px;transition:transform .25s,box-shadow .25s}
-.why .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(0,16,75,.3)}
-.why .art{height:150px;border-radius:12px;background:linear-gradient(160deg,#EAF3FF,#D3E6FF);display:grid;place-items:center;position:relative;overflow:hidden}
-.why .art::before{content:'';position:absolute;width:190px;height:190px;border-radius:50%;border:18px solid rgba(255,255,255,.45)}
-.why .art span{position:relative;display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:var(--blue);color:#fff;box-shadow:0 14px 30px -12px rgba(0,113,243,.7)}
-.why h3{font-size:21px;margin:22px 14px 0;text-align:center}
-.why p{margin:8px 14px 0;font-size:15px;text-align:center}
-.cta-line{margin-top:44px}
-.cta-line small{display:block;margin-top:12px;font:700 13px/1 Figtree;color:var(--mute)}
+/* why – Karten 1:1 wie „Deshalb solltest du deinpush vertrauen“ */
+.why .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;text-align:center}
+@media(max-width:1023px){.why .grid{grid-template-columns:repeat(2,1fr)}}
+.why .card{display:flex;flex-direction:column;gap:24px;padding:12px}
+.why .tx2{display:flex;flex-direction:column;gap:8px;padding:0 8px 12px}
+.why .art{aspect-ratio:800/560;border-radius:12px;background:var(--brand-sky);overflow:hidden}
+.why .art img{width:100%;height:100%;object-fit:cover}
+.why h3{font:800 24px/32px Figtree}
+.why .tx2 p{margin:0;font:500 15px/24px Figtree}
+.cta-line{margin-top:40px}
+.cta-line small{display:block;margin-top:12px;font:700 13px/1 Figtree;color:var(--muted)}
 
 /* testimonials */
 .tm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .arrows{display:flex;gap:10px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center}
-.arrows button:first-child{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.tm-track{display:flex;gap:20px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:0;background:var(--brand-blue);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 4px rgba(0,16,75,.2)}
+.arrows button:first-child{background:#fff;color:var(--brand-navy);border:1px solid var(--line);box-shadow:none}
+.tm-track{display:flex;gap:24px;margin-top:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
 .tm-track::-webkit-scrollbar{display:none}
-.tm{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
-.tm q{font:700 19px/1.45 Figtree;color:var(--navy);quotes:'„' '“'}
-.tm .who{display:flex;align-items:center;gap:12px;margin-top:22px}
-.tm .who img{width:46px;height:46px;border-radius:50%;object-fit:cover}
-.tm .who b{display:block;font:800 15px/1.2 Figtree;color:var(--navy)}
-.tm .who span{font:500 13px/1.3 Figtree;color:var(--mute)}
+.tm{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:250px}
+.tm q{font:700 18px/28px Figtree;color:var(--brand-navy);quotes:'„' '“'}
+.tm .who{display:flex;align-items:center;gap:12px;margin-top:20px}
+.tm .who img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.tm .who b{display:block;font:800 15px/1.2 Figtree;color:var(--brand-navy)}
+.tm .who span{font:500 13px/1.3 Figtree;color:var(--muted)}
 .tm .tp{display:flex;align-items:center;justify-content:space-between}
-.dots{display:flex;gap:8px;justify-content:center;margin-top:24px}
-.dots i{width:22px;height:5px;border-radius:5px;background:var(--sky2);transition:all .3s}
-.dots i.on{width:44px;background:var(--blue)}
-.disc{margin-top:18px;text-align:center;font:500 12px/1.5 Figtree;color:var(--mute)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.dots i{width:22px;height:5px;border-radius:5px;background:#B9D9FB;transition:all .3s}
+.dots i.on{width:44px;background:var(--brand-blue)}
+.disc{margin-top:16px;text-align:center;font:500 12px/1.5 Figtree;color:var(--muted)}
 
-/* faq */
-.faq .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:46px;align-items:start}
-.faq .col{display:flex;flex-direction:column;gap:16px}
-.qa{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
-.qa button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font:700 17px/1.35 Figtree;color:var(--text);cursor:pointer}
-.qa button svg{flex:none;transition:transform .25s;color:var(--navy)}
+/* faq – wie dein-push.de */
+.faq .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px;align-items:start}
+.faq .col{display:flex;flex-direction:column;gap:20px}
+.qa{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.qa button{all:unset;box-sizing:border-box;width:100%;min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 24px;font:700 20px/28px Figtree;color:var(--brand-text);cursor:pointer}
+.qa button svg{flex:none;transition:transform .3s;color:var(--brand-navy)}
 .qa.open button svg{transform:rotate(180deg)}
-.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
-.qa.open .a{grid-template-rows:1fr}
+.qa .a{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease-out,opacity .3s ease-out}
+.qa.open .a{grid-template-rows:1fr;opacity:1}
 .qa .a>div{overflow:hidden}
-.qa .a p{margin:0;padding:0 22px 20px;font-size:15px;color:var(--text)}
+.qa .a p{margin:0;padding:0 24px 20px;font:500 16px/24px Figtree;color:var(--brand-text)}
 
 /* final cta */
-.final{padding:24px 0 96px}
-.final .box{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#0071F3,#0057C2);padding:72px 32px;text-align:center;color:#fff}
-.final .box::before,.final .box::after{content:'';position:absolute;border-radius:50%;border:26px solid rgba(255,255,255,.08)}
-.final .box::before{width:420px;height:420px;left:-140px;top:-180px}
-.final .box::after{width:520px;height:520px;right:-200px;bottom:-280px}
+.final{padding:0 0 96px}
+.final .box{position:relative;overflow:hidden;border-radius:24px;background:var(--brand-blue);padding:64px 32px;text-align:center;color:#fff}
+.final .box .bgimg{opacity:.18;mix-blend-mode:screen}
 .final h2{color:#fff;position:relative}
-.final .btn{position:relative;margin-top:28px;height:58px;padding:0 30px}
-.final small{position:relative;display:block;margin-top:14px;font:700 13px/1 Figtree;color:rgba(255,255,255,.8)}
+.final .btn{position:relative;margin-top:28px}
+.final small{position:relative;display:block;margin-top:14px;font:700 13px/1 Figtree;color:rgba(255,255,255,.85)}
 
-/* footer */
-footer{background:var(--navy);color:#C9D0EA;padding:72px 0 28px}
-footer .top{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
-footer h3{color:#fff;font-size:28px;line-height:1.25}
+/* footer – wie dein-push.de (hell) */
+footer{background:linear-gradient(180deg,#fff 0%,var(--grad) 100%);color:var(--brand-text);padding:48px 0 40px}
+footer .top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;align-items:start}
+footer h3{font:900 28px/35px Figtree;margin-top:20px}
+footer h4{margin:0 0 14px;font:800 14px/16px Figtree;text-transform:uppercase;color:var(--brand-navy)}
 footer .btns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
-footer .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
-footer .pl{display:flex;flex-wrap:wrap;gap:10px}
-footer .pl span{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.06);font:700 14px/1 Figtree;color:#fff}
-footer .pl img{width:18px;height:18px;filter:brightness(0) invert(1)}
-footer .trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font:700 13px/1 Figtree;color:#fff}
-footer .trust span{display:flex;align-items:center;gap:6px}
-footer .trust svg{color:#5AA9FF}
-footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;line-height:1.6;color:#8E97BE}
-footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:20px;font:700 13px/1 Figtree}
+footer .lst{display:flex;flex-direction:column;gap:10px;font:500 15px/1.4 Figtree}
+footer .lst span{display:flex;align-items:center;gap:8px}
+footer .lst img{width:18px;height:18px}
+footer .lst svg{color:var(--brand-blue)}
+footer .legal{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font:500 12px/1.6 Figtree;color:var(--muted)}
+footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:20px;font:700 14px/1 Figtree;color:var(--brand-navy)}
 footer .bot nav{display:flex;flex-wrap:wrap;gap:18px}
-footer .bot a:hover{color:#fff}
-footer .lng{display:flex;gap:10px}
-footer .lng span{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.06);color:#fff}
+footer .bot a:hover{color:var(--brand-blue)}
 
+@media (max-width:1023px){header nav,header .kt{display:none}}
 @media (max-width:900px){
- header nav{display:none}
- .pcard{grid-template-columns:1fr}
- .pcard .r{min-height:240px}
- .plats{grid-template-columns:repeat(3,1fr)}
- .step{grid-template-columns:1fr;gap:28px}
+ .pbody{grid-template-columns:1fr}
+ .tab span{display:none}
+ .step{grid-template-columns:1fr;gap:24px}
  .step:nth-child(even) .txt{order:0}
  .why .grid{grid-template-columns:1fr}
  .tm{flex-basis:86%}
  .faq .cols{grid-template-columns:1fr}
  footer .top{grid-template-columns:1fr}
- .sec{padding:72px 0}
+ .qa button{font-size:17px;line-height:24px;min-height:72px}
+ header .bar{padding:0 16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="promo">Vorschau · Neues Landing-Design im DeinPush-Stil <b>ENTWURF</b></div>
 <header>
- <div class="wrap">
-  <a class="logo" href="#"><img src="deinpush-logo.svg" alt="DeinPush" width="153" height="35"></a>
+ <div class="bar">
+  <a class="logo" href="#"><img src="deinpush-logo.svg" alt="DeinPush" width="175" height="40"></a>
   <nav>
-   <a href="#fl-ablauf">Plattform <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></a>
+   <a href="#fl-ablauf">Plattform <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a>
    <a href="#fl-stimmen">Bewertungen</a>
    <a href="#fl-warum">Ergebnisse</a>
   </nav>
-  <a class="btn sm" href="#start">Jetzt starten</a>
+  <div class="right">
+   <a class="kt" href="#fl-fuss"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Kontakt</a>
+   <a class="btn sm" href="#start">Jetzt starten</a>
+  </div>
  </div>
 </header>
 
 <!-- HERO -->
 <section class="hero" id="start">
- <div class="wrap">
-  <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>KI-Marketingplattform</span>
+ <div class="bgi"></div><div class="fade"></div>
+ <div class="in">
+  <a class="badge-top" href="#plattform"><span>✨</span><span>KI-Marketingplattform</span><i></i><span class="s">Jetzt wachsen<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></span></a>
   <h1>Wachse auf <span class="rot" id="rot"><span>Instagram</span></span><br>mit KI-Tools</h1>
-  <a class="btn" href="#plattform">Jetzt wachsen <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  <a class="btn cta" href="#plattform">Jetzt wachsen <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <div class="checks">
    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>In 2 Minuten eingerichtet</span>
    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Kein Passwort nötig</span>
    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>30 Tage Garantie</span>
   </div>
-  <div class="rating"><b style="font-weight:900">4,9</b><span class="stars" id="stars5"></span><span style="color:var(--mute);font-weight:700">aus 1.137 Bewertungen</span></div>
-  <div class="avs"><span>Über 25.000 Creator und Marken</span><div class="avrow" id="heroAv" style="padding-left:10px"></div></div>
 
   <div class="pcard" id="plattform">
-   <div class="l">
-    <span class="pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>In 2 Minuten starten</span>
-    <h3>Wähle deine Plattform</h3>
-    <p>👉 Verbinde dein Konto und starte deinen KI-Workflow für Social Media. Tippe unten auf eine Plattform, um loszulegen.</p>
-    <div class="plats" id="plats"></div>
+   <div class="tabs" id="plats" role="tablist"></div>
+   <div class="pbody">
+    <div class="l">
+     <span class="pill">In 2 Minuten starten</span>
+     <h3>Wähle deine Plattform</h3>
+     <p>👉 Verbinde dein Konto und starte deinen KI-Workflow für Social Media. Tippe unten auf eine Plattform, um loszulegen.</p>
+     <a class="btn" id="platBtn" href="#fl-ablauf"><img id="platBtnIc" src="instagram.svg" alt="" width="19" height="19" style="filter:brightness(0) invert(1)"><span id="platBtnTx">Mit Instagram starten</span></a>
+    </div>
+    <div class="r">
+     <div class="live"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div><small>AKTIV</small><div>Wir unterstützen Creator in über 50 Ländern.</div></div></div>
+     <svg class="globe" id="globe" viewBox="0 0 340 340" aria-hidden="true"></svg>
+    </div>
    </div>
-   <div class="r">
-    <div class="live"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div><small>AKTIV</small><div>Wir unterstützen Creator in über 50 Ländern.</div></div></div>
-    <svg class="globe" id="globe" viewBox="0 0 340 340" aria-hidden="true"></svg>
+   <div class="ptrust">
+    <span class="rating"><b style="font-weight:900">4,9</b><span class="stars" id="stars5"></span><span style="color:var(--muted)">aus 1.137 Bewertungen</span></span>
+    <span class="vsep"></span>
+    <span class="avs"><span>Über 25.000 Creator und Marken</span><span class="avrow" id="heroAv"></span></span>
    </div>
   </div>
  </div>
- <div style="height:1px"></div>
 </section>
 
 <!-- LOGOS -->
@@ -319,66 +334,66 @@ footer .lng span{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,
 <section class="sec" id="fl-ablauf">
  <div class="wrap">
   <div class="steps-head">
-   <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m3 7 2 2 4-4M3 16l2 2 4-4M13 7h8M13 16h8"/></svg></div>
+   <span class="pill">So funktioniert’s</span>
    <h2>So funktioniert <span class="hl">DeinPush</span></h2>
-   <p class="lead" style="font:800 22px/1.3 Figtree;color:var(--navy)">Dein Workflow für Social Media.</p>
+   <p class="lead">Dein Workflow für Social Media.</p>
   </div>
   <div class="steps">
    <div class="step reveal">
-    <div class="txt"><div class="num">01</div><h3>Verknüpfe deine Social-Media-Konten</h3><p>Verknüpfe deine Konten sicher. Unsere KI analysiert deine Nische innerhalb weniger Minuten.</p></div>
-    <div class="mock"><div class="ui">
+    <div class="txt"><span class="num">Schritt 01</span><h3>Verknüpfe deine Social-Media-Konten</h3><p>Verknüpfe deine Konten sicher. Unsere KI analysiert deine Nische innerhalb weniger Minuten.</p></div>
+    <div class="mock"><div class="art"><div class="ui">
      <h4>Instagram verbinden <img src="instagram-a.svg" width="22" height="22" alt=""></h4>
      <div class="avatar-c"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
      <div class="field">@benutzername</div>
      <a class="btn">Konto verbinden</a>
      <div class="secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sichere Verbindung</div>
-    </div></div>
+    </div></div></div>
    </div>
    <div class="step reveal">
-    <div class="txt"><div class="num">02</div><h3>Wettbewerber analysieren und mit KI eigene Inhalte erstellen</h3><p>Vergleiche Beiträge, Interaktionen und Trends deiner Wettbewerber. Passe erfolgreiche Ideen mit KI an und erstelle neue, eigene Bilder und Texte, die du direkt veröffentlichen kannst.</p></div>
-    <div class="mock"><div class="ui">
+    <div class="txt"><span class="num">Schritt 02</span><h3>Wettbewerber analysieren und mit KI eigene Inhalte erstellen</h3><p>Vergleiche Beiträge, Interaktionen und Trends deiner Wettbewerber. Passe erfolgreiche Ideen mit KI an und erstelle neue, eigene Bilder und Texte, die du direkt veröffentlichen kannst.</p></div>
+    <div class="mock"><div class="art"><div class="ui">
      <h4>KI-Remix <small>KI</small></h4>
      <div class="sub">Öffentliche Vergleichsdaten in deiner Nische werden ausgewertet …</div>
      <div class="row"><span class="doc">📄</span><div class="f"><b>@rival.co</b><span>5 Tipps für einen besseren Morgen …</span></div><div class="k">♥ 12.400 · 💬 89</div></div>
      <div class="row"><span class="doc">📄</span><div class="f"><b>@competitor</b><span>Das Geheimnis viraler Inhalte …</span></div><div class="k">♥ 8.200 · 💬 42</div></div>
      <div class="row"><span class="doc">📄</span><div class="f"><b>@otherbrand</b><span>Dieser Workflow verändert alles …</span></div><div class="k">♥ 24.100 · 💬 312</div></div>
      <div class="note">Sieh, was in deiner Nische ankommt, und mach daraus eigene Beiträge.</div>
-    </div></div>
+    </div></div></div>
    </div>
    <div class="step reveal">
-    <div class="txt"><div class="num">03</div><h3>Erstelle Inhalte mit KI</h3><p>Mit der Viral-Bibliothek, intelligenter Planung und KI-Diashows veröffentlichst du regelmäßig und mit weniger Aufwand.</p></div>
-    <div class="mock"><div class="ui">
+    <div class="txt"><span class="num">Schritt 03</span><h3>Erstelle Inhalte mit KI</h3><p>Mit der Viral-Bibliothek, intelligenter Planung und KI-Diashows veröffentlichst du regelmäßig und mit weniger Aufwand.</p></div>
+    <div class="mock"><div class="art"><div class="ui">
      <h4>KI-Content-Studio <small>Enthalten</small></h4>
      <div class="tiles2"><div style="background:var(--sky);color:var(--blue)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Diashow</div><div style="background:#FFEAF1;color:#E0457B"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.3-8.8-8.6C2 8.2 4.2 5 7.5 5c1.8 0 3.3 1 4.5 2.5C13.2 6 14.7 5 16.5 5 19.8 5 22 8.2 20.8 11.4 19 15.7 12 20 12 20z"/></svg>Reaktion</div></div>
      <div class="prog">✨ Inhalte werden erstellt … <i><b></b></i></div>
      <div class="note">Deine Inhalte zählen. Dein Growth Manager übernimmt die Kontaktaufnahme.</div>
-    </div></div>
+    </div></div></div>
    </div>
    <div class="step reveal">
-    <div class="txt"><div class="num">04</div><h3>Plane und veröffentliche Beiträge</h3><p>Plane Beiträge im Voraus und bestimme deinen Veröffentlichungsrhythmus. So läuft dein Workflow weiter, ohne dass du ständig in der App sein musst.</p></div>
-    <div class="mock"><div class="ui">
+    <div class="txt"><span class="num">Schritt 04</span><h3>Plane und veröffentliche Beiträge</h3><p>Plane Beiträge im Voraus und bestimme deinen Veröffentlichungsrhythmus. So läuft dein Workflow weiter, ohne dass du ständig in der App sein musst.</p></div>
+    <div class="mock"><div class="art"><div class="ui">
      <h4>Deine Zielgruppe finden <small>KI-Targeting</small></h4>
      <div id="targetRows"></div>
-    </div></div>
+    </div></div></div>
    </div>
    <div class="step reveal">
-    <div class="txt"><div class="num">05</div><h3>Analysiere deine Performance</h3><p>Sieh, was du veröffentlichst und was bei deiner Zielgruppe ankommt. So kannst du deine Content-Strategie laufend verbessern.</p></div>
-    <div class="mock"><div class="ui">
+    <div class="txt"><span class="num">Schritt 05</span><h3>Analysiere deine Performance</h3><p>Sieh, was du veröffentlichst und was bei deiner Zielgruppe ankommt. So kannst du deine Content-Strategie laufend verbessern.</p></div>
+    <div class="mock"><div class="art"><div class="ui">
      <h4>Deine Zielgruppe <span class="badge g">Stetiger Fortschritt</span></h4>
      <div class="sub">Deine Zielgruppe wächst</div>
      <div id="interRows"></div>
      <div class="spark"><i style="height:30%"></i><i style="height:38%"></i><i style="height:34%"></i><i style="height:50%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:92%"></i></div>
      <div class="note">📈 Die Interaktionen nehmen mit der Zeit zu · Beispiel zur Veranschaulichung. Die tatsächlichen Ergebnisse können stark abweichen.</div>
-    </div></div>
+    </div></div></div>
    </div>
    <div class="step reveal">
-    <div class="txt"><div class="num">06</div><h3>Setze deine Erkenntnisse um</h3><p>Optionale Tools zur besseren Auffindbarkeit helfen den richtigen Menschen dabei, dein Profil zu entdecken und mit deinen Inhalten zu interagieren.</p></div>
-    <div class="mock"><div class="ui">
+    <div class="txt"><span class="num">Schritt 06</span><h3>Setze deine Erkenntnisse um</h3><p>Optionale Tools zur besseren Auffindbarkeit helfen den richtigen Menschen dabei, dein Profil zu entdecken und mit deinen Inhalten zu interagieren.</p></div>
+    <div class="mock"><div class="art"><div class="ui">
      <div class="post"><div class="hd"><img id="zaraImg" style="width:36px;height:36px;border-radius:50%;object-fit:cover" alt=""><div style="flex:1"><b style="font:800 14px/1.2 Figtree;color:var(--navy)">zara.creates</b><div style="font:500 12px/1.3 Figtree;color:var(--mute)">Kürzlich</div></div><span class="badge">Tutorial</span></div>
       <p>Ich habe gerade dieses tolle neue Café in der Innenstadt ausprobiert! ☕️ Die Atmosphäre ist unglaublich und die Baristas sind so freundlich. Sehr zu empfehlen, wenn du in der Gegend bist. Ich kann es kaum erwarten, wieder hinzugehen!</p>
       <div style="font:700 13px/1 Figtree;color:var(--blue);margin-top:8px">Mehr anzeigen</div></div>
      <div class="follow"><img id="marcusImg" style="width:34px;height:34px;border-radius:50%;object-fit:cover" alt=""><b>@marcus.hale</b><a>+ Folgen</a></div>
-    </div></div>
+    </div></div></div>
    </div>
   </div>
  </div>
@@ -386,10 +401,13 @@ footer .lng span{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,
 
 <!-- WARUM -->
 <section class="sec why soft center" id="fl-warum">
- <div class="wrap">
-  <span class="pill">Warum Creator uns wählen</span>
-  <h2 style="margin-top:16px">Der All-in-one-Arbeitsbereich für <span class="hl">Creator</span></h2>
-  <p class="lead">DeinPush vereint Wettbewerbsanalyse, KI-Tools zur Content-Erstellung und intelligente Planung. So managst du Social Media wie ein Profi, ohne eine Agentur zu beauftragen.</p>
+ <div class="bgimg" style="background-image:url(https://dein-push.de/img/wp/2025/05/carv-background-scaled-1.webp)"></div>
+ <div class="wrap" style="position:relative">
+  <div style="max-width:760px;margin:0 auto">
+   <span class="pill">Warum Creator uns wählen</span>
+   <h2>Der All-in-one-Arbeitsbereich für <span class="hl">Creator</span></h2>
+   <p class="lead">DeinPush vereint Wettbewerbsanalyse, KI-Tools zur Content-Erstellung und intelligente Planung. So managst du Social Media wie ein Profi, ohne eine Agentur zu beauftragen.</p>
+  </div>
   <div class="grid" id="whyGrid"></div>
   <div class="cta-line"><a class="btn" href="#start">Jetzt starten</a><small>Ohne Verpflichtung · Jederzeit kündbar</small></div>
  </div>
@@ -399,7 +417,7 @@ footer .lng span{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,
 <section class="sec" id="fl-stimmen">
  <div class="wrap">
   <div class="tm-top">
-   <div><span class="pill">Kundenstimmen</span><h2 style="margin-top:16px">Für Creator gemacht.<br>Von <span class="hl">Tausenden</span> geschätzt.</h2></div>
+   <div><span class="pill">Kundenstimmen</span><h2>Für Creator gemacht.<br>Von <span class="hl">Tausenden</span> geschätzt.</h2></div>
    <div class="arrows"><button id="tmPrev" aria-label="Zurück"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 6l-6 6 6 6"/></svg></button><button id="tmNext" aria-label="Weiter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></button></div>
   </div>
   <div class="tm-track" id="tmTrack"></div>
@@ -410,9 +428,10 @@ footer .lng span{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,
 
 <!-- FAQ -->
 <section class="sec faq soft2 center" id="fl-fragen">
- <div class="wrap">
+ <div class="bgimg" style="background-image:url(https://dein-push.de/img/seo/BG-4-scaled-1.webp)"></div>
+ <div class="wrap" style="position:relative">
   <span class="pill">FAQ</span>
-  <h2 style="margin-top:16px">Häufig gestellte <span class="hl">Fragen</span></h2>
+  <h2>Häufig gestellte <span class="hl">Fragen</span></h2>
   <div class="cols" id="faqCols" style="text-align:left"></div>
  </div>
 </section>
@@ -420,6 +439,7 @@ footer .lng span{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,
 <!-- CTA -->
 <section class="final">
  <div class="wrap"><div class="box">
+  <div class="bgimg" style="background-image:url(https://dein-push.de/img/seo/mask_group-1-scaled.webp)"></div>
   <h2>Dein Social-Media-Workflow,<br>ganz einfach</h2>
   <a class="btn white" href="#start">Jetzt starten <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <small>Ohne Verpflichtung · Jederzeit kündbar</small>
@@ -430,20 +450,18 @@ footer .lng span{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,
  <div class="wrap">
   <div class="top">
    <div>
-    <img src="deinpush-logo.svg" alt="DeinPush" style="height:34px;width:auto;filter:brightness(0) invert(1)">
-    <h3 style="margin-top:24px">Schließ dich über 25.000 Creatorn und Marken an, die mit DeinPush in mehr als 50 Ländern wachsen.</h3>
+    <img src="deinpush-logo.svg" alt="DeinPush" width="175" height="40" style="height:39px;width:auto">
+    <h3>Schließ dich über 25.000 Creatorn und Marken an, die mit DeinPush in mehr als 50 Ländern wachsen.</h3>
     <div class="btns"><a class="btn" href="#start">Jetzt wachsen</a><a class="btn ghost" href="#fl-stimmen">Kundenstimmen ansehen</a></div>
    </div>
-   <div>
-    <div class="pl" id="footPl"></div>
-    <div class="trust">
-     <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>DSGVO-konform</span>
-     <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>SOC 2 Typ II</span>
-     <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Zahlungen nach PCI DSS</span>
-     <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>256-Bit-Verschlüsselung</span>
-    </div>
-    <div class="lng" style="margin-top:22px"><span>🇩🇪 Deutsch</span><span>€ EUR</span></div>
-   </div>
+   <div><h4>Plattformen</h4><div class="lst" id="footPl"></div></div>
+   <div><h4>Sicherheit</h4><div class="lst">
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>DSGVO-konform</span>
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>SOC 2 Typ II</span>
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Zahlungen nach PCI DSS</span>
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>256-Bit-Verschlüsselung</span>
+    <span style="margin-top:6px">🇩🇪 Deutsch · € EUR</span>
+   </div></div>
   </div>
   <div class="legal">DeinPush ist eine unabhängige Social-Media-Marketing-Agentur. Meta, Google, Facebook, Instagram, TikTok, YouTube, Twitch und deren Tochterunternehmen sind weder mit DeinPush verbunden noch unterstützen oder sponsern sie DeinPush. Wir schützen deine Privatsphäre. Für unsere Leistungen brauchen wir nur deinen Benutzernamen, niemals dein Passwort oder andere persönliche Daten. Alle Logos, Marken und Markennamen gehören ihren jeweiligen Inhabern. Wir erheben darauf keine Eigentumsansprüche. Wir halten die Community-Regeln und Richtlinien dieser Plattformen vollständig ein.</div>
   <div class="bot"><span>© 2026 DeinPush. Alle Rechte vorbehalten.</span><nav><a href="#">Impressum</a><a href="#">Datenschutzerklärung</a><a href="#">Allgemeine Geschäftsbedingungen</a><a href="#">Widerrufsbelehrung</a><a href="#">Vertrag widerrufen</a><a href="#">Preise</a><a href="#">Kontakt</a></nav></div>
@@ -465,8 +483,9 @@ $('#heroAv').innerHTML=['morgan.webp','nora.jpeg','keira.jpeg','elliot.jpeg','za
   setTimeout(()=>{const s=document.createElement('span');s.textContent=P[i];s.className='pre';el.innerHTML='';el.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>s.className=''))},350)},2600)})();
 
 /* platforms */
-$('#plats').innerHTML=P.map((p,k)=>`<button class="plat${k===0?' on':''}" data-p="${p}"><img class="m" src="${PF[p]}.svg" alt=""><img class="c" src="${PF[p]}-a.svg" alt="">${p}</button>`).join('');
-$('#plats').addEventListener('click',e=>{const b=e.target.closest('.plat');if(!b)return;document.querySelectorAll('.plat').forEach(x=>x.classList.toggle('on',x===b))});
+const TABS=['Instagram','TikTok','Facebook','YouTube','Twitch'];
+$('#plats').innerHTML=TABS.map((p,k)=>`<button type="button" role="tab" class="tab${k===0?' on':''}" data-p="${p}"><img src="https://dein-push.de/img/adhero/tab-${PF[p]}.svg" alt="" width="36" height="36"><span>${p}</span></button>`).join('');
+$('#plats').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));$('#platBtnTx').textContent='Mit '+b.dataset.p+' starten';$('#platBtnIc').src=PF[b.dataset.p]+'.svg'});
 
 /* globe dots */
 (function(){const g=$('#globe');let h='<defs><radialGradient id="gg" cx="40%" cy="30%"><stop offset="0" stop-color="#3D8BFF"/><stop offset="1" stop-color="#0050C8"/></radialGradient></defs><circle cx="170" cy="170" r="168" fill="url(#gg)"/>';
@@ -503,14 +522,13 @@ $('#interRows').innerHTML=[['monica.green_','monica.jpeg'],['henry.runs','henry.
 $('#zaraImg').src=IMG+'zara.jpeg';$('#marcusImg').src=IMG+'marcus.jpeg';
 
 /* why */
-const WH=[['scan','Wettbewerbsanalyse','Sieh, welche Inhalte in deiner Nische funktionieren: die besten Beiträge, Muster bei Interaktionen und Trends. Passe erfolgreiche Ideen mit KI-Remix an.'],
-['cal','Intelligente Planung und Workflows','Plane Beiträge, lege sie auf Wiedervorlage und veröffentliche sie an einem Ort. Bleib regelmäßig aktiv, ohne zwischen Tabellen und Erinnerungs-Apps wechseln zu müssen.'],
-['shield','Offizieller API-Zugang','Verbinde deine Konten über Schnittstellen, die die Plattformen für autorisierte Drittanbieter-Apps freigegeben haben.'],
-['spark','KI-gestützte Content-Erstellung','Mit der Viral-Bibliothek, KI-Diashows und Beitragsentwürfen veröffentlichst du häufiger und mit weniger Handarbeit.'],
-['chart','Performance-Analysen','Verfolge, was du veröffentlichst, was ankommt und worauf du dich als Nächstes konzentrieren kannst. So bestimmst du selbst, welche Kennzahlen deine Entscheidungen leiten.'],
-['clock','Zeit und Kosten sparen','Ersetze verschiedene Tools und Freelancer-Stunden durch eine Plattform. Viele Teams geben dafür weniger aus als für eine Teilzeitkraft im Social-Media-Management.']];
-const IC2=Object.assign({},ICO,{cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg>',shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'});
-$('#whyGrid').innerHTML=WH.map(([i,t,d])=>`<div class="card reveal"><div class="art"><span>${IC2[i].replace('<svg ','<svg width="34" height="34" ')}</span></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const WH=[['Wettbewerbsanalyse','🔍','Sieh, welche Inhalte in deiner Nische funktionieren: die besten Beiträge, Muster bei Interaktionen und Trends. Passe erfolgreiche Ideen mit KI-Remix an.'],
+['Intelligente Planung und Workflows','📅','Plane Beiträge, lege sie auf Wiedervorlage und veröffentliche sie an einem Ort. Bleib regelmäßig aktiv, ohne zwischen Tabellen und Erinnerungs-Apps wechseln zu müssen.'],
+['Offizieller API-Zugang','🛡️','Verbinde deine Konten über Schnittstellen, die die Plattformen für autorisierte Drittanbieter-Apps freigegeben haben.'],
+['KI-gestützte Content-Erstellung','✨','Mit der Viral-Bibliothek, KI-Diashows und Beitragsentwürfen veröffentlichst du häufiger und mit weniger Handarbeit.'],
+['Performance-Analysen','📈','Verfolge, was du veröffentlichst, was ankommt und worauf du dich als Nächstes konzentrieren kannst. So bestimmst du selbst, welche Kennzahlen deine Entscheidungen leiten.'],
+['Zeit und Kosten sparen','⏱️','Ersetze verschiedene Tools und Freelancer-Stunden durch eine Plattform. Viele Teams geben dafür weniger aus als für eine Teilzeitkraft im Social-Media-Management.']];
+$('#whyGrid').innerHTML=WH.map(([t,e,d],k)=>`<article class="card reveal"><div class="art"><img src="why-${k+1}.svg" alt="${t}" loading="lazy"></div><div class="tx2"><h3>${t}<span style="margin-left:8px">${e}</span></h3><p>${d}</p></div></article>`).join('');
 
 /* testimonials */
 const T=[['Einblicke in die Konkurrenz und ein regelmäßigerer Veröffentlichungsrhythmus haben meinen Workflow verändert.','Morgan K.','Wellness-Creator','morgan.webp'],
@@ -537,7 +555,7 @@ $('#faqCols').innerHTML=`<div class="col">${F.slice(0,4).map(qa).join('')}</div>
 $('#faqCols').addEventListener('click',e=>{const b=e.target.closest('.qa button');if(b)b.parentElement.classList.toggle('open')});
 
 /* footer platforms */
-$('#footPl').innerHTML=P.map(p=>`<span><img src="${PF[p]}.svg" alt="">${p}</span>`).join('');
+$('#footPl').innerHTML=TABS.map(p=>`<span><img src="${PF[p]}-a.svg" alt="">${p}</span>`).join('');
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
