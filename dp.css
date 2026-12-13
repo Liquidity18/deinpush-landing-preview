@@ -228,6 +228,16 @@ header .kt{display:inline-flex;align-items:center;gap:8px;font:600 17px/1 Figtre
 @media(max-width:640px){.wallgrid{columns:1;max-height:900px}}
 
 /* faq – wie dein-push.de */
+.faq{position:relative;overflow:hidden;background:#EFF0FC;padding:40px 0 120px}
+.faq .faqbg{position:absolute;inset:0;background:#FAFAFB url(faq-bg.webp) top center/max(1920px,100%) auto no-repeat;pointer-events:none}
+.faq h2{margin-top:16px}
+.faq .wrap{max-width:1460px}
+.faq .cols{gap:12px 28px!important}
+.faq .col{gap:12px!important}
+.faq .qa button{min-height:74px;padding:16px 24px}
+.faqmore{margin:20px 0 0;font:500 16px/24px Figtree;color:var(--brand-text)}
+.faqmore a{font-weight:800;color:var(--brand-navy);text-decoration:underline;text-underline-offset:3px}
+.faqmore a:hover{color:var(--brand-blue)}
 .faq .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px;align-items:start}
 .faq .col{display:flex;flex-direction:column;gap:20px}
 .qa{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}

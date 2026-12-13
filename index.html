@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DeinPush | KI-Marketingplattform – Vorschau</title>
-<link rel="stylesheet" href="dp.css?v=1797175067">
+<link rel="stylesheet" href="dp.css?v=1797175439">
 </head>
 <body>
 <div class="xbar"><div class="bgd"></div><div class="in">
@@ -179,12 +179,13 @@
 </section>
 
 <!-- FAQ -->
-<section class="sec faq soft2 center" id="fl-fragen">
- <div class="bgimg" style="background-image:url(https://dein-push.de/img/seo/BG-4-scaled-1.webp)"></div>
+<section class="faq center" id="fl-fragen">
+ <div class="faqbg"></div>
  <div class="wrap" style="position:relative">
   <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg>FAQ</span>
-  <h2>Häufig gestellte <span class="hl">Fragen</span></h2>
+  <h2>Häufig gestellte <span class="hl">Fragen &amp; Antworten</span></h2>
   <div class="cols" id="faqCols" style="text-align:left"></div>
+  <p class="faqmore">Deine Frage war nicht dabei? <a href="#">Alle FAQ’s anschauen.</a></p>
  </div>
 </section>
 
@@ -299,8 +300,8 @@ const F=[['Ist DeinPush sicher für mein Social-Media-Konto?','Ja. DeinPush verb
 ['Funktioniert das für jede Art von Konto?','Ja. Ob Fitness, Mode, Food oder ein anderes Thema – DeinPush passt die Tools an deine Nische an.'],
 ['Ist DeinPush eine Software für Social-Media-Management?','Ja. DeinPush ist eine Software für Wettbewerbsanalyse, KI-gestützte Content-Erstellung, Beitragsplanung und Workflow-Automatisierung. Es ist kein Marktplatz für Interaktionen, kein Bot-Dienst und kein Anbieter von Kennzahlen ohne Aussagekraft.'],
 ['Wie lauten eure Rückerstattungsbedingungen?','Du kannst innerhalb von 30 Tagen nach dem Kauf eine Rückerstattung beantragen. Unser Support-Team prüft den Antrag und entscheidet darüber. Rückerstattungen gelten nicht für Gratisguthaben oder Aktionsleistungen. DeinPush garantiert keine bestimmten Ergebnisse auf den Plattformen. Die vollständigen Bedingungen findest du in unseren Rückerstattungs- und Abrechnungsrichtlinien.']];
-const qa=([q,a],k)=>`<div class="qa${k===0?' open':''}"><button>${q}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button><div class="a"><div><p>${a}</p></div></div></div>`;
-$('#faqCols').innerHTML=`<div class="col">${F.slice(0,4).map(qa).join('')}</div><div class="col">${F.slice(4).map((x,k)=>qa(x,k+4)).join('')}</div>`;
+const qa=([q,a],k)=>`<div class="qa${k===2?' open':''}"><button>${q}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button><div class="a"><div><p>${a}</p></div></div></div>`;
+$('#faqCols').innerHTML=`<div class="col">${F.slice(0,3).map(qa).join('')}</div><div class="col">${F.slice(3).map((x,k)=>qa(x,k+3)).join('')}</div>`;
 $('#faqCols').addEventListener('click',e=>{const b=e.target.closest('.qa button');if(b)b.parentElement.classList.toggle('open')});
 
 /* footer platforms */
