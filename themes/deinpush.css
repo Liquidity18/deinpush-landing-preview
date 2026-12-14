@@ -274,3 +274,5 @@
 #fl-ablauf .sc-row .mock .art{aspect-ratio:5/4}
 @media(max-width:900px){#fl-ablauf .sc-row .mock .art{aspect-ratio:auto;min-height:340px}}
 #fl-warum .card:nth-child(2) .art img{padding:0;object-fit:cover;width:100%;height:100%}
+/* Darum: Titel + Text zentriert */
+#fl-warum .card .tx2{text-align:center}#fl-warum .card .tx2 h3{justify-content:center}
