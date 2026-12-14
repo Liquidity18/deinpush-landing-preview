@@ -114,3 +114,13 @@
   });
   document.addEventListener('click', () => document.querySelectorAll('.dd.open').forEach((x) => x.classList.remove('open')));
 })();
+/* Schritte S1: Liste links, Bild rechts – Klick wechselt, sonst automatisch alle 6 s */
+(() => {
+  const r = document.querySelector('[data-s1]'); if (!r) return;
+  const its = [...r.querySelectorAll('.it')], pis = [...r.querySelectorAll('.pi')];
+  let cur = 1, t = null, vis = false;
+  const go = (i) => { cur = i; its.forEach((e) => e.classList.toggle('on', +e.dataset.i === i)); pis.forEach((e) => e.classList.toggle('on', +e.dataset.i === i)); };
+  const run = () => { clearTimeout(t); if (!vis || r.classList.contains('hold')) return; t = setTimeout(() => { go(cur % its.length + 1); run(); }, 6000); };
+  its.forEach((e) => e.addEventListener('click', () => { r.classList.add('hold'); clearTimeout(t); go(+e.dataset.i); }));
+  new IntersectionObserver(([en]) => { vis = en.isIntersecting; if (vis) { its.forEach((e) => { const p = e.querySelector('.pg'); if (p) { p.style.display = 'none'; p.offsetHeight; p.style.display = ''; } }); run(); } else clearTimeout(t); }, { threshold: .35 }).observe(r);
+})();

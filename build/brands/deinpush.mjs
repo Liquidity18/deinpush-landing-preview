@@ -1,3 +1,4 @@
+import { readFileSync } from 'fs';
 import { de } from './de.mjs';
 
 const N = 'DeinPush';
@@ -67,5 +68,8 @@ export default {
       Rechtliches: ['Impressum', 'Datenschutz', 'AGB', 'Widerrufsbelehrung', 'Cookie-Einstellungen', 'Verträge hier kündigen'],
     },
     legal: `${N} ist eine Software für Social-Media-Analyse, KI-gestützte Content-Erstellung und Beitragsplanung. Meta, Google, Facebook, Instagram, TikTok, YouTube, Twitch und deren Tochterunternehmen sind weder mit ${N} verbunden noch unterstützen oder sponsern sie ${N}. Alle Logos, Marken und Markennamen gehören ihren jeweiligen Inhabern.` },
-  sections: ['heroTiles', 'textCards', 'steps', 'why', 'reviews', 'faq', 'final'],
+  rawS1: readFileSync(new URL('./dp-steps-s1.html', import.meta.url), 'utf8'),
+  rawS4: readFileSync(new URL('./dp-steps-s4.html', import.meta.url), 'utf8'),
+  extraCss: ['dp-steps.css'],
+  sections: ['heroTiles', 'textCards', 'rawS1', 'rawS4', 'why', 'reviews', 'faq', 'final'],
 };

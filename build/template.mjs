@@ -99,6 +99,8 @@ export function render(b) {
   const u = (x) => (/^https?:/.test(x) ? x : R + x); // '' oder '../'
   const S = b.steps.items;
   const sections = {
+    rawS1: () => b.rawS1 || '',
+    rawS4: () => b.rawS4 || '',
     hero: () => `
 <!-- HERO -->
 <section class="hero" id="start">
@@ -287,7 +289,7 @@ ${S.map((s, k) => `   <div class="step reveal">
 <title>${b.title}</title>
 ${b.head || ''}
 <link rel="stylesheet" href="${R}shared/base.css?v=${b.v}">
-<link rel="stylesheet" href="${R}themes/${b.key}.css?v=${b.v}">
+<link rel="stylesheet" href="${R}themes/${b.key}.css?v=${b.v}">${(b.extraCss||[]).map((f) => `<link rel="stylesheet" href="${R}themes/${f}?v=${b.v}">`).join('')}
 </head>
 <body class="brand-${b.key}">
 ${b.announce ? b.announce.html : ''}
