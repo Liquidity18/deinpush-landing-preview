@@ -24,3 +24,4 @@
 .pill>svg,.pill>img{display:none!important}
 .ftv .f1 .brand p{font-size:12px!important;line-height:18px!important}
 .ftv{background:linear-gradient(180deg,rgba(239,240,252,0) 0%,#EFF0FC 100%)}
+.ftv .f1 .blk{display:flex;gap:20px;flex-wrap:wrap}.ftv .f1 .blk a{font:600 13px/1 var(--font);color:var(--brand-text);text-decoration:none}.ftv .f1 .blk a:hover{color:var(--brand-blue)}
