@@ -213,3 +213,4 @@
 #fl-ablauf .txt .num{display:none}
 #fl-ablauf .txt::before{content:counter(st,decimal-leading-zero);display:block;margin-bottom:-6px;font:900 88px/1 var(--font);color:transparent;-webkit-text-stroke:1.5px #C9D3EA}
 @media(max-width:900px){#fl-ablauf .txt::before{font-size:64px}}
+.hero .pill.eyebrow{padding-left:8px;gap:6px}
