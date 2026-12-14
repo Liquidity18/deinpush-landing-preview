@@ -241,6 +241,8 @@ ${S.map((s, k) => `   <div class="step reveal">
     why: b.why.cards,
     wall: b.reviews.items,
     faq: b.faq.items,
+    faqClosed: !!b.faq.closed,
+    faqSplit: !!b.faq.even,
     reviewSource: null, // "Verifiziert von …" pro Karte aus
     starColor: b.rating.starColor || null,
     countdownEnd: b.announce?.countdownEnd || null,

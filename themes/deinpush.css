@@ -20,3 +20,5 @@
 .faq .faqbg{background:var(--sec-grad),#fff}.wall{background:var(--sec-grad),#fff}
 .soft,.soft2{background:var(--sec-grad),#fff}.why .bgimg{display:none}
 .ftv .f6{background:var(--sec-grad),#fff}
+/* Sektions-Badges nur mit Text */
+.pill>svg,.pill>img{display:none!important}
