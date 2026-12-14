@@ -205,3 +205,5 @@
 /* Buttons: kein Schatten, nur beim Hover */
 .btn,.cf-btn,.why-btn,.arrows button,header .btn,header a.cta{box-shadow:none!important;transition:background-color .2s,box-shadow .2s,transform .2s}
 .btn:not(.ghost):hover,.cf-btn:hover,.why-btn:hover,.arrows button:hover{box-shadow:0 10px 22px -8px rgba(1,118,251,.55)!important}
+.hero .pill.eyebrow{padding-left:12px;gap:7px}
+.hero .pill.eyebrow::before{width:16px;height:17px}
