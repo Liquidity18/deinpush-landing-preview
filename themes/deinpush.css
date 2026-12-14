@@ -237,3 +237,5 @@
 @media(max-width:1023px){#fl-warum .grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){#fl-warum .grid{grid-template-columns:1fr}#fl-warum .card{display:flex;grid-template-columns:none}}
 #fl-warum .card{align-items:stretch}
+/* Schritte: Verbindungslinie C1 */
+#fl-ablauf .steps::before,#fl-ablauf .step::after{display:none!important}#fl-ablauf .cn{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}#fl-ablauf .cn path{fill:none;stroke:#E1E5EE;stroke-width:1.5}#fl-ablauf .cn circle{fill:#fff;stroke:#D5DBE7;stroke-width:1.5}#fl-ablauf .step{position:relative;z-index:1}#fl-ablauf .steps{gap:120px!important}@media(max-width:900px){#fl-ablauf .cn{display:none}#fl-ablauf .steps{gap:72px!important}}

@@ -317,7 +317,7 @@ ${b.footer.only ? '' : `<div class="ftsw" id="ftsw" aria-label="Footer-Variante 
 <script>
 const D=${JSON.stringify(data)};
 </script>
-<script src="${R}shared/landing.js?v=${b.v}"></script>
+<script src="${R}shared/landing.js?v=${b.v}"></script>${(b.extraJs||[]).map((f) => `<script src="${R}themes/${f}?v=${b.v}"></script>`).join('')}
 </body>
 </html>
 `;

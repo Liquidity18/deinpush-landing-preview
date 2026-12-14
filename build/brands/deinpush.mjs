@@ -72,5 +72,6 @@ export default {
   rawS1: readFileSync(new URL('./dp-steps-s1.html', import.meta.url), 'utf8'),
   rawS4: readFileSync(new URL('./dp-steps-s4.html', import.meta.url), 'utf8'),
   extraCss: ['dp-steps.css', 'dp-ui.css'],
+  extraJs: ['dp-linie.js'],
   sections: ['heroTiles', 'textCards', 'steps', 'why', 'reviews', 'faq', 'final'],
 };
