@@ -182,7 +182,7 @@ ${b.text.lines.map((t) => `   <p data-t="${esc(t)}"></p>`).join('\n')}
   <div class="steps">
 ${S.map((s, k) => `   <div class="step reveal">
     <div class="txt"><span class="num">${ic.stepCheck}${b.steps.label} 0${k + 1}</span><h3>${s.h3}</h3><p>${s.p}</p></div>
-    <div class="mock"><div class="art"><div class="ui">${mock(k, s.m, R)}</div></div></div>
+    <div class="mock"><div class="art"><div class="ui">${s.m && s.m.html ? s.m.html : mock(k, s.m, R)}</div></div></div>
    </div>`).join('\n')}
   </div>
  </div>
