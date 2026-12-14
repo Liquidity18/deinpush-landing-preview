@@ -70,7 +70,7 @@
   set('#whyGrid', D.why.map(([t, e, d], k) => `<article class="card reveal"><div class="art"><img src="${R}why-${k + 1}.svg" alt="" loading="lazy"></div><div class="tx2"><h3>${t}<span class="emo">${e}</span></h3><p>${d}</p></div></article>`).join(''));
 
   /* Bewertungen */
-  set('#wall', D.wall.map(([t, q, n, r, f]) => `<article class="rv"><div class="tp"><span class="tstars">${('<i>' + star + '</i>').repeat(5)}</span></div><h3>${t}</h3><p>${D.words.qo || '„'}${q}${D.words.qc || '“'}</p><div class="ft"><img src="${IMG + f}" alt="" loading="lazy"><div><b>${n}</b><span>${r}</span></div></div></article>`).join(''));
+  set('#wall', D.wall.map(([t, q, n, r, f]) => `<article class="rv"><div class="tp"><img class="st" src="${R}stars-5.svg" width="136" height="24" alt="5/5"></div><h3>${t}</h3><p>${D.words.qo || '„'}${q}${D.words.qc || '“'}</p><div class="ft"><img src="${IMG + f}" alt="" loading="lazy"><div><b>${n}</b><span>${r}</span></div></div></article>`).join(''));
 
   /* FAQ */
   const qa = ([q, a], k) => `<div class="qa${k === 2 ? ' open' : ''}"><button>${q}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button><div class="a"><div><p>${a}</p></div></div></div>`;

@@ -324,3 +324,22 @@ header .bar{max-width:1320px}
 .wallgrid{max-height:none}
 .wallgrid::after{display:none}
 .rv .ft span{display:block;margin-top:2px}
+
+/* Bewertungen – nach Vorlage (Sterne-Leiste, 3er-Raster, untere Reihe läuft aus) */
+.wall{background:var(--wall-bg,#FAFAFA)}
+.wall .pill img{width:16px;height:16px}
+.wallgrid{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px;text-align:left;
+ -webkit-mask:linear-gradient(to bottom,#000 calc(100% - 140px),transparent 100%);mask:linear-gradient(to bottom,#000 calc(100% - 140px),transparent 100%)}
+.wallgrid .rv{margin:0;padding:22px 22px 20px;border:1px solid #E7EAF0;border-radius:16px;box-shadow:none;display:flex;flex-direction:column}
+.rv .tp .st{height:24px;width:auto}
+.wallgrid .rv h3{margin-top:18px;font:800 22px/28px var(--font)}
+.wallgrid .rv p{margin:8px 0 0;font:500 15px/21px var(--font);flex:1}
+.wallgrid .rv .ft{margin-top:18px}
+.wallgrid .rv .ft img{width:44px;height:44px}
+.wallgrid .rv .ft b{font:800 16px/1.2 var(--font)}
+.wallgrid .rv .ft span{display:block;margin-top:2px;font:500 14px/1.3 var(--font);color:var(--muted)}
+.wallsum{margin-top:20px;font:500 16px/1.5 var(--font);color:var(--brand-navy)}
+.tsl{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font:700 17px/1 var(--font);color:var(--brand-navy)}
+.wall .disc{margin-top:18px}
+@media(max-width:1023px){.wallgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.wallgrid{grid-template-columns:1fr}.wallgrid .rv:nth-child(n+5){display:none}}

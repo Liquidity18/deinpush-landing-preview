@@ -12,3 +12,4 @@
  --xbar-img:url(https://dein-push.de/img/weihnachten/leiste-gruen.webp);
  --xbar-img-m:url(https://dein-push.de/img/weihnachten/leiste-gruen-mobil.webp);
 }
+:root{--wall-bg:#FAFAFA url(../reviews-bg.webp) top center/max(1920px,100%) auto no-repeat}
