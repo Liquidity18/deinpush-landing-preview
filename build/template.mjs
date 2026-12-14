@@ -194,7 +194,15 @@ ${S.map((s, k) => `   <div class="step reveal">
   ${b.reviews.disc ? `<div class="disc">${b.reviews.disc}</div>` : ''}
  </div>
 </section>`,
-    faq: () => `
+    faq: () => b.faq.layout === 'side' ? `
+<!-- FAQ (Titel links, Fragen rechts) -->
+<section class="faq faq-side" id="fl-fragen">
+ <div class="faqbg"></div>
+ <div class="wrap fs">
+  <div class="fsl"><span class="pill">${ic.q}FAQ</span><h2>${b.faq.h2}</h2><p>${b.faq.side}</p><a class="fslk" href="#fl-fuss">${b.faq.sideLink} →</a></div>
+  <div class="cols one" id="faqCols" data-one="1"></div>
+ </div>
+</section>` : `
 <!-- FAQ -->
 <section class="faq center" id="fl-fragen">
  <div class="faqbg"></div>

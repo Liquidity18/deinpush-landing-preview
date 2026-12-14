@@ -487,3 +487,10 @@ header .bar{max-width:1320px}
 @media(max-width:900px){.cf h2{font-size:40px;line-height:46px}.cf-an{display:none}}
 @media(max-width:560px){.cf{min-height:520px}.cf h2{font-size:32px;line-height:38px}.cf p{font-size:16px}.cf-ck{flex-direction:column;align-items:center}}
 @media(min-width:900px){.hero-tiles .hsub{white-space:nowrap}}
+/* FAQ: Titel links, Fragen rechts */
+.faq-side .fs{position:relative;display:grid;grid-template-columns:380px 1fr;gap:64px;align-items:start;text-align:left}
+.faq-side .fsl{position:sticky;top:110px}.faq-side .fsl h2{margin-top:16px;text-align:left}
+.faq-side .fsl p{margin:16px 0 0;font:500 17px/1.55 var(--font);color:var(--brand-text)}
+.faq-side .fslk{display:inline-block;margin-top:18px;font:800 16px/1 var(--font);color:var(--brand-blue);text-decoration:none}.faq-side .fslk:hover{text-decoration:underline}
+.faq-side .cols.one{grid-template-columns:1fr;margin-top:0}
+@media(max-width:900px){.faq-side .fs{grid-template-columns:1fr;gap:28px}.faq-side .fsl{position:static}}

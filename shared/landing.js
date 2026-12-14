@@ -75,7 +75,7 @@
 
   /* FAQ */
   const qa = ([q, a], k) => `<div class="qa${k === 0 ? ' open' : ''}"><button>${q}<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="a"><div><p>${a}</p></div></div></div>`;
-  const fc = set('#faqCols', `<div class="col">${D.faq.slice(0, 3).map(qa).join('')}</div><div class="col">${D.faq.slice(3).map((x, k) => qa(x, k + 3)).join('')}</div>`);
+  const fc = set('#faqCols', $('#faqCols')?.dataset.one ? `<div class="col">${D.faq.map(qa).join('')}</div>` : `<div class="col">${D.faq.slice(0, 3).map(qa).join('')}</div><div class="col">${D.faq.slice(3).map((x, k) => qa(x, k + 3)).join('')}</div>`);
   if (fc) fc.addEventListener('click', (e) => { const b = e.target.closest('.qa button'); if (b) b.parentElement.classList.toggle('open'); });
 
   /* Footer-Plattformen */
