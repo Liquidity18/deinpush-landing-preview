@@ -22,3 +22,4 @@
 .ftv .f6{background:var(--sec-grad),#fff}
 /* Sektions-Badges nur mit Text */
 .pill>svg,.pill>img{display:none!important}
+.ftv .f1 .brand p{font-size:12px!important;line-height:18px!important}
