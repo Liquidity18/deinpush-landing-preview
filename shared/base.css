@@ -362,3 +362,17 @@ header .bar{max-width:1320px}
 .faq .qa.open button{min-height:0;padding:24px 24px 8px}
 .faq .qa .a p{padding-bottom:22px}
 @media(max-width:900px){.faq .qa.open button{padding:22px 24px 6px}}
+
+/* Hero-Variante: Plattform-Kacheln (H6) */
+.hero-tiles .hsub{margin:16px auto 0;max-width:620px;text-align:center;font:500 18px/28px var(--font)}
+.ptiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:32px;width:100%;max-width:1060px}
+.ptile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 10px 22px;border-radius:18px;background:#fff;border:1px solid var(--line2);box-shadow:0 18px 50px -28px rgba(0,16,75,.35);transition:transform .2s,box-shadow .2s,border-color .2s}
+.ptile:hover{transform:translateY(-4px);border-color:#BFD9FB;box-shadow:0 24px 50px -24px rgba(0,16,75,.4)}
+.ptile img{width:52px;height:52px}
+.ptile b{font:800 19px/1.2 var(--font);color:var(--brand-navy)}
+.ptile span{display:inline-flex;align-items:center;gap:2px;font:700 14px/1 var(--font);color:var(--brand-link)}
+.ptile span svg{width:14px;height:14px}
+.hero-tiles .checks{margin-top:22px}
+.hero-tiles .ptrust{border-top:0;margin-top:14px;padding-top:0}
+@media(max-width:900px){.ptiles{grid-template-columns:repeat(2,1fr)}.ptile:last-child{grid-column:span 2}}
+@media(max-width:640px){.ptiles{grid-template-columns:1fr;gap:10px;margin-top:24px}.ptile:last-child{grid-column:auto}.ptile{flex-direction:row;justify-content:flex-start;gap:14px;padding:14px 16px;text-align:left}.ptile img{width:40px;height:40px}.ptile b{flex:1;font-size:17px}.hero-tiles .vsep{display:none}}

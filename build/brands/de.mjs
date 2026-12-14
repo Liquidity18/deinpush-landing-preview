@@ -22,6 +22,8 @@ export const de = (N) => ({
     h1b: 'mit smarter KI',
     cta: 'Jetzt starten',
     checks: ['Start in 2 Minuten', 'Ohne Passwort', '30-Tage-Garantie'],
+    tilesSub: '👉 Wähle dein Netzwerk, verbinde dein Profil und deine KI legt sofort los.',
+    tileCta: 'Jetzt starten',
   },
   plat: {
     pill: 'Schnellstart',
@@ -133,7 +135,7 @@ export const de = (N) => ({
     copy: `© 2026 ${N}. Alle Rechte vorbehalten.`,
     links: ['Impressum', 'Datenschutzerklärung', 'Allgemeine Geschäftsbedingungen', 'Widerrufsbelehrung', 'Vertrag widerrufen', 'Preise', 'Kontakt'],
   },
-  sections: ['hero', 'logos', 'text', 'steps', 'why', 'reviews', 'faq', 'final'],
+  sections: ['heroTiles', 'logos', 'text', 'steps', 'why', 'reviews', 'faq', 'final'],
 });
 
 export const xbar = ({ code, img, imgM }) => `<div class="xbar"><div class="bgd"></div><div class="in">

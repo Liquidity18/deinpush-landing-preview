@@ -66,6 +66,25 @@ export function render(b) {
   </div>
  </div>
 </section>`,
+    heroTiles: () => `
+<!-- HERO (Plattform-Kacheln) -->
+<section class="hero hero-tiles" id="start">
+ <div class="bgi"></div><div class="fade"></div>
+ <div class="in">
+  <span class="pill eyebrow">${ic.spark}${b.hero.eyebrow}</span>
+  <h1>${b.hero.h1a} <span class="rot" id="rot"><span>${b.platforms.rotate[0]}</span></span><br>${b.hero.h1b}</h1>
+  <p class="hsub">${b.hero.tilesSub}</p>
+  <div class="ptiles" id="plattform">
+${b.platforms.tabs.map((p) => `   <a class="ptile" href="#fl-ablauf"><img src="https://dein-push.de/img/adhero/tab-${b.platforms.files[p]}.svg" alt="" width="52" height="52"><b>${p}</b><span>${b.hero.tileCta} ${ic.arrow}</span></a>`).join('\n')}
+  </div>
+  <div class="checks">${b.hero.checks.map((c) => `<span>${ic.check}${c}</span>`).join('')}</div>
+  <div class="ptrust">
+   <span class="rating"><b style="font-weight:900">${b.rating.score}</b><span class="stars" id="stars5"></span><span style="color:var(--muted)">${b.rating.label}</span></span>
+   <span class="vsep"></span>
+   <span class="avs"><span class="avrow" id="heroAv"></span><span>${b.rating.people}</span></span>
+  </div>
+ </div>
+</section>`,
     logos: () => `
 <!-- LOGOS -->
 <section class="logos">
