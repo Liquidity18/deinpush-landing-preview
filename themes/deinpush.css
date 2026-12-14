@@ -166,3 +166,24 @@
 .final2{padding-top:56px;padding-bottom:56px}
 }
 @media(min-width:768px){#fl-fragen{padding-bottom:103px}}
+/* Schritte: verbindende Linie in der Mitte, füllt sich beim Scrollen */
+@media(min-width:901px){
+#fl-ablauf .steps{position:relative}
+#fl-ablauf .steps::before{content:"";position:absolute;left:50%;top:var(--lt,0);bottom:var(--lb,0);width:2px;margin-left:-1px;border-radius:2px;background:linear-gradient(var(--brand-blue) var(--lp,0%),#DCE3F3 var(--lp,0%))}
+#fl-ablauf .step{position:relative}
+#fl-ablauf .step::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2px solid #C9D6F3;box-shadow:0 0 0 6px #fff;transition:background .3s,border-color .3s,box-shadow .3s}
+#fl-ablauf .step.on::after{background:var(--brand-blue);border-color:var(--brand-blue);box-shadow:0 0 0 6px #fff,0 0 0 10px rgba(1,118,251,.12)}
+}
+#fl-ablauf .mock .art{min-height:0;padding:36px 28px}@media(max-width:900px){#fl-ablauf .mock .art{padding:22px 14px}}
+/* Abstand zwischen Sektionen 200px */
+@media(min-width:768px){
+.hero .in{padding-bottom:100px}
+#fl-was,#fl-ablauf,#fl-warum,#fl-stimmen,#fl-fragen{padding-top:100px;padding-bottom:100px}
+#fl-fragen{padding-bottom:119px}
+.final2{padding-top:100px;padding-bottom:100px}
+}
+/* Schritte: Bildrahmen einheitlich niedrig */
+#fl-ablauf .mock .art{min-height:360px}
+#fl-ablauf .step .ui .row:nth-child(n+4){display:none}
+#fl-ablauf #interRows .row:nth-child(n+3){display:none}
+#fl-ablauf .mock .art{min-height:384px}@media(max-width:900px){#fl-ablauf .mock .art{min-height:0}}

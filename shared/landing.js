@@ -124,3 +124,18 @@
   its.forEach((e) => e.addEventListener('click', () => { r.classList.add('hold'); clearTimeout(t); go(+e.dataset.i); }));
   new IntersectionObserver(([en]) => { vis = en.isIntersecting; if (vis) { its.forEach((e) => { const p = e.querySelector('.pg'); if (p) { p.style.display = 'none'; p.offsetHeight; p.style.display = ''; } }); run(); } else clearTimeout(t); }, { threshold: .35 }).observe(r);
 })();
+/* Schritte: Linie zwischen den Spalten, Fortschritt beim Scrollen */
+(() => {
+  const w = document.querySelector('#fl-ablauf .steps'); if (!w) return;
+  const st = [...w.querySelectorAll('.step')]; if (st.length < 2) return;
+  const upd = () => {
+    const wr = w.getBoundingClientRect();
+    const c = st.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2 - wr.top; });
+    const t = c[0], b = c[c.length - 1];
+    w.style.setProperty('--lt', t + 'px'); w.style.setProperty('--lb', (wr.height - b) + 'px');
+    const y = innerHeight * 0.55 - wr.top;
+    w.style.setProperty('--lp', Math.max(0, Math.min(100, (y - t) / (b - t) * 100)) + '%');
+    st.forEach((s, i) => s.classList.toggle('on', y >= c[i]));
+  };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); setTimeout(upd, 800);
+})();
