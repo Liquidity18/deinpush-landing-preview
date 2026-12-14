@@ -494,3 +494,10 @@ header .bar{max-width:1320px}
 .faq-side .fslk{display:inline-block;margin-top:18px;font:800 16px/1 var(--font);color:var(--brand-blue);text-decoration:none}.faq-side .fslk:hover{text-decoration:underline}
 .faq-side .cols.one{grid-template-columns:1fr;margin-top:0}
 @media(max-width:900px){.faq-side .fs{grid-template-columns:1fr;gap:28px}.faq-side .fsl{position:static}}
+/* CTA-Frame: Meilensteine an den Punkten, Texte mit Trennern */
+.cf .an{width:100%;height:100%;display:flex;justify-content:center;font-family:var(--font);color:#fff}.cf .an.up{align-items:flex-end}.cf .an.dn{align-items:flex-start}
+.cf .mil{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);text-align:left}
+.cf .mil small{display:block;font:700 10px/1 var(--font);color:rgba(255,255,255,.6)}.cf .mil b{display:block;margin-top:4px;font:900 18px/1 var(--font)}.cf .mil span{display:block;margin-top:3px;font:600 10px/1.2 var(--font);color:rgba(255,255,255,.65)}
+.cf .mil.hot{background:#0176FB;border-color:#0176FB;box-shadow:0 12px 26px -8px rgba(1,118,251,.8)}.cf .mil.hot small,.cf .mil.hot span{color:rgba(255,255,255,.85)}
+.cf-ck.plain{gap:0}.cf-ck.plain li{padding:0 18px;color:rgba(255,255,255,.85)}.cf-ck.plain li+li{border-left:1px solid rgba(255,255,255,.25)}
+@media(max-width:560px){.cf-ck.plain{flex-direction:column;gap:8px}.cf-ck.plain li+li{border-left:0}}

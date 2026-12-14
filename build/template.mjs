@@ -78,12 +78,18 @@ function footerF0(b, u) {
 
 export const CF_AREA = 'M74.5 467H67.5V526H1388V97L1333.5 126.5L1288.5 160L1252.5 163.5L1215 183.5L1178.5 160L1141 173L1104 169.5L1063 202.5L1029 242L958 302L918.5 305.5L882 303L810 336L773 331.5L736.5 341.5L698.5 331.5L625 354L552.5 349.5L479 382L436.5 371.5L367.5 364.5L292.5 392.5L258 424H220L183.5 418L148 425L109.5 439.5L74.5 467Z';
 export const CF_DOTS = [[184,418],[369,364],[1104,170],[1288,158]];
+export function cfDots(list) {
+  if (!list) return '';
+  const W = 170, H = 110;
+  return list.map(([a, bb, c, hot], i) => { const [x, y] = CF_DOTS[i]; const up = i < 2; const fx = Math.max(76, Math.min(x - W / 2, 1380 - W));
+    return `<foreignObject class="cf-an" x="${fx}" y="${up ? y - H - 18 : y + 18}" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" class="an ${up ? 'up' : 'dn'}"><div class="mil${hot ? ' hot' : ''}"><small>${a}</small><b>${bb}</b><span>${c}</span></div></div></foreignObject>`; }).join('');
+}
 export function cfFrame(f, annot = '') {
   const lines = CF_DOTS.map(([x]) => `<line x1="${x}" y1="44" x2="${x}" y2="520" stroke="url(#cfg)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6" opacity=".2"/>`).join('');
   const dots = CF_DOTS.map(([x, y]) => `<circle class="dg" cx="${x}" cy="${y}" r="12"/><circle class="dt" cx="${x}" cy="${y}" r="6"/>`).join('');
   const ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
   return `<div class="cf"><svg class="cf-bg" viewBox="68 44 1320 476" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cfg" x1="0" y1="44" x2="0" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="cfa" x1="0" y1="97" x2="0" y2="526" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${lines}<path d="${CF_AREA}" fill="url(#cfa)" fill-opacity=".1" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/>${dots}${annot}</svg>
-<div class="cf-in"><span class="cf-ic"><i></i><i></i><i></i><img src="cta-icon.svg" alt=""></span><h2>${f.h2}</h2><p>${f.sub}</p><a class="cf-btn" href="#start">${f.cta} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><ul class="cf-ck">${(f.checks||[]).map(c => `<li>${ck}${c}</li>`).join('')}</ul></div></div>`;
+<div class="cf-in">${f.noIcon ? '' : '<span class="cf-ic"><i></i><i></i><i></i><img src="cta-icon.svg" alt=""></span>'}<h2>${f.h2}</h2><p>${f.sub}</p><a class="cf-btn" href="#start">${f.cta} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><ul class="cf-ck${f.plain ? ' plain' : ''}">${(f.checks||[]).map(c => `<li>${f.plain ? '' : ck}${c}</li>`).join('')}</ul></div></div>`;
 }
 
 export function render(b) {
@@ -233,7 +239,7 @@ ${S.map((s, k) => `   <div class="step reveal">
 </section>`,
     final: () => b.final.frame ? `
 <!-- CTA -->
-<section class="final2" id="jetzt"><div class="wrap">${cfFrame(b.final)}</div></section>` : `
+<section class="final2" id="jetzt"><div class="wrap">${cfFrame(b.final, cfDots(b.final.dots))}</div></section>` : `
 <!-- CTA -->
 <section class="final">
  <div class="wrap"><div class="box">
