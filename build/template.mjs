@@ -78,11 +78,10 @@ function footerF0(b, u) {
 
 export const CF_AREA = 'M74.5 467H67.5V526H1388V97L1333.5 126.5L1288.5 160L1252.5 163.5L1215 183.5L1178.5 160L1141 173L1104 169.5L1063 202.5L1029 242L958 302L918.5 305.5L882 303L810 336L773 331.5L736.5 341.5L698.5 331.5L625 354L552.5 349.5L479 382L436.5 371.5L367.5 364.5L292.5 392.5L258 424H220L183.5 418L148 425L109.5 439.5L74.5 467Z';
 export const CF_DOTS = [[184,418],[369,364],[1104,170],[1288,158]];
-export function cfDots(list) {
+export function cfDots(list, cls = '', W = 170, H = 110, icons = []) {
   if (!list) return '';
-  const W = 170, H = 110;
-  return list.map(([a, bb, c, hot], i) => { const [x, y] = CF_DOTS[i]; const up = i < 2; const fx = Math.max(76, Math.min(x - W / 2, 1380 - W));
-    return `<foreignObject class="cf-an" x="${fx}" y="${up ? y - H - 18 : y + 18}" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" class="an ${up ? 'up' : 'dn'}"><div class="mil${hot ? ' hot' : ''}"><small>${a}</small><b>${bb}</b><span>${c}</span></div></div></foreignObject>`; }).join('');
+  return list.map(([a, bb, c, hot], i) => { const [x, y] = CF_DOTS[i]; const up = i < 2; const fx = Math.max(76, Math.min(x - W / 2, 1366 - W));
+    return `<foreignObject class="cf-an" x="${fx}" y="${up ? y - H - 18 : y + 18}" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" class="an ${up ? 'up' : 'dn'}"><div class="mil ${cls}${hot ? ' hot' : ''}" style="--p:${(i + 1) * 25}%">${icons[i] ? `<em class="mi">${icons[i]}</em>` : ''}<i class="mn">${i + 1}</i><div class="mt"><small>${a}</small><b>${bb}</b><span>${c}</span></div><u class="mp"><s></s></u></div></div></foreignObject>`; }).join('');
 }
 export function cfFrame(f, annot = '') {
   const lines = CF_DOTS.map(([x]) => `<line x1="${x}" y1="44" x2="${x}" y2="520" stroke="url(#cfg)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6" opacity=".2"/>`).join('');

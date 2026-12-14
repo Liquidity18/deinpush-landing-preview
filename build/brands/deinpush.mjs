@@ -54,7 +54,7 @@ export default {
   steps,
   why: { ...base.why, small: '' },
   faq,
-  reviews: { ...base.reviews, sum: '', source: null, noStarIcon: true, h2: 'Wie Creator mit <span class="hl">DeinPush</span> arbeiten', tags: ['Konkurrenzanalyse', 'Konkurrenzanalyse', 'Planung', 'KI-Content', 'Auswertungen', 'Alles an einem Ort'] },
+  reviews: { ...base.reviews, sum: '', source: null, noStarIcon: true, lead: 'So erleben Creator ihren Alltag mit DeinPush: mehr Struktur, regelmäßigere Posts und neue Kooperationen.<br>Jeder Weg ist anders, denn wie schnell du wächst, hängt von deiner Nische und deinem Einsatz ab.', h2: 'Wie Creator mit <span class="hl">DeinPush</span> arbeiten', tags: ['Konkurrenzanalyse', 'Konkurrenzanalyse', 'Planung', 'KI-Content', 'Auswertungen', 'Alles an einem Ort'] },
   final: { ...base.final, frame: true, noIcon: true, plain: true, dots: [['Woche 1', 'Start', 'Konto verbunden'], ['Woche 2', 'Ideen', 'erste KI-Entwürfe'], ['Woche 4', 'Plan', 'Posts eingeplant'], ['Woche 8', 'Überblick', 'Auswertung, was wirkt', true]], h2: 'Mach aus Ideen<br><em>fertige Posts</em>', sub: 'Analysiere, erstelle und plane deine Inhalte an einem Ort.', cta: 'Konto erstellen', checks: FEATURES },
   footer: { ...base.footer, liveLegal: '', payImg: '', only: 'f1', ctaTitle: '', social: [], trust: ['DSGVO-konform', 'SOC 2 Typ II', 'Zahlungen nach PCI DSS', '256-Bit-Verschlüsselung'], locale2: [['lang', '🇩🇪 Deutsch'], ['cur', '€ EUR']], localeInBrand: true, legalOutside: true,
     tagline: `${N} ist dein KI-Arbeitsplatz für Social Media: Konkurrenzanalyse, KI-Content, Planung und Auswertung an einem Ort.`,

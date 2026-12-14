@@ -501,3 +501,7 @@ header .bar{max-width:1320px}
 .cf .mil.hot{background:#0176FB;border-color:#0176FB;box-shadow:0 12px 26px -8px rgba(1,118,251,.8)}.cf .mil.hot small,.cf .mil.hot span{color:rgba(255,255,255,.85)}
 .cf-ck.plain{gap:0}.cf-ck.plain li{padding:0 18px;color:rgba(255,255,255,.85)}.cf-ck.plain li+li{border-left:1px solid rgba(255,255,255,.25)}
 @media(max-width:560px){.cf-ck.plain{flex-direction:column;gap:8px}.cf-ck.plain li+li{border-left:0}}
+/* Meilenstein-Karten: Basis + Blur */
+.cf .mil{position:relative;display:flex;align-items:center;gap:10px;background:rgba(14,30,100,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.cf .mil .mn,.cf .mil .mi,.cf .mil .mp{display:none}
+.cf .mil .mt{min-width:0}
