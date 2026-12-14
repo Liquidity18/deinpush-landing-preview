@@ -68,7 +68,7 @@
   if ($('#zaraImg')) { $('#zaraImg').src = pic(D.postPics[0]); $('#marcusImg').src = pic(D.postPics[1]); }
 
   /* Warum-Karten */
-  set('#whyGrid', D.why.map(([t, e, d], k) => `<article class="card reveal"><div class="art"><img src="${R}why-${k + 1}.svg" alt="" loading="lazy"></div><div class="tx2"><h3>${t}<span class="emo">${e}</span></h3><p>${d}</p></div></article>`).join(''));
+  set('#whyGrid', D.why.map(([t, e, d], k) => `<article class="card reveal"><div class="art"><img src="${D.whyArt ? R + D.whyArt.replace('{n}', k + 1) : R + 'why-' + (k + 1) + '.svg'}" alt="" loading="lazy"></div><div class="tx2"><h3>${t}<span class="emo">${e}</span></h3><p>${d}</p></div></article>`).join(''));
 
   /* Bewertungen */
   set('#wall', D.wall.map(([t, q, n, r, f, d]) => `<article class="rv"><div class="tp"><img class="st" src="${R}stars-5.svg" width="136" height="24" alt="5/5">${d ? `<span class="dt">${d}</span>` : ''}</div><h3>${t}</h3><p>${D.words.qo || '„'}${q}${D.words.qc || '“'}</p><div class="ft"><img src="${pic(f)}" alt="" loading="lazy"><div class="who"><b>${n}</b><span>${r}</span></div>${D.reviewSource ? `<span class="ver">${D.words.verified || 'Verifiziert von'} <img src="${R}trustshop-icon.svg" width="18" height="18" alt=""><b>${D.reviewSource}</b></span>` : ''}</div></article>`).join(''));

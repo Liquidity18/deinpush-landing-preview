@@ -1,0 +1,151 @@
+/* FollowerWave – Design wie follower-wave.de
+   Schrift TT Firs Neue (überall Medium, wie die Live-Seite), Akzent #3D82FA,
+   Text #2E2E2E, Flächen #FAFAFA, Karten 16–18px rund mit weichem Blauschatten. */
+@font-face{font-family:"TT Firs Neue";font-weight:400 900;font-display:swap;src:url(../followerwave/ttfirsneue-500.woff) format('woff')}
+:root{
+ --font:"TT Firs Neue";
+ --brand-blue:#3D82FA;--brand-blue-dark:#2768E8;--brand-link:#3D82FA;
+ --brand-navy:#2E2E2E;--brand-sky:#EAF2FF;--brand-soft:#F3F7FF;--brand-text:#1D2327;
+ --muted:#595C5E;--line:#E9E8EF;--line2:#E9E8EF;--grad:#FAFAFA;
+ --fw-bg:#FAFAFA;--fw-card-shadow:0 10px 30px -5px rgba(61,130,250,.08);--fw-soft-shadow:0 0 5px rgba(46,46,46,.07);
+ --fw-news:#81AFFF;
+ --hero-bg:linear-gradient(180deg,#FAFAFA 0%,#fff 100%);
+ --faq-bg:#FAFAFA;
+ --why-bg:none;--final-bg:none;
+ --wall-bg:#fff;
+ --xbar-bg:#00487F;
+ --xbar-img:url(https://follower-wave.de/img/weihnachten/leiste-blau.webp);
+ --xbar-img-m:url(https://follower-wave.de/img/weihnachten/leiste-blau-mobil.webp);
+ --globe-1:#81AFFF;--globe-2:#3D82FA;
+ --accent:#E05FA8;--accent-soft:#FCEBF5;
+}
+body{font-family:var(--font),"Plus Jakarta Sans",system-ui,sans-serif;font-weight:500;color:var(--brand-text)}
+
+/* Überschriften: Medium statt Black, schwarz mit blauem Akzentwort */
+h1,h2,h3,h4{font-weight:500!important;letter-spacing:0}
+h2{color:#000;font-size:34px;line-height:1.15}
+@media(min-width:768px){h2{font-size:52px;line-height:57px}}
+.hero h1{font-size:clamp(32px,3.6vw,50px);line-height:1.14;color:var(--brand-navy)}
+.lead,.hsub{color:var(--muted);font-weight:500}
+
+/* Eyebrow wie „Jetzt verfügbar – TikTok Follower“: Pille mit Verlaufsrand */
+.pill,.step .num{border:1.5px solid transparent;border-radius:999px;padding:5px 13px;font:500 13px/19.5px var(--font);text-transform:none;color:var(--brand-text);
+ background:linear-gradient(#fff,#fff) padding-box,linear-gradient(160deg,#DF93E2 0%,#FCA740 100%) border-box;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.pill svg,.step .num svg{color:var(--brand-blue)}
+
+/* Buttons wie „Jetzt durchstarten“ / „Unsere Bestseller“ */
+.btn{border-radius:8px;font:500 16px/1 var(--font);border:2px solid rgba(46,46,46,.2);box-shadow:none;background-clip:padding-box}
+.btn:hover{background-color:var(--brand-blue-dark)}
+.btn.cta::before{display:none}
+.btn.ghost{background:transparent;color:var(--brand-blue);border:2px solid var(--brand-blue)}
+.btn.ghost:hover{background:var(--brand-sky)}
+.btn.white{background:#fff;color:var(--brand-blue);border-color:rgba(255,255,255,.6)}
+.btn.white:hover{background:#F3F7FF}
+
+/* Kopfzeile */
+header{border-bottom:0;box-shadow:0 4px 24px rgba(0,0,0,.05)}
+header .logo img{height:20px;width:auto}
+header nav{gap:24px}
+header nav a,header .kt{font:500 15px/1 var(--font);color:var(--brand-navy)}
+header .right .dv{height:28px}
+
+/* Aktionsleiste: Weihnachts-Artwork von follower-wave.de */
+.xbar .t,.xbar .m,.xbar .code{font-weight:500}
+.xbar .code{background:#6C985F}
+.xbar .cdn b{color:#BB3633;font-weight:500}
+
+/* Hero: Plattform-Karten wie die Kategorie-Karten (Hintergrundbild + Sechseck-Icon) */
+.hero .fade{display:none}
+.hero .in{padding-top:56px;padding-bottom:72px}
+@media(min-width:768px){.hero .in{padding-top:88px;padding-bottom:96px}}
+.hero-tiles .hsub{color:var(--muted)}
+.ptiles{gap:18px;max-width:1260px}
+.ptile{position:relative;overflow:hidden;gap:12px;padding:26px 16px 18px;border-radius:18px;border:1px solid var(--line);box-shadow:var(--fw-card-shadow);
+ background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.85) 48%,#fff 62%) ,var(--tile-bg,#fff) top center/cover no-repeat}
+.ptile[data-p=instagram]{--tile-bg:url(https://follower-wave.de/img/themes/wave/bg-instagram.jpg)}
+.ptile[data-p=tiktok]{--tile-bg:url(https://follower-wave.de/img/themes/wave/bg-tiktok.webp)}
+.ptile[data-p=youtube]{--tile-bg:url(https://follower-wave.de/img/themes/wave/bg-youtube.webp)}
+.ptile[data-p=twitch]{--tile-bg:url(https://follower-wave.de/img/themes/wave/bg-twitch.webp)}
+.ptile[data-p=facebook]{--tile-bg:url(https://follower-wave.de/img/themes/wave/bg-facebook.svg)}
+.ptile:hover{border-color:#C9DBFE;box-shadow:0 16px 40px -8px rgba(61,130,250,.22)}
+.ptile img{width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(61,130,250,.25))}
+.ptile b{font:500 24px/1.2 var(--font);color:var(--brand-navy)}
+.ptile span{align-self:stretch;justify-content:center;gap:6px;min-height:36px;border-radius:6px;background:var(--brand-blue);color:#fff;font:500 14px/1 var(--font)}
+.ptile:hover span{background:var(--brand-blue-dark)}
+.checks{font:500 14px/1 var(--font);color:var(--brand-text)}
+.rating,.avs{font-weight:500}
+.avs .du{font-weight:500}
+@media(max-width:640px){
+ .ptile{padding:12px 14px;background:#fff}
+ .ptile img{width:44px;height:44px;filter:none}
+ .ptile b{font-size:18px}
+ .ptile span{align-self:center;min-height:32px;padding:0 12px}
+}
+
+/* Logos */
+.logos h2{font-weight:500;color:var(--brand-navy)}
+.logos{background:#fff}
+
+/* Text-Abschnitt */
+.soft{background:linear-gradient(180deg,var(--fw-bg) 0%,#fff 60%)}
+.tx p{font-weight:500;color:#000;letter-spacing:0}
+.tx p .w{color:#C9CCD3}
+.tx p .w.on{color:#000}
+.tile{border-radius:.32em}
+.loved{font-weight:500;color:var(--brand-navy)}
+.chip{border-radius:14px;box-shadow:var(--fw-card-shadow)}
+.chip b{font-weight:500;color:var(--brand-navy)}
+
+/* Ablauf: gestrichelte Linie wie „So einfach ist der Bestellvorgang“ */
+#fl-ablauf{background:#fff}
+.steps-head::after{content:"";display:block;width:min(560px,80%);height:3px;margin:36px auto 0;
+ background:repeating-linear-gradient(90deg,var(--brand-blue) 0 16px,transparent 16px 26px) left/40% 100% no-repeat,repeating-linear-gradient(90deg,#E3E6EC 0 16px,transparent 16px 26px)}
+.step h3{font-size:clamp(26px,2.6vw,38px);line-height:1.18}
+.step p{color:var(--muted)}
+.mock{border-radius:18px;border-color:var(--line);box-shadow:var(--fw-card-shadow)}
+.mock .art{border-radius:12px;background:linear-gradient(160deg,#EAF2FF 0%,#F6F9FF 55%,#FFF4EA 100%)}
+.ui{border-radius:14px;border-color:var(--line);box-shadow:0 18px 40px rgba(61,130,250,.14)}
+.ui h4,.row b,.follow b,.pname{font-weight:500}
+.ui h4 small,.badge{font-weight:500;border-radius:999px;padding:5px 9px}
+.field,.row,.post{border-radius:10px}
+.spark i{background:#C9DBFE}
+
+/* Warum: Karten wie „Deswegen solltest du FollowerWave vertrauen!“ */
+.why{background:var(--fw-bg)}
+.why .card{border-radius:16px;border:1px solid #EEE7E5;box-shadow:var(--fw-soft-shadow);padding:10px}
+.why .art{border-radius:12px;background:linear-gradient(180deg,#F3F7FF 0%,#fff 100%)}
+.why h3{font-size:22px;line-height:30px;color:var(--brand-navy)}
+.why .tx2 p{color:var(--muted)}
+.cta-line small,.final small{font-weight:500}
+
+/* Bewertungen */
+.wallgrid .rv{border-color:var(--line);border-radius:16px;box-shadow:var(--fw-card-shadow)}
+.wallgrid .rv h3{font-size:21px;color:var(--brand-navy)}
+.wallgrid .rv p{color:var(--muted)}
+.wallgrid .rv .ft b,.wallsum b,.tsl{font-weight:500}
+
+/* FAQ */
+.faq{background:var(--fw-bg)}
+.qa{border-color:#E5E7EB;border-radius:12px;box-shadow:var(--fw-soft-shadow)}
+.qa button{font-weight:500;color:var(--brand-navy)}
+.faq .qa button{font-size:18px}
+.qa .a p{color:var(--muted)}
+.faqmore a{font-weight:500;color:var(--brand-blue)}
+
+/* Abschluss-CTA im Stil des Newsletter-Bands (#81AFFF) */
+.final{background:var(--fw-bg);padding-top:24px}
+.final .box{border-radius:18px;background:radial-gradient(120% 140% at 100% 0%,#A9C8FF 0%,rgba(169,200,255,0) 55%),linear-gradient(120deg,#3D82FA 0%,var(--fw-news) 100%)}
+.final h2{font-weight:500}
+
+/* Footer wie follower-wave.de: weiße Karten auf #FAFAFA */
+.ftv{background:var(--fw-bg);padding-top:8px}
+.ftv .lg{height:20px}
+.ftv .f6{background:#fff!important;border-radius:18px;border-color:var(--line);box-shadow:var(--fw-soft-shadow)}
+.ftv .f6 h3{font-weight:500;color:var(--brand-navy)}
+.ftv .f6 .r{border-radius:16px;background:var(--fw-bg);border-color:var(--line)}
+.ftv .f1{border-radius:18px;box-shadow:var(--fw-soft-shadow)}
+.ftv .f1 .ctab{background:linear-gradient(120deg,#3D82FA 0%,var(--fw-news) 100%)}
+.ftv .f1 .ctab b,.ftv .fc h4,.ftv .ts,.ftv .f6 .bot,.ftv .f1 .bot{font-weight:500}
+.ftv .fc h4{color:var(--brand-navy)}
+.ftv .soc a{border-radius:50%}
+.ftsw,.ftsw button{font-weight:500}

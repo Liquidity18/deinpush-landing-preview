@@ -96,7 +96,7 @@ export function render(b) {
   <h1>${b.hero.h1a} <span class="rot" id="rot"><span>${b.platforms.rotate[0]}</span></span><br>${b.hero.h1b}</h1>
   <p class="hsub">${b.hero.tilesSub}</p>
   <div class="ptiles" id="plattform">
-${b.platforms.tabs.map((p) => `   <a class="ptile" href="#fl-ablauf"><img src="https://dein-push.de/img/adhero/tab-${b.platforms.files[p]}.svg" alt="" width="52" height="52"><b>${p}</b><span>${b.hero.tileCta} ${ic.arrow}</span></a>`).join('\n')}
+${b.platforms.tabs.map((p) => `   <a class="ptile" data-p="${b.platforms.files[p]}" href="#fl-ablauf"><img src="${b.tileIcons?.[b.platforms.files[p]] || `https://dein-push.de/img/adhero/tab-${b.platforms.files[p]}.svg`}" alt="" width="52" height="52"><b>${p}</b><span>${b.hero.tileCta} ${ic.arrow}</span></a>`).join('\n')}
   </div>
   <div class="checks">${b.hero.checks.map((c) => `<span>${ic.check}${c}</span>`).join('')}</div>
   <div class="ptrust">
@@ -208,6 +208,7 @@ ${S.map((s, k) => `   <div class="step reveal">
     starColor: b.rating.starColor || null,
     countdownEnd: b.announce?.countdownEnd || null,
     words: b.text.words || {},
+    whyArt: b.why.art || null, // z. B. 'followerwave/why-{n}.svg'
   };
 
   return `<!DOCTYPE html>
