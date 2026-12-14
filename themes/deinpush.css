@@ -137,3 +137,7 @@
 .faq .qa .a p{padding:0 24px 22px;margin-top:-6px}
 .faq .qa button svg{transition:transform .35s cubic-bezier(.4,0,.2,1)}
 @media(max-width:900px){.faq .qa.open button{padding:16px 24px}}
+/* Hero: Funktionen als Text mit Häkchen (C5) */
+.hero-tiles .checks{gap:12px 28px}
+.hero-tiles .checks span{padding:0;border:0;background:none;border-radius:0;gap:8px;font:700 15px/1 var(--font)}
+.hero-tiles .checks svg{width:15px;height:15px;color:var(--brand-blue)}
