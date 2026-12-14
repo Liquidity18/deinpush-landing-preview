@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DeinPush – Varianten CTA-Banner</title>
+<link rel="stylesheet" href="shared/base.css?v=cta1">
+<link rel="stylesheet" href="themes/deinpush.css?v=cta1">
+<style>
+body{background:#F6F7FB}
+.vhead{max-width:1320px;margin:0 auto;padding:40px 30px 8px}
+.vhead h1{font:900 34px/1.1 var(--font)}
+.vhead p{margin:8px 0 0;font:500 16px/1.5 var(--font)}
+.var{padding:36px 0 8px}
+.var .lab{display:flex;align-items:center;gap:10px;margin-bottom:14px;font:800 14px/1 var(--font);color:var(--brand-navy)}
+.var .lab b{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--brand-blue);color:#fff;font:900 14px/1 var(--font)}
+.var .lab span{font-weight:500;color:var(--muted)}
+.ck{display:flex;flex-wrap:wrap;gap:8px 20px;font:700 14px/1 var(--font)}
+.ck span{display:inline-flex;align-items:center;gap:6px}
+.av{display:flex;align-items:center;gap:12px;font:700 14px/1.3 var(--font)}
+.av .avr{display:flex;padding-left:10px}
+.av .avr img{width:38px;height:38px;border-radius:50%;border:2px solid #fff;margin-left:-10px;object-fit:cover}
+.ts{display:inline-flex;align-items:center;gap:8px;font:700 14px/1 var(--font)}
+.ts img.s{height:20px;width:auto}
+.arrow{display:inline-block}
+
+/* A – aktuell */
+.vA .box{position:relative;overflow:hidden;border-radius:24px;background:var(--brand-blue);padding:64px 32px;text-align:center;color:#fff}
+.vA .bg{position:absolute;inset:0;background:url(https://dein-push.de/img/seo/mask_group-1-scaled.webp) top/100% auto no-repeat;opacity:.18;mix-blend-mode:screen}
+.vA h2{color:#fff;position:relative}
+.vA .btn{position:relative;margin-top:28px}
+.vA small{position:relative;display:block;margin-top:14px;font:700 13px/1 var(--font);color:rgba(255,255,255,.85)}
+
+/* B – Split mit Karte */
+.vB .box{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;border-radius:24px;background:linear-gradient(120deg,#0071F3 0%,#2C8BFF 100%);padding:56px;color:#fff;overflow:hidden;position:relative}
+.vB .box::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.08)}
+.vB h2{color:#fff;font-size:46px;line-height:1.08}
+.vB p{margin:14px 0 0;font:500 17px/1.5 var(--font);color:rgba(255,255,255,.9);max-width:480px}
+.vB .acts{display:flex;align-items:center;gap:20px;margin-top:28px;flex-wrap:wrap}
+.vB .ck{color:#fff;margin-top:20px}
+.vB .card{position:relative;z-index:1;background:#fff;border-radius:20px;padding:24px;color:var(--brand-text);box-shadow:0 30px 60px -20px rgba(0,16,75,.45)}
+.vB .card h4{margin:0;font:800 16px/1.2 var(--font);color:var(--brand-navy);display:flex;justify-content:space-between;align-items:center}
+.vB .card h4 small{font:800 11px/1 var(--font);padding:5px 8px;border-radius:6px;background:#E6F7EE;color:#18A957}
+.vB .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.vB .kpi div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.vB .kpi b{display:block;font:900 22px/1 var(--font);color:var(--brand-navy)}
+.vB .kpi span{display:block;margin-top:6px;font:600 12px/1.2 var(--font);color:var(--muted)}
+.vB .bars{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:16px}
+.vB .bars i{flex:1;border-radius:6px 6px 2px 2px;background:#CFE3FD}
+.vB .bars i:last-child{background:var(--brand-blue)}
+.vB .card .av{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);color:var(--brand-navy)}
+
+/* C – hell mit Avataren */
+.vC .box{position:relative;overflow:hidden;border-radius:24px;background:#fff url(reviews-bg.webp) top center/cover no-repeat;border:1px solid var(--line);padding:64px 32px;text-align:center}
+.vC .av{justify-content:center;color:var(--brand-text);margin-bottom:18px}
+.vC p.lead{max-width:600px}
+.vC .btn{margin-top:26px}
+.vC .ck{justify-content:center;margin-top:18px;color:var(--brand-text)}
+.vC .ck svg{color:var(--brand-blue)}
+
+/* D – Navy mit Glow */
+.vD .box{position:relative;overflow:hidden;border-radius:24px;background:#00104B;padding:72px 32px;text-align:center;color:#fff}
+.vD .box::before{content:"";position:absolute;left:50%;top:-220px;width:760px;height:440px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,113,243,.75),rgba(0,113,243,0));pointer-events:none}
+.vD .box::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask:linear-gradient(#000,transparent 80%);mask:linear-gradient(#000,transparent 80%);pointer-events:none}
+.vD .in{position:relative;z-index:1}
+.vD .pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.vD h2{color:#fff;margin-top:16px}
+.vD h2 .hl{color:#5AA7FF}
+.vD p{margin:14px auto 0;max-width:560px;font:500 17px/1.5 var(--font);color:rgba(255,255,255,.78)}
+.vD .btn{margin-top:28px;min-width:300px}
+.vD .ck{justify-content:center;margin-top:20px;color:rgba(255,255,255,.85)}
+.vD .ck svg{color:#5AA7FF}
+
+/* E – Plattform-Icons schweben */
+.vE .box{position:relative;overflow:hidden;border-radius:24px;background:var(--brand-sky);padding:80px 32px;text-align:center}
+.vE .fl{position:absolute;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#fff;box-shadow:0 14px 30px -10px rgba(0,16,75,.25);animation:fl 6s ease-in-out infinite}
+.vE .fl img{width:32px;height:32px}
+.vE .f1{left:7%;top:22%;transform:rotate(-10deg)}
+.vE .f2{left:15%;bottom:16%;animation-delay:-2s;transform:rotate(8deg)}
+.vE .f3{right:8%;top:18%;animation-delay:-1s;transform:rotate(10deg)}
+.vE .f4{right:15%;bottom:14%;animation-delay:-3s;transform:rotate(-6deg)}
+.vE .f5{left:27%;top:8%;width:48px;height:48px;border-radius:14px;animation-delay:-4s}
+.vE .f5 img{width:24px;height:24px}
+@keyframes fl{50%{translate:0 -10px}}
+.vE h2{position:relative}
+.vE p{position:relative;margin:12px auto 0;max-width:520px;font:500 17px/1.5 var(--font)}
+.vE .btn{position:relative;margin-top:26px}
+.vE small{position:relative;display:block;margin-top:14px;font:700 13px/1 var(--font);color:var(--muted)}
+
+/* F – kompakte Leiste */
+.vF .box{display:flex;align-items:center;justify-content:space-between;gap:24px;border-radius:20px;background:#fff;border:1px solid var(--line);padding:28px 32px;box-shadow:0 18px 50px -30px rgba(0,16,75,.35)}
+.vF .l{display:flex;align-items:center;gap:20px}
+.vF .ic{display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:var(--brand-blue);flex:none}
+.vF .ic img{width:34px;height:auto;filter:brightness(0) invert(1)}
+.vF h3{font:900 28px/1.15 var(--font)}
+.vF p{margin:6px 0 0;font:500 15px/1.4 var(--font)}
+.vF .r{display:flex;align-items:center;gap:24px;flex:none}
+.vF .ts{flex-direction:column;align-items:flex-start;gap:6px;color:var(--brand-navy)}
+
+
+/* G – Handy ragt rein */
+.vG .box{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:400px;border-radius:24px;padding:0 56px;background:radial-gradient(120% 140% at 100% 0%,#5AA7FF 0%,#0071F3 45%,#0050C8 100%);color:#fff}
+.vG h2{color:#fff;font-size:48px;line-height:1.06}
+.vG p{margin:14px 0 0;font:500 17px/1.5 var(--font);color:rgba(255,255,255,.88);max-width:440px}
+.vG .btn{margin-top:26px}
+.vG .ph{position:relative;align-self:end;justify-self:center;width:280px;height:360px;margin-top:40px;border-radius:40px 40px 0 0;background:#0B1638;padding:12px 12px 0;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.vG .scr{height:100%;border-radius:30px 30px 0 0;background:#fff;padding:22px 16px;color:var(--brand-navy)}
+.vG .scr .hd{display:flex;align-items:center;justify-content:space-between;font:800 14px/1 var(--font)}
+.vG .scr .hd small{font:800 10px/1 var(--font);padding:5px 7px;border-radius:6px;background:var(--brand-sky);color:var(--brand-link)}
+.vG .scr .big{margin-top:18px;font:900 34px/1 var(--font)}
+.vG .scr .sub{margin-top:4px;font:600 12px/1 var(--font);color:#18A957}
+.vG .scr .bars{display:flex;align-items:flex-end;gap:5px;height:80px;margin-top:16px}
+.vG .scr .bars i{flex:1;border-radius:5px 5px 2px 2px;background:#CFE3FD}.vG .scr .bars i:last-child{background:var(--brand-blue)}
+.vG .scr .it{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px;border:1px solid var(--line);border-radius:10px;font:700 12px/1.2 var(--font)}
+.vG .scr .it img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.vG .toast{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#fff;color:var(--brand-navy);font:700 13px/1.2 var(--font);box-shadow:0 14px 30px -10px rgba(0,16,75,.4);white-space:nowrap}
+.vG .t1{right:calc(50% - 300px);top:70px}.vG .t2{right:calc(50% - 40px);bottom:70px}
+
+/* H – Laufschrift */
+.vH .box{position:relative;overflow:hidden;border-radius:24px;background:#fff;border:1px solid var(--line);padding:56px 0 64px;text-align:center}
+.vH .mq{display:flex;width:max-content;animation:mq 30s linear infinite;font:900 88px/1 var(--font);letter-spacing:-.02em;color:#EDF2FB;white-space:nowrap;user-select:none}
+.vH .mq span{padding:0 28px}.vH .mq span i{font-style:normal;color:#D4E5FD}
+.vH .mq.r{animation-direction:reverse;margin-top:6px}
+.vH .ct{position:relative;margin-top:-118px;padding:0 24px}
+.vH .ct h2{display:inline-block;background:#fff;padding:6px 22px;border-radius:16px}
+.vH .btn{margin-top:22px}
+.vH small{display:block;margin-top:14px;font:700 13px/1 var(--font);color:var(--muted)}
+
+/* I – Bento */
+.vI .grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.vI .main{grid-row:span 2;position:relative;overflow:hidden;border-radius:24px;background:var(--brand-blue);color:#fff;padding:48px}
+.vI .main::after{content:"";position:absolute;right:-60px;bottom:-60px;width:300px;height:300px;border-radius:50%;border:48px solid rgba(255,255,255,.1)}
+.vI .main h2{color:#fff;font-size:46px;line-height:1.06;position:relative}
+.vI .main p{position:relative;margin:14px 0 0;font:500 17px/1.5 var(--font);color:rgba(255,255,255,.88);max-width:460px}
+.vI .main .btn{position:relative;margin-top:26px}
+.vI .bt{border-radius:24px;background:#fff;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.vI .bt{align-items:flex-start}.vI .bt b{display:block;margin-bottom:6px;font:900 44px/1 var(--font);color:var(--brand-navy)}
+.vI .bt span{display:block;font:600 15px/1.35 var(--font);color:var(--brand-text)}
+.vI .bt .av{margin-top:6px}
+.vI .bt img.s{height:22px;width:auto}
+
+/* J – Benachrichtigungen */
+.vJ .box{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(180deg,#F4F8FF,#E5F1FF);border:1px solid var(--line2);padding:96px 32px;text-align:center}
+.vJ .n{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(0,16,75,.35);text-align:left;animation:fl 7s ease-in-out infinite}
+.vJ .n img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.vJ .n .i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand-blue);color:#fff;font-size:16px}
+.vJ .n b{display:block;font:800 13px/1.2 var(--font);color:var(--brand-navy)}
+.vJ .n span{display:block;font:500 12px/1.3 var(--font);color:var(--muted)}
+.vJ .n1{left:4%;top:16%;rotate:-4deg}.vJ .n2{left:8%;bottom:14%;rotate:3deg;animation-delay:-2s}.vJ .n3{right:4%;top:20%;rotate:4deg;animation-delay:-4s}.vJ .n4{right:7%;bottom:12%;rotate:-3deg;animation-delay:-1s}
+.vJ h2,.vJ p,.vJ .btn{position:relative}
+.vJ p{margin:12px auto 0;max-width:500px;font:500 17px/1.5 var(--font)}
+.vJ .btn{margin-top:26px}
+
+/* K – Eingabefeld direkt im Banner */
+.vK .box{border-radius:24px;background:var(--brand-navy);padding:64px 32px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.vK .box::before{content:"";position:absolute;inset:0;background:url(https://dein-push.de/img/seo/mask_group-1-scaled.webp) top/100% auto no-repeat;opacity:.08}
+.vK h2{color:#fff;position:relative}
+.vK p{position:relative;margin:12px auto 0;max-width:520px;font:500 17px/1.5 var(--font);color:rgba(255,255,255,.8)}
+.vK form{position:relative;display:flex;gap:8px;max-width:560px;margin:28px auto 0;padding:8px;border-radius:16px;background:#fff}
+.vK .tb{display:flex;gap:4px;padding:0 6px;align-items:center}
+.vK .tb img{width:22px;height:22px}
+.vK input{flex:1;min-width:0;border:0;outline:0;font:600 16px/1 var(--font);color:var(--brand-navy);padding:0 8px}
+.vK .btn{min-height:50px}
+.vK small{position:relative;display:block;margin-top:14px;font:600 13px/1 var(--font);color:rgba(255,255,255,.7)}
+
+/* L – Creator-Collage */
+.vL .box{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;border-radius:24px;background:#fff;border:1px solid var(--line);padding:24px 24px 24px 56px}
+.vL h2{font-size:46px;line-height:1.06}
+.vL p{margin:14px 0 0;font:500 17px/1.5 var(--font);max-width:440px}
+.vL .btn{margin-top:26px}
+.vL .col{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vL .col div{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--brand-sky)}
+.vL .col div:nth-child(3n+2){translate:0 22px}
+.vL .col img{width:100%;height:100%;object-fit:cover}
+.vL .col em{position:absolute;left:8px;bottom:8px;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.92);font:800 11px/1 var(--font);font-style:normal;color:var(--brand-navy)}
+@media(max-width:900px){.vG .box,.vI .grid,.vL .box{grid-template-columns:1fr}.vG .box{padding:36px 22px 0}.vG h2,.vI .main h2,.vL h2{font-size:34px}.vG .toast,.vJ .n{display:none}.vH .mq{font-size:56px}.vH .ct{margin-top:-80px}.vI .main{grid-row:auto;padding:32px 22px}.vL .box{padding:28px 22px}.vK form{flex-direction:column}.vK .tb{display:none}.vK input{height:48px}}
+@media(max-width:900px){
+ .vB .box{grid-template-columns:1fr;padding:36px 22px}.vB h2{font-size:34px}
+ .vE .fl{display:none}
+ .vF .box,.vF .l,.vF .r{flex-direction:column;align-items:flex-start}
+ .btn.cta,.vD .btn{min-width:0;width:100%}
+}
+.av .avr{flex:none}
+.vI .bt .avr{display:flex!important;margin:0}
+.vI .bt .av{margin:0}
+</style>
+</head>
+<body>
+<div class="vhead">
+ <h1>CTA-Banner – 12 Varianten</h1>
+ <p>Gleiche Stelle auf der Seite (nach den FAQ), gleiches Ziel: Klick auf „Jetzt starten“. A ist der aktuelle Stand.</p>
+</div>
+
+<!-- A -->
+<section class="var vA"><div class="wrap">
+ <div class="lab"><b>A</b>Aktuell <span>· blaue Box, zentriert</span></div>
+ <div class="box"><div class="bg"></div>
+  <h2>Social Media,<br>endlich entspannt</h2>
+  <a class="btn white" href="#">Jetzt starten <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <small>Keine Vertragsbindung · Jederzeit kündbar</small>
+ </div>
+</div></section>
+
+<!-- B -->
+<section class="var vB"><div class="wrap">
+ <div class="lab"><b>B</b>Split mit Ergebnis-Karte <span>· Text links, Mini-Dashboard rechts</span></div>
+ <div class="box">
+  <div style="position:relative;z-index:1">
+   <h2>Bereit für mehr Reichweite?</h2>
+   <p>Verbinde dein Profil in 2 Minuten und lass die KI zeigen, was in deiner Nische gerade funktioniert.</p>
+   <div class="acts"><a class="btn white" href="#">Jetzt starten <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+   <div class="ck"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Ohne Passwort</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>30-Tage-Garantie</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Jederzeit kündbar</span></div>
+  </div>
+  <div class="card">
+   <h4>Deine Woche <small>↗ Wächst stetig</small></h4>
+   <div class="kpi"><div><b>+18%</b><span>Reichweite</span></div><div><b>5</b><span>Posts geplant</span></div><div><b>3</b><span>neue Ideen</span></div></div>
+   <div class="bars"><i style="height:35%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:62%"></i><i style="height:74%"></i><i style="height:94%"></i></div>
+   <div class="av"><span class="avr"><img src="people/lena.webp" alt=""><img src="people/jonas.webp" alt=""><img src="people/sophie.webp" alt=""><img src="people/luca.webp" alt=""></span>Mehr als 25.000 Creator sind dabei</div>
+  </div>
+ </div>
+</div></section>
+
+<!-- C -->
+<section class="var vC"><div class="wrap">
+ <div class="lab"><b>C</b>Hell mit Social Proof <span>· Avatare + Bewertung über der Überschrift</span></div>
+ <div class="box">
+  <div class="av"><span class="avr"><img src="people/lena.webp" alt=""><img src="people/jonas.webp" alt=""><img src="people/sophie.webp" alt=""><img src="people/luca.webp" alt=""><img src="people/anna.webp" alt=""></span><span class="ts"><img class="s" src="stars-5.svg" alt="">4,8 · 873 Bewertungen</span></div>
+  <h2>Werde der nächste <span class="hl">Creator</span>,<br>der durchstartet</h2>
+  <p class="lead">Analyse, KI-Content und Planung an einem Ort. Starte heute, deine erste Auswertung ist in wenigen Minuten fertig.</p>
+  <a class="btn cta" href="#"><span>Jetzt starten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+  <div class="ck"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Start in 2 Minuten</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Ohne Passwort</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>30-Tage-Garantie</span></div>
+ </div>
+</div></section>
+
+<!-- D -->
+<section class="var vD"><div class="wrap">
+ <div class="lab"><b>D</b>Dunkel mit Glow <span>· starker Kontrast zum Rest der Seite</span></div>
+ <div class="box"><div class="in">
+  <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5 2.6 7.4 8 8-5.4.6-7.4 3-8 8-.6-5-2.6-7.4-8-8 5.4-.6 7.4-3 8-8z"/></svg>KI-Plattform für Creator</span>
+  <h2>Weniger Aufwand.<br><span class="hl">Mehr Reichweite.</span></h2>
+  <p>Schluss mit Rätselraten: DeinPush zeigt dir, was funktioniert, und hilft dir, regelmäßig zu posten.</p>
+  <a class="btn cta" href="#"><span>Jetzt starten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+  <div class="ck"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Keine Vertragsbindung</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Jederzeit kündbar</span></div>
+ </div></div>
+</div></section>
+
+<!-- E -->
+<section class="var vE"><div class="wrap">
+ <div class="lab"><b>E</b>Plattformen im Fokus <span>· Icons schweben um die Überschrift</span></div>
+ <div class="box">
+  <span class="fl f1"><img src="instagram-a.svg" alt=""></span>
+  <span class="fl f2"><img src="youtube-a.svg" alt=""></span>
+  <span class="fl f3"><img src="tiktok-a.svg" alt=""></span>
+  <span class="fl f4"><img src="twitch-a.svg" alt=""></span>
+  <span class="fl f5"><img src="facebook-a.svg" alt=""></span>
+  <h2>Ein Tool für <span class="hl">alle deine Kanäle</span></h2>
+  <p>Instagram, TikTok, YouTube, Facebook und Twitch: plane, analysiere und wachse an einem Ort.</p>
+  <a class="btn cta" href="#"><span>Jetzt starten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+  <small>Keine Vertragsbindung · Jederzeit kündbar</small>
+ </div>
+</div></section>
+
+<!-- F -->
+<section class="var vF"><div class="wrap">
+ <div class="lab"><b>F</b>Kompakte Leiste <span>· wenig Höhe, Bewertung rechts</span></div>
+ <div class="box">
+  <div class="l"><span class="ic"><img src="deinpush-logo.svg" alt="" style="width:30px;object-fit:cover;object-position:left;height:34px"></span><div><h3>Starte in 2 Minuten mit DeinPush</h3><p>Ohne Passwort · 30-Tage-Garantie · Jederzeit kündbar</p></div></div>
+  <div class="r"><span class="ts"><img class="s" src="stars-5.svg" alt=""><span>4,8 von 5 · 873 Bewertungen</span></span><a class="btn" href="#">Jetzt starten <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ </div>
+</div></section>
+
+<!-- G -->
+<section class="var vG"><div class="wrap">
+ <div class="lab"><b>G</b>Handy ragt rein <span>· App-Screen von unten, Benachrichtigungen schweben</span></div>
+ <div class="box">
+  <div><h2>Dein Wachstum,<br>immer im Blick</h2><p>Sieh jeden Tag, was funktioniert, und plane die nächsten Posts direkt aus der App.</p><a class="btn white" href="#">Jetzt starten <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div style="position:relative;height:100%;display:flex;justify-content:center">
+   <div class="ph"><div class="scr"><div class="hd">Diese Woche <small>Live</small></div><div class="big">+18%</div><div class="sub">↗ mehr Reichweite</div>
+    <div class="bars"><i style="height:30%"></i><i style="height:42%"></i><i style="height:36%"></i><i style="height:56%"></i><i style="height:64%"></i><i style="height:78%"></i><i style="height:96%"></i></div>
+    <div class="it"><img src="people/lena.webp" alt="">Neue Idee für Reels</div><div class="it"><img src="people/jonas.webp" alt="">Post für Fr. geplant</div></div></div>
+  </div>
+  <span class="toast t1">✨ Trend in deiner Nische erkannt</span>
+  <span class="toast t2">📅 3 Posts für diese Woche geplant</span>
+ </div>
+</div></section>
+
+<!-- H -->
+<section class="var vH"><div class="wrap">
+ <div class="lab"><b>H</b>Laufschrift <span>· große Wörter laufen im Hintergrund</span></div>
+ <div class="box">
+  <div class="mq"><span>Analyse <i>✦</i> KI-Content <i>✦</i> Planung <i>✦</i> Reichweite <i>✦</i></span><span>Analyse <i>✦</i> KI-Content <i>✦</i> Planung <i>✦</i> Reichweite <i>✦</i></span></div>
+  <div class="mq r"><span>Instagram <i>✦</i> TikTok <i>✦</i> YouTube <i>✦</i> Facebook <i>✦</i> Twitch <i>✦</i></span><span>Instagram <i>✦</i> TikTok <i>✦</i> YouTube <i>✦</i> Facebook <i>✦</i> Twitch <i>✦</i></span></div>
+  <div class="ct"><h2>Alles in <span class="hl">einer</span> Plattform</h2><br><a class="btn cta" href="#"><span>Jetzt starten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a><small>Keine Vertragsbindung · Jederzeit kündbar</small></div>
+ </div>
+</div></section>
+
+<!-- I -->
+<section class="var vI"><div class="wrap">
+ <div class="lab"><b>I</b>Bento <span>· CTA-Kachel + zwei Kacheln mit Zahlen</span></div>
+ <div class="grid">
+  <div class="main"><h2>Bereit, sichtbarer zu werden?</h2><p>Konkurrenzanalyse, KI-Content und Planung: Starte heute und sieh in wenigen Minuten deine erste Auswertung.</p><a class="btn white" href="#">Jetzt starten <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="bt"><img class="s" src="stars-5.svg" alt=""><div><b>4,8</b><span>von 5 Sternen aus 873 Bewertungen auf TrustShop</span></div></div>
+  <div class="bt"><div class="av"><span class="avr"><img src="people/lena.webp" alt=""><img src="people/sophie.webp" alt=""><img src="people/luca.webp" alt=""><img src="people/anna.webp" alt=""></span></div><div><b>25.000+</b><span>Creator und Marken in über 50 Ländern</span></div></div>
+ </div>
+</div></section>
+
+<!-- J -->
+<section class="var vJ"><div class="wrap">
+ <div class="lab"><b>J</b>Benachrichtigungen <span>· echte App-Momente rund um die Überschrift</span></div>
+ <div class="box">
+  <div class="n n1"><img src="people/sophie.webp" alt=""><div><b>@sophie.reist</b><span>hat deinen Beitrag geteilt</span></div></div>
+  <div class="n n2"><span class="i">✨</span><div><b>Neuer Trend</b><span>„Morgenroutine“ läuft gerade gut</span></div></div>
+  <div class="n n3"><span class="i">📅</span><div><b>Beitrag geplant</b><span>Freitag, 18:00 Uhr</span></div></div>
+  <div class="n n4"><img src="people/luca.webp" alt=""><div><b>@luca.kocht</b><span>folgt dir jetzt</span></div></div>
+  <h2>Dein Feed, aber<br><span class="hl">mit Plan</span></h2>
+  <p>Weniger raten, mehr posten: DeinPush zeigt dir, was ankommt, und erledigt den Rest im Hintergrund.</p>
+  <a class="btn cta" href="#"><span>Jetzt starten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+ </div>
+</div></section>
+
+<!-- K -->
+<section class="var vK"><div class="wrap">
+ <div class="lab"><b>K</b>Eingabefeld im Banner <span>· Nutzername direkt eintippen, ein Schritt weniger</span></div>
+ <div class="box">
+  <h2>Starte mit deinem Profil</h2>
+  <p>Gib deinen Benutzernamen ein, die erste Analyse deiner Nische ist in 2 Minuten fertig.</p>
+  <form onsubmit="return false"><span class="tb"><img src="instagram-a.svg" alt=""><img src="tiktok-a.svg" alt=""></span><input placeholder="@deinname" aria-label="Benutzername"><button class="btn">Analyse starten <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  <small>Kein Passwort nötig · 30-Tage-Garantie</small>
+ </div>
+</div></section>
+
+<!-- L -->
+<section class="var vL" style="padding-bottom:80px"><div class="wrap">
+ <div class="lab"><b>L</b>Creator-Collage <span>· Gesichter rechts, Text links</span></div>
+ <div class="box">
+  <div><h2>Werde Teil der <span class="hl">Community</span></h2><p>Über 25.000 Creator planen, analysieren und wachsen schon mit DeinPush. Du bist in 2 Minuten dabei.</p><a class="btn cta" href="#"><span>Jetzt starten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a></div>
+  <div class="col">
+   <div><img src="people/lena.webp" alt=""><em>Fitness</em></div><div><img src="people/jonas.webp" alt=""><em>Tech</em></div><div><img src="people/sophie.webp" alt=""><em>Reisen</em></div>
+   <div><img src="people/luca.webp" alt=""><em>Food</em></div><div><img src="people/anna.webp" alt=""><em>Kunst</em></div><div><img src="people/mia.webp" alt=""><em>Laufen</em></div>
+  </div>
+ </div>
+</div></section>
+</body>
+</html>
