@@ -81,3 +81,6 @@
 .ftv .f1{padding-bottom:28px!important}
 .ftv .legal-out{margin:12px 0 0;padding:0;font:500 12px/1.6 var(--font);color:var(--muted)}
 
+/* Drei Karten: K2 – zentriert mit rundem Icon */
+.tcc{text-align:center}
+.tci{width:64px;height:64px;margin:0 auto;border-radius:50%;box-shadow:0 0 0 8px #F3F8FF}.tci svg{width:28px;height:28px}
