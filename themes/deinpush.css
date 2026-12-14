@@ -225,7 +225,7 @@
 .hero-tiles .ptile span{align-self:stretch;justify-content:center;gap:6px;margin-top:6px;padding:14px 0;border-top:1px solid #EEF1F7}
 .hero-tiles .ptile span svg{display:none}
 .hero-tiles .ptile span::after{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
-.hero-tiles .ptile:hover span{background:#F7FAFF}
+.hero-tiles .ptile span::after{transition:transform .2s}.hero-tiles .ptile:hover span::after{transform:translateX(4px)}
 @media(max-width:640px){.hero-tiles .ptile{padding-bottom:14px;overflow:visible}.hero-tiles .ptile span{align-self:auto;margin:0;padding:0;border:0}}
 #fl-ablauf .mock .art{min-height:410px}@media(max-width:900px){#fl-ablauf .mock .art{min-height:0}}
 /* Darum: zurück zum 3×2-Raster, Bild oben groß */
