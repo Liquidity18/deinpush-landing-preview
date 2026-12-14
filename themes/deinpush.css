@@ -23,3 +23,4 @@
 /* Sektions-Badges nur mit Text */
 .pill>svg,.pill>img{display:none!important}
 .ftv .f1 .brand p{font-size:12px!important;line-height:18px!important}
+.ftv{background:linear-gradient(180deg,rgba(239,240,252,0) 0%,#EFF0FC 100%)}
