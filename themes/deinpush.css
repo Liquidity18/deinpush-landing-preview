@@ -36,3 +36,9 @@
 .ddm a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;font:600 14px/1 var(--font);color:var(--brand-navy);text-decoration:none;cursor:pointer;white-space:nowrap}
 .ddm a:hover{background:#F3F6FC}.ddm a.on{background:var(--brand-sky);color:var(--brand-link)}.ddm a.on::after{content:"✓";font-weight:900}.ddm small{color:var(--muted);font-weight:600}
 @media(max-width:1000px){.ftv .f1 .bot .trs{margin-left:0;width:100%}}
+/* Fußzeile: 3 Blöcke zentriert verteilt, Trennlinie darunter */
+.ftv .f1 .bot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);margin-top:8px;align-items:center;gap:16px;padding:0 0 22px;border-top:0;border-bottom:1px solid var(--line)}
+.ftv .f1 .bot .trs{margin:0;justify-content:center;align-items:center}
+.ftv .f1 .bot .loc{justify-self:end;align-items:center}
+.ftv .f1 .legal{margin-top:20px}
+@media(max-width:1000px){.ftv .f1 .bot{grid-template-columns:1fr;justify-items:start}.ftv .f1 .bot .trs{justify-content:flex-start}.ftv .f1 .bot .loc{justify-self:start}}
