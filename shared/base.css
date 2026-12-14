@@ -323,3 +323,4 @@ header .bar{max-width:1320px}
 /* Bewertungs-Wand: alle 6 Karten vollständig zeigen */
 .wallgrid{max-height:none}
 .wallgrid::after{display:none}
+.rv .ft span{display:block;margin-top:2px}
