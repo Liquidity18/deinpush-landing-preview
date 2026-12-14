@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DeinPush – Text-Sektion T2, Weiterentwicklungen</title>
+<link rel="stylesheet" href="shared/base.css?v=t2">
+<link rel="stylesheet" href="themes/deinpush.css?v=t2">
+<link rel="stylesheet" href="shared/variants.css?v=t2">
+<style>
+.tv{border-radius:28px;background:#fff;border:1px solid var(--line);padding:100px 40px;overflow:hidden;position:relative}
+.big{max-width:880px;margin:0 auto;font:900 clamp(28px,3.4vw,46px)/1.35 var(--font);letter-spacing:-.01em;color:var(--brand-navy)}
+.big p{margin:0 0 36px}.big p:last-child{margin:0}
+.w{color:#C3C9DC;transition:color .25s}.w.on{color:var(--brand-navy)}
+.u{transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .35s,background .35s,color .35s,filter .35s}
+
+/* Bausteine */
+.ph{display:inline-flex;vertical-align:-.28em;margin:0 .12em;padding-left:.38em}
+.ph i{position:relative;display:block;margin-left:-.38em;transform:scale(.4) translateY(.3em);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.ph i:nth-child(2){transition-delay:.07s}.ph i:nth-child(3){transition-delay:.14s}.ph i:nth-child(4){transition-delay:.21s}
+.ph img{display:block;width:1.3em;height:1.3em;border-radius:50%;border:3px solid #fff;object-fit:cover;box-shadow:0 8px 16px -8px rgba(0,16,75,.5)}
+.ph.on i{transform:none;opacity:1}
+.ph .more{display:grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;border:3px solid #fff;background:var(--brand-blue);color:#fff;font-size:.36em;font-weight:900;box-shadow:0 8px 16px -8px rgba(0,16,75,.5)}
+.ph.hearts i::after{content:"♥";position:absolute;right:-.05em;top:-.12em;display:grid;place-items:center;width:.48em;height:.48em;border-radius:50%;background:#fff;color:#FF4D6D;font-size:.32em;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.ph i[data-n]:hover::before{content:attr(data-n);position:absolute;left:50%;bottom:115%;translate:-50% 0;white-space:nowrap;padding:6px 9px;border-radius:8px;background:var(--brand-navy);color:#fff;font:700 13px/1 var(--font)}
+
+.pl{display:inline-flex;align-items:center;gap:.25em;vertical-align:.06em;padding:.1em .5em .1em .12em;border-radius:999px;border:2px solid var(--line);background:#fff;font-size:.6em;line-height:1.35;color:#9AA3BE;transform:scale(.85);opacity:.45}
+.pl img{width:1.35em;height:1.35em;border-radius:.35em}
+.pl.on{transform:none;opacity:1;color:var(--brand-navy);border-color:#CFE3FD;box-shadow:0 8px 18px -10px rgba(0,113,243,.5)}
+
+.vd{position:relative;display:inline-block;vertical-align:-.3em;width:2.1em;height:1.3em;margin:0 .12em;border-radius:.3em;overflow:hidden;transform:scale(.5) rotate(-8deg);opacity:0;box-shadow:0 10px 20px -10px rgba(0,16,75,.55)}
+.vd img{width:100%;height:100%;object-fit:cover}
+.vd::after{content:"";position:absolute;left:50%;top:50%;translate:-40% -50%;border:.18em solid transparent;border-left:.28em solid #fff}
+.vd.on{transform:rotate(-4deg);opacity:1}
+
+.chip{display:inline-flex;align-items:center;gap:.2em;vertical-align:.08em;padding:.12em .45em;border-radius:.4em;background:#E6F7EE;color:#18A957;font-size:.55em;line-height:1.3;transform:translateY(.4em);opacity:0}
+.chip.on{transform:none;opacity:1}
+.chip svg{width:1em;height:1em}
+
+.spk{display:inline-block;vertical-align:-.2em;width:2.4em;height:1.1em;margin:0 .1em;padding:.12em .2em;border-radius:.3em;background:var(--brand-sky)}
+.spk svg{width:100%;height:100%}
+.spk path{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset 1s ease}
+.spk.on path{stroke-dashoffset:0}
+
+.rt{display:inline-flex;align-items:center;gap:.22em;vertical-align:.06em;height:1.2em;padding:0 .45em 0 .15em;border-radius:999px;background:var(--brand-blue);color:#fff;font-size:.6em;overflow:hidden;opacity:.35;transform:scale(.85)}
+.rt.on{opacity:1;transform:none}
+.rt img{width:1.2em;height:1.2em;background:#fff;border-radius:50%;padding:.12em}
+.rt span{display:inline-block;transition:transform .35s,opacity .35s}
+.rt span.out{transform:translateY(-100%);opacity:0}
+
+.toast{display:inline-flex;align-items:center;gap:.4em;vertical-align:.1em;padding:.35em .6em;border-radius:.55em;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -14px rgba(0,16,75,.45);font-size:.4em;line-height:1.2;color:var(--brand-navy);transform:translateY(.6em) rotate(-3deg) scale(.9);opacity:0}
+.toast.on{transform:rotate(-3deg);opacity:1}
+.toast b{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:.5em;background:var(--brand-blue);color:#fff;font-size:1em}
+.toast em{display:block;font-style:normal;font-weight:500;color:var(--muted);font-size:.85em}
+
+/* Varianten-Rahmen */
+.a .big{text-align:left}
+.c .big{text-align:center}
+.c.tv{background:linear-gradient(180deg,#F4F6FF 0%,#fff 70%)}
+.d.tv{background:#00104B;border:0}
+.d.tv::before{content:"";position:absolute;left:50%;top:-30%;width:80%;height:80%;translate:-50% 0;background:radial-gradient(closest-side,rgba(0,113,243,.45),transparent);pointer-events:none}
+.d .big{position:relative}
+.d .w{color:rgba(255,255,255,.18)}.d .w.on{color:#fff}
+.d .ph img,.d .ph .more{border-color:#00104B}
+.d .pl{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.4)}.d .pl.on{background:#fff;color:var(--brand-navy)}
+.e .stk{display:inline-block;vertical-align:-.3em;margin:0 .12em;transform:scale(.4) rotate(-20deg);opacity:0;filter:drop-shadow(0 10px 16px rgba(0,16,75,.35))}
+.e .stk.on{transform:rotate(var(--r,-6deg));opacity:1}
+.e .stk img{display:block;width:1.35em;height:1.35em;border-radius:.32em;border:3px solid #fff;object-fit:cover;background:#fff}
+.e .stk.round img{border-radius:50%}
+.f .big{font-size:clamp(28px,3.1vw,42px)}
+.f .split{display:grid;grid-template-columns:1fr 280px;gap:40px;max-width:1120px;margin:0 auto;align-items:start}
+.f .feed{position:sticky;top:120px;border-radius:20px;background:var(--brand-sky);border:1px solid var(--line2);padding:18px}
+.f .feed h4{margin:0 0 10px;font:800 14px/1.2 var(--font);color:var(--brand-navy);display:flex;justify-content:space-between}
+.f .feed h4 small{font:800 11px/1 var(--font);color:#18A957}
+.f .feed .r{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px;border-radius:10px;background:#fff;border:1px solid var(--line);font:700 12px/1.2 var(--font);color:var(--brand-navy);opacity:.25;transition:opacity .4s}
+.f .feed .r.on{opacity:1}
+.f .feed .r img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+@media(max-width:900px){.tv{padding:60px 20px}.f .split{grid-template-columns:1fr}.f .feed{position:static}}
+</style>
+</head>
+<body>
+<div class="vhead">
+ <h1>Text-Sektion · T2 weiterentwickelt</h1>
+ <p>Alle Varianten basieren auf T2 (Fotos + Plattform-Pillen im Text). Langsam scrollen. Original: <a href="text-varianten.html#t2" style="color:var(--brand-blue);font-weight:800">T2</a></p>
+ <nav><a href="#a">T2-A Echte Plattform-Icons</a><a href="#b">T2-B Video + Wachstum</a><a href="#c">T2-C Zentriert + Herzen</a><a href="#d">T2-D Dunkel</a><a href="#e">T2-E Sticker</a><a href="#f">T2-F Wechselnde Plattform</a><a href="#g">T2-G Benachrichtigungen</a><a href="#h">T2-H Mit Live-Feed</a></nav>
+</div>
+
+<section class="var" id="a"><div class="wrap"><div class="lab"><b>T2-A</b>Echte Plattform-Icons + Namen beim Hover <span>· farbige App-Icons in weißen Pillen, Gesichter mit Namen beim Drüberfahren, „+25k“-Bubble</span></div>
+ <div class="tv a"><div class="big fill">
+  <p>DeinPush durchleuchtet deine Nische auf [pl:instagram:Instagram] und [pl:tiktok:TikTok] und zeigt dir, was bei der Konkurrenz gerade zündet.</p>
+  <p>Unsere KI findet Menschen, [faces:lena,sophie,luca] die sich für dein Thema interessieren, und bringt deine Inhalte genau zu ihnen.</p>
+  <p>Schon über 25.000 Creator [faces+:jonas,anna,mia] wachsen damit Woche für Woche.</p>
+ </div></div></div></section>
+
+<section class="var" id="b"><div class="wrap"><div class="lab"><b>T2-B</b>Video-Thumbnail + Wachstums-Kurve <span>· zeigt konkret, was passiert: ein Reel, eine Kurve, ein grüner Plus-Chip</span></div>
+ <div class="tv b"><div class="big fill">
+  <p>DeinPush analysiert, welche Reels [vd:lena] in deiner Nische gerade zünden.</p>
+  <p>Unsere KI bringt deine Inhalte zu Menschen, [faces:sophie,luca,anna] die sich wirklich dafür interessieren.</p>
+  <p>Du siehst jede Woche, [spk] wie deine Reichweite wächst [chip:+18%].</p>
+ </div></div></div></section>
+
+<section class="var" id="c"><div class="wrap"><div class="lab"><b>T2-C</b>Zentriert, weicher Verlauf, Herzen an den Gesichtern <span>· ruhiger, wirkt wie ein Statement</span></div>
+ <div class="tv c"><div class="big fill">
+  <p>DeinPush zeigt dir auf [pl:instagram:Instagram] [pl:tiktok:TikTok] und [pl:youtube:YouTube] was in deiner Nische zündet.</p>
+  <p>Und bringt deine Inhalte zu Menschen, [hearts:lena,jonas,sophie] die sie lieben werden.</p>
+ </div></div></div></section>
+
+<section class="var" id="d"><div class="wrap"><div class="lab"><b>T2-D</b>Dunkel mit Glow <span>· T2 auf Navy, Pillen werden beim Aufleuchten weiß</span></div>
+ <div class="tv d"><div class="big fill">
+  <p>DeinPush durchleuchtet deine Nische auf [pl:instagram:Instagram] und [pl:tiktok:TikTok] und zeigt dir, was gerade zündet.</p>
+  <p>Unsere KI findet Menschen, [faces:lena,sophie,luca] die sich für dein Thema interessieren.</p>
+  <p>Schon über 25.000 Creator [faces+:jonas,anna,mia] wachsen damit.</p>
+ </div></div></div></section>
+
+<section class="var" id="e"><div class="wrap"><div class="lab"><b>T2-E</b>Sticker-Look <span>· Fotos und Icons fliegen schräg wie Sticker in den Text</span></div>
+ <div class="tv e"><div class="big fill">
+  <p>DeinPush durchleuchtet deine Nische [stk:instagram-a.svg:-8deg] [stk:tiktok-a.svg:7deg] und zeigt dir, was bei der Konkurrenz zündet.</p>
+  <p>Unsere KI findet Menschen [stkr:people/lena.webp:-6deg] [stkr:people/luca.webp:8deg] die sich für dein Thema interessieren.</p>
+  <p>Du gibst das Tempo vor [stk:youtube-a.svg:-5deg] und wirst Woche für Woche sichtbarer.</p>
+ </div></div></div></section>
+
+<section class="var" id="f"><div class="wrap"><div class="lab"><b>T2-F</b>Wechselnde Plattform in der Pille <span>· die Pille tauscht Instagram → TikTok → YouTube → Facebook → Twitch, wie die Hero-Headline</span></div>
+ <div class="tv"><div class="big fill">
+  <p>DeinPush durchleuchtet deine Nische auf [rot] und zeigt dir, was bei der Konkurrenz gerade zündet.</p>
+  <p>Unsere KI findet Menschen, [faces:lena,sophie,luca] die sich für dein Thema interessieren.</p>
+  <p>Schon über 25.000 Creator [faces+:jonas,anna,mia] wachsen damit Woche für Woche.</p>
+ </div></div></div></section>
+
+<section class="var" id="g"><div class="wrap"><div class="lab"><b>T2-G</b>Kleine Benachrichtigungen im Text <span>· am Ende jedes Satzes erscheint eine App-Meldung als Beweis</span></div>
+ <div class="tv"><div class="big fill">
+  <p>DeinPush durchleuchtet deine Nische auf [pl:instagram:Instagram] [toast:✨:Neuer Trend:Morgenroutine läuft gut]</p>
+  <p>Unsere KI findet Menschen, [faces:lena,sophie,luca] die sich für dein Thema interessieren. [toast:👋:@sophie.reist:folgt dir jetzt]</p>
+  <p>Du gibst das Tempo vor und wirst sichtbarer. [toast:📈:Diese Woche:+18 % Reichweite]</p>
+ </div></div></div></section>
+
+<section class="var" id="h" style="padding-bottom:40vh"><div class="wrap"><div class="lab"><b>T2-H</b>Mit Live-Feed daneben <span>· rechts füllt sich parallel eine kleine Aktivitäts-Liste</span></div>
+ <div class="tv f"><div class="split">
+  <div class="big fill" data-feed="1">
+   <p>DeinPush durchleuchtet deine Nische auf [pl:instagram:Instagram] und [pl:tiktok:TikTok] und zeigt dir, was gerade zündet.</p>
+   <p>Unsere KI findet Menschen, [faces:lena,sophie,luca] die sich für dein Thema interessieren.</p>
+   <p>Schon über 25.000 Creator [faces+:jonas,anna,mia] wachsen damit Woche für Woche.</p>
+  </div>
+  <div class="feed"><h4>Live-Aktivität <small>● jetzt</small></h4>
+   <div class="r"><img src="people/lena.webp" alt="">Trend „Morgenroutine“ erkannt</div>
+   <div class="r"><img src="people/sophie.webp" alt="">@sophie.reist folgt dir</div>
+   <div class="r"><img src="people/luca.webp" alt="">3 neue Post-Ideen</div>
+   <div class="r"><img src="people/jonas.webp" alt="">Beitrag für Fr. geplant</div>
+   <div class="r"><img src="people/anna.webp" alt="">+18 % Reichweite</div>
+  </div>
+ </div></div></div></section>
+
+<script>
+const NAMES={lena:'Lena · Fitness',sophie:'Sophie · Reisen',luca:'Luca · Food',jonas:'Jonas · Tech',anna:'Anna · Kunst',mia:'Mia · Laufen'};
+const TAB=p=>`https://dein-push.de/img/adhero/tab-${p}.svg`;
+const face=n=>`<i data-n="${NAMES[n]}"><img src="people/${n}.webp" alt=""></i>`;
+const tok=t=>{let m;
+ if(m=t.match(/^\[pl:(\w+):(\w+)\](.*)$/))return `<span class="pl u"><img src="${TAB(m[1])}" alt="">${m[2]}</span>${m[3]}`;
+ if(m=t.match(/^\[(faces|faces\+|hearts):([\w,]+)\]$/)){const f=m[2].split(',').map(face).join('');return `<span class="ph u${m[1]==='hearts'?' hearts':''}">${f}${m[1]==='faces+'?'<i><span class="more">+25k</span></i>':''}</span>`}
+ if(m=t.match(/^\[vd:(\w+)\]$/))return `<span class="vd u"><img src="people/${m[1]}.webp" alt=""></span>`;
+ if(t==='[spk]')return `<span class="spk u"><svg viewBox="0 0 60 24" preserveAspectRatio="none"><path d="M2 20 L14 16 L24 18 L36 10 L46 12 L58 3" fill="none" stroke="#0071F3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+ if(m=t.match(/^\[chip:([^\]]+)\](.*)$/))return `<span class="chip u"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m4 16 6-6 4 4 6-7"/></svg>${m[1]}</span>${m[2]}`;
+ if(m=t.match(/^\[(stk|stkr):([^:]+):([^\]]+)\]$/))return `<span class="stk u${m[1]==='stkr'?' round':''}" style="--r:${m[3]}"><img src="${m[2]}" alt=""></span>`;
+ if(t==='[rot]')return `<span class="rt u" id="rotpill"><img src="${TAB('instagram')}" alt=""><span>Instagram</span></span>`;
+ return null};
+document.querySelectorAll('.fill').forEach(box=>{
+ box.querySelectorAll('p').forEach(p=>{
+  let txt=p.textContent.trim();
+  // Toast-Platzhalter vorher ersetzen (enthält Leerzeichen)
+  const toasts=[];txt=txt.replace(/\[toast:([^:]+):([^:]+):([^\]]+)\]/g,(_,i,a,b)=>{toasts.push(`<span class="toast u"><b>${i}</b><span>${a}<em>${b}</em></span></span>`);return `§${toasts.length-1}§`});
+  p.innerHTML=txt.split(' ').map(t=>{const m=t.match(/^§(\d+)§$/);if(m)return toasts[+m[1]];return tok(t)??`<span class="w u">${t}</span>`}).join(' ');
+ });
+});
+const boxes=[...document.querySelectorAll('.fill')].map(b=>[b,[...b.querySelectorAll('.u')]]);
+const feed=[...document.querySelectorAll('.f .feed .r')];
+const prog=el=>{const r=el.getBoundingClientRect(),vh=innerHeight;return Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.5)))};
+function tick(){boxes.forEach(([b,U])=>{const p=prog(b),n=Math.round(p*U.length);U.forEach((e,k)=>e.classList.toggle('on',k<n));if(b.dataset.feed){const m=Math.round(p*feed.length);feed.forEach((r,i)=>r.classList.toggle('on',i<m))}})}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+/* T2-F: Plattform in der Pille wechselt */
+(()=>{const P=['Instagram','TikTok','YouTube','Facebook','Twitch'];const el=document.getElementById('rotpill');if(!el)return;const img=el.querySelector('img'),sp=el.querySelector('span');let i=0;
+ setInterval(()=>{sp.classList.add('out');setTimeout(()=>{i=(i+1)%P.length;sp.textContent=P[i];img.src=TAB(P[i].toLowerCase());sp.classList.remove('out')},300)},2200)})();
+</script>
+</body>
+</html>
