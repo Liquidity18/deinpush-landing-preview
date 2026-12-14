@@ -32,7 +32,7 @@ export const de = (N) => ({
     live: 'Creator aus über 50 Ländern sind schon dabei.',
   },
   rating: {
-    avatars: ['https://randomuser.me/api/portraits/women/44.jpg', 'https://randomuser.me/api/portraits/men/32.jpg', 'https://randomuser.me/api/portraits/women/68.jpg', 'https://randomuser.me/api/portraits/men/75.jpg', 'https://randomuser.me/api/portraits/women/12.jpg'],
+    avatars: ['people/lena.webp', 'people/jonas.webp', 'people/sophie.webp', 'people/luca.webp', 'people/anna.webp'],
     people: 'Mehr als 25.000 Creator und Marken',
   },
   logos: {
@@ -47,11 +47,11 @@ export const de = (N) => ({
     ],
     loved: 'Creator im ganzen Land sind begeistert.',
     chips: [
-      ['Fitness-Creatorin', 'Hamburg', 'Zielgruppe wächst', 'https://randomuser.me/api/portraits/women/44.jpg'],
-      ['Reise-Creatorin', 'München', 'Konstant im Plus', 'https://randomuser.me/api/portraits/women/68.jpg'],
-      ['Tech-Creator', 'Berlin', 'Mehr Reichweite im Thema', 'https://randomuser.me/api/portraits/men/32.jpg'],
-      ['Food-Creator', 'Köln', 'Community wächst', 'https://randomuser.me/api/portraits/men/75.jpg'],
-      ['Kunst-Creatorin', 'Leipzig', 'Neue Fans gewonnen', 'https://randomuser.me/api/portraits/women/12.jpg'],
+      ['Fitness-Creatorin', 'Hamburg', 'Zielgruppe wächst', 'people/lena.webp'],
+      ['Reise-Creatorin', 'München', 'Konstant im Plus', 'people/sophie.webp'],
+      ['Tech-Creator', 'Berlin', 'Mehr Reichweite im Thema', 'people/jonas.webp'],
+      ['Food-Creator', 'Köln', 'Community wächst', 'people/luca.webp'],
+      ['Kunst-Creatorin', 'Leipzig', 'Neue Fans gewonnen', 'people/anna.webp'],
     ],
   },
   steps: {
@@ -100,12 +100,12 @@ export const de = (N) => ({
     // PLATZHALTER: vor Live-Schaltung durch echte TrustShop-Bewertungen ersetzen (Titel, Text, Name, Rolle, Foto, Datum)
     placeholder: true,
     items: [
-      ['Endlich Plan statt Bauchgefühl', 'Früher habe ich einfach drauflos gepostet. Jetzt weiß ich vorher, welche Themen in meiner Nische laufen, und meine Reels werden endlich gesehen.', 'Lena M.', 'Fitness-Creatorin', 'https://randomuser.me/api/portraits/women/44.jpg', '12. Dezember 2026'],
-      ['Die erste bezahlte Review', 'Die Konkurrenzanalyse hat mir gezeigt, welche Formate fehlen. Zwei Monate später kam die erste Anfrage für eine bezahlte Produkt-Review.', 'Jonas B.', 'Tech-Creator', 'https://randomuser.me/api/portraits/men/32.jpg', '9. Dezember 2026'],
-      ['Mein Profil läuft auch auf Reisen', 'Ich plane meine Reiseposts jetzt eine Woche im Voraus. Mein Profil bleibt aktiv, auch wenn ich unterwegs kaum Netz habe.', 'Sophie K.', 'Reise-Creatorin', 'https://randomuser.me/api/portraits/women/68.jpg', '4. Dezember 2026'],
-      ['Kooperationen von selbst', 'Die KI-Diashows sparen mir jede Woche Stunden. Und mittlerweile fragen sogar Restaurants von sich aus nach einer Zusammenarbeit.', 'Mehmet A.', 'Food-Creator', 'https://randomuser.me/api/portraits/men/75.jpg', '28. November 2026'],
-      ['Mehr Aufträge als je zuvor', 'Ich sehe genau, welche Bilder gut ankommen. Seitdem bekomme ich spürbar mehr Anfragen für Auftragsarbeiten.', 'Anna S.', 'Kunst-Creatorin', 'https://randomuser.me/api/portraits/women/12.jpg', '21. November 2026'],
-      ['Schluss mit Zettelwirtschaft', 'Alles an einem Ort statt drei Apps und einer Excel-Liste. Ich poste regelmäßiger und habe trotzdem mehr Zeit fürs Training.', 'Felix W.', 'Lauf-Creator', 'https://randomuser.me/api/portraits/men/46.jpg', '15. November 2026'],
+      ['Endlich Plan statt Bauchgefühl', 'Früher habe ich einfach drauflos gepostet. Jetzt weiß ich vorher, welche Themen in meiner Nische laufen, und meine Reels werden endlich gesehen.', 'Lena M.', 'Fitness-Creatorin', 'people/lena.webp', '12. Dezember 2026'],
+      ['Die erste bezahlte Review', 'Die Konkurrenzanalyse hat mir gezeigt, welche Formate fehlen. Zwei Monate später kam die erste Anfrage für eine bezahlte Produkt-Review.', 'Jonas B.', 'Tech-Creator', 'people/jonas.webp', '9. Dezember 2026'],
+      ['Mein Profil läuft auch auf Reisen', 'Ich plane meine Reiseposts jetzt eine Woche im Voraus. Mein Profil bleibt aktiv, auch wenn ich unterwegs kaum Netz habe.', 'Sophie K.', 'Reise-Creatorin', 'people/sophie.webp', '4. Dezember 2026'],
+      ['Kooperationen von selbst', 'Die KI-Diashows sparen mir jede Woche Stunden. Und mittlerweile fragen sogar Restaurants von sich aus nach einer Zusammenarbeit.', 'Luca A.', 'Food-Creator', 'people/luca.webp', '28. November 2026'],
+      ['Mehr Aufträge als je zuvor', 'Ich sehe genau, welche Bilder gut ankommen. Seitdem bekomme ich spürbar mehr Anfragen für Auftragsarbeiten.', 'Anna S.', 'Kunst-Creatorin', 'people/anna.webp', '21. November 2026'],
+      ['Schluss mit Zettelwirtschaft', 'Alles an einem Ort statt drei Apps und einer Excel-Liste. Ich poste regelmäßiger und habe trotzdem mehr Zeit fürs Training.', 'Mia L.', 'Lauf-Creatorin', 'people/mia.webp', '15. November 2026'],
     ],
     disc: 'Individuelle Erfahrungen einzelner Nutzer. Ergebnisse können abweichen und sind nicht typisch.',
   },
