@@ -267,3 +267,6 @@
 @media(max-width:1300px){#fl-ablauf .sc-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
 @media(max-width:900px){#fl-ablauf .sc-row{grid-template-columns:minmax(0,1fr);gap:24px}#fl-ablauf .sc-row .mock .art{aspect-ratio:auto;min-height:340px}}
 @media(min-width:901px){#fl-ablauf .sc-row .ui{zoom:1.15}}
+/* Verbinder: kürzer, Pfeil mit gleichem Abstand oben/unten */
+#fl-ablauf .sc-cn b{width:14px;height:8px;margin:12px 0;border:0;transform:none;display:block}
+#fl-ablauf .sc-cn b svg{display:block;width:14px;height:8px;fill:none;stroke:#AEB6C6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
