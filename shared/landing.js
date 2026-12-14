@@ -2,12 +2,13 @@
 (function () {
   const $ = (s) => document.querySelector(s);
   const IMG = D.img, R = D.root;
+  const pic = (f) => (/^https?:/.test(f) ? f : IMG + f);
   const P = D.platforms.rotate, PF = D.platforms.files, TABS = D.platforms.tabs;
   const star = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
   const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; return el; };
 
   set('#stars5', star.repeat(5));
-  set('#heroAv', D.avatars.map((f) => `<img src="${IMG + f}" alt="" loading="lazy">`).join('') + `<span class="du">${D.words.you || 'DU?'}</span>`);
+  set('#heroAv', D.avatars.map((f) => `<img src="${pic(f)}" alt="" loading="lazy">`).join('') + `<span class="du">${D.words.you || 'DU?'}</span>`);
 
   /* wechselndes Wort im Hero */
   const rot = $('#rot');
@@ -56,21 +57,21 @@
   }
 
   /* Creator-Chips */
-  const ch = D.chips.concat(D.chips).map((c) => `<div class="chip"><img src="${IMG + c[3]}" alt="" loading="lazy"><div><b>${c[0]}</b><span>${c[1]}</span><em>↗ ${c[2]}</em></div></div>`).join('');
+  const ch = D.chips.concat(D.chips).map((c) => `<div class="chip"><img src="${pic(c[3])}" alt="" loading="lazy"><div><b>${c[0]}</b><span>${c[1]}</span><em>↗ ${c[2]}</em></div></div>`).join('');
   set('#chipTrack', ch + ch);
 
   /* Schritt 4 + 5 */
   const tr = $('#targetRows');
-  if (tr) tr.innerHTML = D.targets.map(([h, f]) => `<div class="row"><img src="${IMG + f}" alt="" loading="lazy"><div class="f"><b>@${h}</b><span>${tr.dataset.sub}</span></div><span class="badge">${tr.dataset.badge}</span></div>`).join('');
+  if (tr) tr.innerHTML = D.targets.map(([h, f]) => `<div class="row"><img src="${pic(f)}" alt="" loading="lazy"><div class="f"><b>@${h}</b><span>${tr.dataset.sub}</span></div><span class="badge">${tr.dataset.badge}</span></div>`).join('');
   const ir = $('#interRows');
-  if (ir) ir.innerHTML = D.inter.map(([h, f]) => `<div class="row"><img src="${IMG + f}" alt="" loading="lazy"><div class="f"><b>@${h}</b><span>${ir.dataset.sub}</span></div><span class="when">${ir.dataset.when}</span></div>`).join('');
-  if ($('#zaraImg')) { $('#zaraImg').src = IMG + 'zara.jpeg'; $('#marcusImg').src = IMG + 'marcus.jpeg'; }
+  if (ir) ir.innerHTML = D.inter.map(([h, f]) => `<div class="row"><img src="${pic(f)}" alt="" loading="lazy"><div class="f"><b>@${h}</b><span>${ir.dataset.sub}</span></div><span class="when">${ir.dataset.when}</span></div>`).join('');
+  if ($('#zaraImg')) { $('#zaraImg').src = pic(D.postPics[0]); $('#marcusImg').src = pic(D.postPics[1]); }
 
   /* Warum-Karten */
   set('#whyGrid', D.why.map(([t, e, d], k) => `<article class="card reveal"><div class="art"><img src="${R}why-${k + 1}.svg" alt="" loading="lazy"></div><div class="tx2"><h3>${t}<span class="emo">${e}</span></h3><p>${d}</p></div></article>`).join(''));
 
   /* Bewertungen */
-  set('#wall', D.wall.map(([t, q, n, r, f, d]) => `<article class="rv"><div class="tp"><img class="st" src="${R}stars-5.svg" width="136" height="24" alt="5/5">${d ? `<span class="dt">${d}</span>` : ''}</div><h3>${t}</h3><p>${D.words.qo || '„'}${q}${D.words.qc || '“'}</p><div class="ft"><img src="${IMG + f}" alt="" loading="lazy"><div class="who"><b>${n}</b><span>${r}</span></div>${D.reviewSource ? `<span class="ver">${D.words.verified || 'Verifiziert von'} <img src="${R}trustshop-icon.svg" width="18" height="18" alt=""><b>${D.reviewSource}</b></span>` : ''}</div></article>`).join(''));
+  set('#wall', D.wall.map(([t, q, n, r, f, d]) => `<article class="rv"><div class="tp"><img class="st" src="${R}stars-5.svg" width="136" height="24" alt="5/5">${d ? `<span class="dt">${d}</span>` : ''}</div><h3>${t}</h3><p>${D.words.qo || '„'}${q}${D.words.qc || '“'}</p><div class="ft"><img src="${pic(f)}" alt="" loading="lazy"><div class="who"><b>${n}</b><span>${r}</span></div>${D.reviewSource ? `<span class="ver">${D.words.verified || 'Verifiziert von'} <img src="${R}trustshop-icon.svg" width="18" height="18" alt=""><b>${D.reviewSource}</b></span>` : ''}</div></article>`).join(''));
 
   /* FAQ */
   const qa = ([q, a], k) => `<div class="qa${k === 2 ? ' open' : ''}"><button>${q}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button><div class="a"><div><p>${a}</p></div></div></div>`;

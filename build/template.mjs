@@ -158,6 +158,7 @@ ${S.map((s, k) => `   <div class="step reveal">
     chips: b.text.chips,
     targets: S[3].m.rows,
     inter: S[4].m.rows,
+    postPics: S[5].m.pics,
     why: b.why.cards,
     wall: b.reviews.items,
     faq: b.faq.items,
