@@ -384,3 +384,4 @@
 #fl-ablauf .ui .s1n2{margin-top:10px;padding:10px;border-radius:10px;background:#F4F7FC}#fl-ablauf .ui .s1n2 small{display:flex;align-items:center;gap:5px;font:700 10.5px/1 var(--font);color:var(--brand-blue)}#fl-ablauf .ui .s1n2 small svg{width:12px}#fl-ablauf .ui .s1n2 div{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}#fl-ablauf .ui .s1n2 div span{padding:5px 8px;border-radius:999px;background:#fff;border:1px solid #E3E8F2;font:700 10.5px/1 var(--font);color:var(--brand-navy)}
 /* Schritt 4: „Nächster Beitrag“ mehr Abstand zur Trennlinie */
 #fl-ablauf .ui .mk:has(.seg) .nx{margin:6px 0 10px}
+#fl-ablauf .ui .tg.g{display:inline-flex;align-items:center;gap:6px}
