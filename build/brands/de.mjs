@@ -97,13 +97,15 @@ export const de = (N) => ({
   reviews: {
     pill: 'Erfahrungen',
     h2: 'Echte Creator, <span class="hl">echte Erfahrungen</span>',
+    // PLATZHALTER: vor Live-Schaltung durch echte TrustShop-Bewertungen ersetzen (Titel, Text, Name, Rolle, Foto, Datum)
+    placeholder: true,
     items: [
-      ['Endlich Plan statt Bauchgefühl', 'Früher habe ich einfach drauflos gepostet. Jetzt weiß ich vorher, welche Themen in meiner Nische laufen, und meine Reels werden endlich gesehen.', 'Morgan K.', 'Fitness-Creatorin', 'morgan.webp'],
-      ['Die erste bezahlte Review', 'Die Konkurrenzanalyse hat mir gezeigt, welche Formate fehlen. Zwei Monate später kam die erste Anfrage für eine bezahlte Produkt-Review.', 'Nora P.', 'Tech-Creatorin', 'nora.jpeg'],
-      ['Mein Profil läuft auch auf Reisen', 'Ich plane meine Reiseposts jetzt eine Woche im Voraus. Mein Profil bleibt aktiv, auch wenn ich unterwegs kaum Netz habe.', 'Keira W.', 'Reise-Creatorin', 'keira.jpeg'],
-      ['Kooperationen von selbst', 'Die KI-Diashows sparen mir jede Woche Stunden. Und mittlerweile fragen sogar Restaurants von sich aus nach einer Zusammenarbeit.', 'Elliot R.', 'Food-Creator', 'elliot.jpeg'],
-      ['Mehr Aufträge als je zuvor', 'Ich sehe genau, welche Bilder gut ankommen. Seitdem bekomme ich spürbar mehr Anfragen für Auftragsarbeiten.', 'Zara O.', 'Kunst-Creatorin', 'zara.jpeg'],
-      ['Schluss mit Zettelwirtschaft', 'Alles an einem Ort statt drei Apps und einer Excel-Liste. Ich poste regelmäßiger und habe trotzdem mehr Zeit fürs Training.', 'Henry L.', 'Lauf-Creator', 'henry.jpeg'],
+      ['Endlich Plan statt Bauchgefühl', 'Früher habe ich einfach drauflos gepostet. Jetzt weiß ich vorher, welche Themen in meiner Nische laufen, und meine Reels werden endlich gesehen.', 'Morgan K.', 'Fitness-Creatorin', 'morgan.webp', '12. Dezember 2026'],
+      ['Die erste bezahlte Review', 'Die Konkurrenzanalyse hat mir gezeigt, welche Formate fehlen. Zwei Monate später kam die erste Anfrage für eine bezahlte Produkt-Review.', 'Nora P.', 'Tech-Creatorin', 'nora.jpeg', '9. Dezember 2026'],
+      ['Mein Profil läuft auch auf Reisen', 'Ich plane meine Reiseposts jetzt eine Woche im Voraus. Mein Profil bleibt aktiv, auch wenn ich unterwegs kaum Netz habe.', 'Keira W.', 'Reise-Creatorin', 'keira.jpeg', '4. Dezember 2026'],
+      ['Kooperationen von selbst', 'Die KI-Diashows sparen mir jede Woche Stunden. Und mittlerweile fragen sogar Restaurants von sich aus nach einer Zusammenarbeit.', 'Elliot R.', 'Food-Creator', 'elliot.jpeg', '28. November 2026'],
+      ['Mehr Aufträge als je zuvor', 'Ich sehe genau, welche Bilder gut ankommen. Seitdem bekomme ich spürbar mehr Anfragen für Auftragsarbeiten.', 'Zara O.', 'Kunst-Creatorin', 'zara.jpeg', '21. November 2026'],
+      ['Schluss mit Zettelwirtschaft', 'Alles an einem Ort statt drei Apps und einer Excel-Liste. Ich poste regelmäßiger und habe trotzdem mehr Zeit fürs Training.', 'Henry L.', 'Lauf-Creator', 'henry.jpeg', '15. November 2026'],
     ],
     disc: 'Individuelle Erfahrungen einzelner Nutzer. Ergebnisse können abweichen und sind nicht typisch.',
   },

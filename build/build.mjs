@@ -11,6 +11,7 @@ const out = [
 ];
 for (const [brand, file, root] of out) {
   if (file.includes('/')) mkdirSync(file.split('/')[0], { recursive: true });
+  if (brand.reviews?.placeholder) console.warn(`ACHTUNG ${brand.name}: Bewertungen sind Platzhalter – vor Live durch echte TrustShop-Bewertungen ersetzen.`);
   writeFileSync(file, render({ ...brand, root, v }));
   console.log('geschrieben:', file);
 }

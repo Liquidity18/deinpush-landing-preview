@@ -161,6 +161,7 @@ ${S.map((s, k) => `   <div class="step reveal">
     why: b.why.cards,
     wall: b.reviews.items,
     faq: b.faq.items,
+    reviewSource: b.reviews.source || null,
     starColor: b.rating.starColor || null,
     countdownEnd: b.announce?.countdownEnd || null,
     words: b.text.words || {},

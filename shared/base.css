@@ -343,3 +343,17 @@ header .bar{max-width:1320px}
 .wall .disc{margin-top:18px}
 @media(max-width:1023px){.wallgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.wallgrid{grid-template-columns:1fr}.wallgrid .rv:nth-child(n+5){display:none}}
+.rv .tp{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rv .tp .dt{font:500 13px/1 var(--font);color:var(--brand-text);white-space:nowrap}
+.wallgrid .rv .ft{display:flex;align-items:center;gap:12px}
+.wallgrid .rv .ft .who{flex:1;min-width:0}
+.rv .ver{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font:500 13px/1 var(--font);color:var(--brand-text)}
+.rv .ver img{width:18px;height:18px}
+.rv .ver b{font:700 15px/1 var(--font);color:var(--brand-navy)}
+@media(max-width:1180px) and (min-width:641px){.rv .ver{display:none}}
+.wallgrid .rv .ft .ver img{width:18px;height:18px;border-radius:0;object-fit:contain}
+.wallgrid .rv .ft .ver b{display:inline;font:700 15px/1 var(--font);color:var(--brand-navy)}
+@media(max-width:400px){.rv .ver{font-size:12px}.wallgrid .rv .ft .ver b{font-size:14px}}
+.wallgrid .rv .ft span.ver{display:inline-flex;align-items:center;gap:5px;margin:0;font:500 13px/1 var(--font);color:var(--brand-text);white-space:nowrap;flex:none}
+@media(max-width:400px){.wallgrid .rv .ft span.ver{font-size:12px;gap:4px}}
+@media(max-width:640px){.wallgrid .rv .ft{flex-wrap:wrap}.wallgrid .rv .ft span.ver{width:100%;margin-top:4px;padding-top:12px;border-top:1px solid #EEF0F4;font-size:13px}}
