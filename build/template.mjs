@@ -80,8 +80,8 @@ export const CF_AREA = 'M74.5 467H67.5V526H1388V97L1333.5 126.5L1288.5 160L1252.
 export const CF_DOTS = [[184,418],[369,364],[1104,170],[1288,158]];
 export function cfDots(list, cls = '', W = 170, H = 110, icons = []) {
   if (!list) return '';
-  return list.map(([a, bb, c, hot], i) => { const [x, y] = CF_DOTS[i]; const up = i < 2; const fx = Math.max(76, Math.min(x - W / 2, 1366 - W));
-    return `<foreignObject class="cf-an" x="${fx}" y="${up ? y - H - 18 : y + 18}" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" class="an ${up ? 'up' : 'dn'}"><div class="mil ${cls}${hot ? ' hot' : ''}" style="--p:${(i + 1) * 25}%">${icons[i] ? `<em class="mi">${icons[i]}</em>` : ''}<i class="mn">${i + 1}</i><div class="mt"><small>${a}</small><b>${bb}</b><span>${c}</span></div><u class="mp"><s></s></u></div></div></foreignObject>`; }).join('');
+  return list.map(([a, bb, c, hot], i) => { const [x, y] = CF_DOTS[i]; const up = i < 2 || i === 3; const c0 = x - W / 2; const fx = Math.max(116, Math.min(c0, 1340 - W)); const al = fx > c0 ? ' l' : fx < c0 ? ' r' : '';
+    return `<foreignObject class="cf-an" x="${fx}" y="${up ? y - H - 18 : y + 18}" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" class="an ${up ? 'up' : 'dn'}${al}"><div class="mil ${cls}${hot ? ' hot' : ''}" style="--p:${(i + 1) * 25}%">${icons[i] ? `<em class="mi">${icons[i]}</em>` : ''}<i class="mn">${i + 1}</i><div class="mt"><small>${a}</small><b>${bb}</b><span>${c}</span></div><u class="mp"><s></s></u></div></div></foreignObject>`; }).join('');
 }
 export function cfFrame(f, annot = '') {
   const lines = CF_DOTS.map(([x]) => `<line x1="${x}" y1="44" x2="${x}" y2="520" stroke="url(#cfg)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6" opacity=".2"/>`).join('');
@@ -239,7 +239,7 @@ ${S.map((s, k) => `   <div class="step reveal">
 </section>`,
     final: () => b.final.frame ? `
 <!-- CTA -->
-<section class="final2" id="jetzt"><div class="wrap">${cfFrame(b.final, cfDots(b.final.dots))}</div></section>` : `
+<section class="final2" id="jetzt"><div class="wrap">${cfFrame(b.final, cfDots(b.final.dots, b.final.dotCls || '', b.final.dotW || 170, b.final.dotH || 110, b.final.dotIcons || []))}</div></section>` : `
 <!-- CTA -->
 <section class="final">
  <div class="wrap"><div class="box">

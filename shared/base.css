@@ -505,3 +505,9 @@ header .bar{max-width:1320px}
 .cf .mil{position:relative;display:flex;align-items:center;gap:10px;background:rgba(14,30,100,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
 .cf .mil .mn,.cf .mil .mi,.cf .mil .mp{display:none}
 .cf .mil .mt{min-width:0}
+/* Meilenstein M3: eine Zeile als Pille mit Icon */
+.cf .mil.m3{gap:8px;padding:7px 14px 7px 7px;border-radius:999px}
+.cf .mil.m3 .mt{display:flex;align-items:center;gap:8px;white-space:nowrap}.cf .mil.m3 b{margin:0;font-size:14px}.cf .mil.m3 small{font-size:11px}.cf .mil.m3 span{display:none}.cf .mil.m3 small::after{content:"·";margin-left:8px}
+.cf .mil.m3 .mi{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:#0176FB;color:#fff;font-style:normal}.cf .mil.m3 .mi svg{width:14px;height:14px}
+.cf .mil.m3.hot .mi{background:#fff;color:#0176FB}
+.cf .an.r{justify-content:flex-end}.cf .an.l{justify-content:flex-start}
