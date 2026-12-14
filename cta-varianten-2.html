@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DeinPush – CTA-Banner, Runde 2</title>
+<link rel="stylesheet" href="shared/base.css?v=c2">
+<link rel="stylesheet" href="themes/deinpush.css?v=c2">
+<link rel="stylesheet" href="shared/variants.css?v=c2">
+<style>
+.chk{color:var(--brand-blue)}
+/* ── C2: hell + Zitat-Chip + zwei Buttons ─────────────────── */
+.c2 .box{position:relative;overflow:hidden;border-radius:28px;background:#fff url(reviews-bg.webp) top center/cover no-repeat;border:1px solid var(--line);padding:72px 32px 64px;text-align:center}
+.c2 .quote{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(0,16,75,.4);font:600 15px/1.3 var(--font);color:var(--brand-navy);text-align:left}
+.c2 .quote img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.c2 .quote small{display:block;font:500 12px/1.2 var(--font);color:var(--muted)}
+.c2 .quote .q{transition:opacity .35s}
+.c2 h2{margin-top:22px}
+.c2 .lead{max-width:600px}
+.c2 .acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.c2 .acts .btn{min-width:220px}
+.c2 .bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 28px;margin:30px auto 0;padding-top:22px;border-top:1px solid #EEF1F6;max-width:760px;color:var(--brand-text)}
+.c2 .bar img.pay{height:22px;width:auto}
+
+/* ── C3: Gesichter-Orbit + Zähler ─────────────────────────── */
+.c3 .box{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(60% 80% at 50% 50%,#fff 0%,#EEF4FF 70%,#E3EEFF 100%);border:1px solid var(--line2);padding:110px 32px;text-align:center}
+.c3 .orb{position:absolute;width:64px;height:64px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 14px 30px -12px rgba(0,16,75,.4);animation:fl 6s ease-in-out infinite}
+.c3 .o1{left:6%;top:18%}.c3 .o2{left:14%;bottom:14%;width:52px;height:52px;animation-delay:-2s}.c3 .o3{left:24%;top:9%;width:44px;height:44px;animation-delay:-3s}
+.c3 .o4{right:6%;top:20%;animation-delay:-1s}.c3 .o5{right:14%;bottom:12%;width:56px;height:56px;animation-delay:-4s}.c3 .o6{right:25%;top:8%;width:44px;height:44px;animation-delay:-5s}
+.c3 .ring{position:absolute;left:50%;top:50%;border:1px dashed #C9DCF7;border-radius:50%;translate:-50% -50%;pointer-events:none}
+.c3 .num{display:inline-flex;align-items:baseline;gap:8px;font:900 18px/1 var(--font);color:var(--brand-blue)}
+.c3 .num b{font:900 44px/1 var(--font);font-variant-numeric:tabular-nums}
+.c3 h2{margin-top:10px;position:relative}
+.c3 .lead{position:relative;max-width:560px}
+.c3 .btn{position:relative;margin-top:26px}
+.c3 .ts{position:relative;margin-top:16px;color:var(--brand-text)}
+
+/* ── K2: hell, Plattform-Schalter über dem Feld ───────────── */
+.k2 .box{border-radius:28px;background:linear-gradient(180deg,#F4F8FF 0%,#fff 100%);border:1px solid var(--line2);padding:64px 32px;text-align:center}
+.k2 .seg{display:inline-flex;gap:4px;margin-top:24px;padding:5px;border-radius:14px;background:#EEF0F3;border:1px solid var(--line)}
+.k2 .seg button{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;background:none;border-radius:10px;padding:8px 14px;font:800 14px/1 var(--font);color:var(--muted);cursor:pointer}
+.k2 .seg button img{width:22px;height:22px}
+.k2 .seg button.on{background:#fff;border-color:var(--line);color:var(--brand-navy)}
+.k2 form{display:flex;gap:8px;max-width:600px;margin:14px auto 0;padding:8px;border-radius:18px;background:#fff;border:2px solid var(--brand-blue);box-shadow:0 0 0 6px rgba(0,113,243,.1),0 24px 50px -30px rgba(0,16,75,.45)}
+.k2 .at{display:grid;place-items:center;width:44px;font:900 20px/1 var(--font);color:var(--brand-blue)}
+.k2 input{flex:1;min-width:0;border:0;outline:0;font:600 17px/1 var(--font);color:var(--brand-navy)}
+.k2 .btn{min-height:52px}
+.k2 .ck{justify-content:center;margin-top:16px;color:var(--brand-text)}
+
+/* ── K3: Eingabe + Live-Vorschau ──────────────────────────── */
+.k3 .box{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;border-radius:28px;background:var(--brand-navy);color:#fff;padding:56px;position:relative;overflow:hidden}
+.k3 .box::before{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;background:radial-gradient(closest-side,rgba(0,113,243,.6),transparent);pointer-events:none}
+.k3 h2{color:#fff;font-size:46px;line-height:1.06}
+.k3 p{margin:12px 0 0;font:500 17px/1.5 var(--font);color:rgba(255,255,255,.8);max-width:460px}
+.k3 form{display:flex;gap:8px;margin-top:26px;padding:8px;border-radius:16px;background:#fff;max-width:520px}
+.k3 input{flex:1;min-width:0;border:0;outline:0;padding:0 12px;font:600 16px/1 var(--font);color:var(--brand-navy)}
+.k3 .btn{min-height:50px}
+.k3 small{display:block;margin-top:12px;font:600 13px/1 var(--font);color:rgba(255,255,255,.65)}
+.k3 .pv{position:relative;z-index:1;background:#fff;border-radius:22px;padding:22px;color:var(--brand-text);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.k3 .pv .hd{display:flex;align-items:center;gap:12px}
+.k3 .pv .hd .ph{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FEDA75,#D62976 55%,#4F5BD5);padding:3px}
+.k3 .pv .hd .ph i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;font:900 18px/1 var(--font);color:var(--brand-navy);font-style:normal}
+.k3 .pv .hd b{display:block;font:800 17px/1.2 var(--font);color:var(--brand-navy)}
+.k3 .pv .hd span{font:500 13px/1.3 var(--font);color:var(--muted)}
+.k3 .st{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.k3 .st div{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:700 14px/1.2 var(--font);color:var(--brand-navy);opacity:.35;transition:opacity .4s}
+.k3 .st div.on{opacity:1}
+.k3 .st i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#E6F7EE;color:#18A957;font-style:normal;font-size:13px}
+
+/* ── B2: Split + Nischen-Analyse-Karte ────────────────────── */
+.b2 .box{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;border-radius:28px;background:linear-gradient(120deg,#0071F3,#2C8BFF);padding:56px;color:#fff;position:relative;overflow:hidden}
+.b2 .box::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px);background-size:24px 24px;-webkit-mask:linear-gradient(90deg,#000,transparent 60%);mask:linear-gradient(90deg,#000,transparent 60%);pointer-events:none}
+.b2 .l{position:relative;z-index:1}
+.b2 h2{color:#fff;font-size:46px;line-height:1.06}
+.b2 p{margin:14px 0 0;font:500 17px/1.5 var(--font);color:rgba(255,255,255,.9);max-width:460px}
+.b2 .acts{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.b2 .av{color:#fff}
+.b2 .card{position:relative;z-index:1;background:#fff;border-radius:22px;padding:22px;color:var(--brand-text);box-shadow:0 30px 60px -20px rgba(0,16,75,.5);rotate:1.5deg}
+.b2 .card h4{margin:0;display:flex;justify-content:space-between;align-items:center;font:800 16px/1.2 var(--font);color:var(--brand-navy)}
+.b2 .card h4 small{font:800 11px/1 var(--font);padding:5px 8px;border-radius:6px;background:var(--brand-sky);color:var(--brand-link)}
+.b2 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.b2 .tags span{font:700 12px/1 var(--font);padding:7px 10px;border-radius:999px;background:#F1F5FC;color:var(--brand-navy)}
+.b2 .tags span.hot{background:#FFF1E6;color:#E2640F}
+.b2 .idea{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.b2 .idea em{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand-sky);font-style:normal}
+.b2 .idea b{display:block;font:800 14px/1.2 var(--font);color:var(--brand-navy)}
+.b2 .idea span{font:500 12px/1.3 var(--font);color:var(--muted)}
+.b2 .idea .sc{margin-left:auto;font:900 15px/1 var(--font);color:#18A957}
+.b2 .float{position:absolute;z-index:2;right:-14px;top:-18px;padding:9px 12px;border-radius:12px;background:var(--brand-navy);color:#fff;font:800 12px/1 var(--font);rotate:-4deg;box-shadow:0 12px 24px -10px rgba(0,0,0,.4)}
+
+/* ── B3: hell, Handy + KPI-Pillen ─────────────────────────── */
+.b3 .box{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:32px;border-radius:28px;background:var(--brand-sky);padding:0 56px;min-height:420px;overflow:hidden;position:relative}
+.b3 h2{font-size:46px;line-height:1.06}
+.b3 p{margin:14px 0 0;font:500 17px/1.5 var(--font);max-width:440px}
+.b3 .btn{margin-top:26px}
+.b3 .ck{margin-top:18px;color:var(--brand-text)}
+.b3 .stage{position:relative;align-self:end;height:380px;display:flex;justify-content:center}
+.b3 .ph{width:250px;height:360px;margin-top:20px;border-radius:38px 38px 0 0;background:#0B1638;padding:11px 11px 0;box-shadow:0 30px 60px -20px rgba(0,16,75,.5)}
+.b3 .scr{height:100%;border-radius:28px 28px 0 0;background:linear-gradient(180deg,#fff,#F4F8FF);padding:20px 16px}
+.b3 .scr .g{height:120px;border-radius:14px;background:linear-gradient(180deg,rgba(0,113,243,.18),rgba(0,113,243,0));position:relative;overflow:hidden}
+.b3 .scr .g svg{position:absolute;inset:0;width:100%;height:100%}
+.b3 .scr .r{display:flex;gap:8px;margin-top:12px}
+.b3 .scr .r div{flex:1;height:56px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.b3 .pill2{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;font:800 13px/1 var(--font);color:var(--brand-navy);box-shadow:0 14px 30px -12px rgba(0,16,75,.35);white-space:nowrap;animation:fl 6s ease-in-out infinite}
+.b3 .pill2 i{font-style:normal}
+.b3 .p1{left:-10px;top:70px}.b3 .p2{right:-6px;top:150px;animation-delay:-2s}.b3 .p3{left:6px;bottom:60px;animation-delay:-4s}
+
+/* ── M: Vorher / Nachher ──────────────────────────────────── */
+.m .box{border-radius:28px;background:#fff;border:1px solid var(--line);padding:56px;text-align:center}
+.m .cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin:32px auto 0;max-width:980px;text-align:left}
+.m .col{border-radius:20px;padding:24px;border:1px solid var(--line)}
+.m .col h4{margin:0 0 14px;font:900 18px/1 var(--font);color:var(--brand-navy)}
+.m .col li{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font:600 15px/1.4 var(--font);list-style:none}
+.m .col ul{margin:0;padding:0}
+.m .no{background:#FAFAFB}.m .no li{color:var(--muted)}.m .no li i{color:#E0457B}
+.m .yes{background:var(--brand-sky);border-color:#CFE3FD}.m .yes li{color:var(--brand-navy)}.m .yes li i{color:var(--brand-blue)}
+.m .col li i{font-style:normal;font-weight:900}
+.m .vs{display:grid;place-items:center;width:52px;height:52px;align-self:center;border-radius:50%;background:var(--brand-navy);color:#fff;font:900 14px/1 var(--font)}
+.m .btn{margin-top:30px}
+
+/* ── N: Gutschein (XMAS20) ────────────────────────────────── */
+.n .box{position:relative;overflow:hidden;border-radius:28px;background:#204D35;color:#fff;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.n .box::before{content:"";position:absolute;inset:0;background:url(https://dein-push.de/img/weihnachten/leiste-gruen.webp) center/cover;opacity:.35}
+.n .l,.n .tk{position:relative}
+.n h2{color:#fff;font-size:46px;line-height:1.06}
+.n p{margin:12px 0 0;font:500 17px/1.5 var(--font);color:rgba(255,255,255,.85)}
+.n .btn{margin-top:26px;background:#F09636}
+.n .btn:hover{background:#E0852A}
+.n .tk{display:flex;background:#fff;border-radius:20px;color:var(--brand-navy);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.n .tk .a{flex:1;padding:24px;border-right:2px dashed #E4E7ED;position:relative}
+.n .tk .a::before,.n .tk .a::after{content:"";position:absolute;right:-13px;width:24px;height:24px;border-radius:50%;background:#204D35}
+.n .tk .a::before{top:-12px}.n .tk .a::after{bottom:-12px}
+.n .tk small{font:800 12px/1 var(--font);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.n .tk b{display:block;margin-top:8px;font:900 54px/1 var(--font);color:#EA3347}
+.n .tk span{display:block;margin-top:6px;font:600 14px/1.3 var(--font)}
+.n .tk .b{display:grid;place-items:center;padding:20px;writing-mode:vertical-rl;rotate:180deg;font:900 20px/1 var(--font);letter-spacing:.12em;color:var(--brand-navy)}
+.n .cd{display:flex;gap:8px;margin-top:18px}
+.n .cd div{min-width:58px;padding:10px 8px;border-radius:12px;background:rgba(255,255,255,.12);text-align:center}
+.n .cd b{display:block;font:900 24px/1 var(--font)}
+.n .cd span{display:block;margin-top:4px;font:600 11px/1 var(--font);color:rgba(255,255,255,.75)}
+
+/* ── O: 3 Schritte bis zum Start ──────────────────────────── */
+.o .box{border-radius:28px;background:#fff;border:1px solid var(--line);padding:56px;text-align:center}
+.o .stp{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:36px auto 0;max-width:960px}
+.o .stp::before{content:"";position:absolute;left:16%;right:16%;top:31px;border-top:2px dashed #C9DCF7}
+.o .stp div{position:relative}
+.o .stp em{display:grid;place-items:center;width:64px;height:64px;margin:0 auto;border-radius:20px;background:var(--brand-blue);color:#fff;font:900 22px/1 var(--font);font-style:normal;box-shadow:0 0 0 8px #fff,0 14px 30px -12px rgba(0,113,243,.6)}
+.o .stp b{display:block;margin-top:16px;font:800 19px/1.2 var(--font);color:var(--brand-navy)}
+.o .stp span{display:block;margin-top:6px;font:500 15px/1.45 var(--font)}
+.o .btn{margin-top:34px}
+.o small{display:block;margin-top:12px;font:700 13px/1 var(--font);color:var(--muted)}
+
+/* ── P: XXL-Typo + runder Pfeil-Button ────────────────────── */
+.p .box{position:relative;overflow:hidden;border-radius:28px;background:var(--brand-blue);padding:56px 56px 48px;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;min-height:380px}
+.p .big{font:900 clamp(64px,9vw,140px)/.9 var(--font);letter-spacing:-.04em;color:#fff}
+.p .big span{display:block;color:rgba(255,255,255,.35)}
+.p .r{max-width:320px}
+.p .r p{margin:0 0 22px;font:500 17px/1.5 var(--font);color:rgba(255,255,255,.88)}
+.p .go{display:inline-flex;align-items:center;gap:16px;font:800 18px/1 var(--font);color:#fff}
+.p .go i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fff;color:var(--brand-blue);transition:transform .3s}
+.p .go:hover i{transform:rotate(-45deg) scale(1.06)}
+
+@media(max-width:900px){
+ .k3 .box,.b2 .box,.b3 .box,.n .box{grid-template-columns:1fr;padding:36px 22px}
+ .k3 h2,.b2 h2,.b3 h2,.n h2{font-size:34px}
+ .c3 .orb{display:none}.c3 .box{padding:64px 22px}
+ .k2 form,.k3 form{flex-direction:column}.k2 .at{display:none}.k2 input,.k3 input{height:48px;padding:0 10px}
+ .k2 .seg{flex-wrap:wrap;justify-content:center}.k2 .seg button span{display:none}
+ .b3 .stage{height:330px}.b3 .box{padding-bottom:0}
+ .m .box,.o .box{padding:36px 22px}.m .cmp{grid-template-columns:1fr}.m .vs{margin:0 auto}
+ .o .stp{grid-template-columns:1fr}.o .stp::before{display:none}
+ .p .box{flex-direction:column;align-items:flex-start;padding:36px 22px;min-height:0}
+ .b2 .float{right:8px}
+}
+</style>
+</head>
+<body>
+<div class="vhead">
+ <h1>CTA-Banner · Runde 2</h1>
+ <p>Weiterentwicklungen deiner Favoriten C, K und B, plus vier neue Ideen. Runde 1: <a href="cta-varianten.html" style="color:var(--brand-blue);font-weight:800">A–L ansehen</a></p>
+ <nav><a href="#c2">C2</a><a href="#c3">C3</a><a href="#k2">K2</a><a href="#k3">K3</a><a href="#b2">B2</a><a href="#b3">B3</a><a href="#m">M</a><a href="#n">N</a><a href="#o">O</a><a href="#p">P</a></nav>
+</div>
+
+<!-- C2 -->
+<section class="var c2" id="c2"><div class="wrap">
+ <div class="lab"><b>C2</b>Social Proof + Zitat <span>· wechselndes Kunden-Zitat als Chip, zwei Buttons, Zahlungsarten unten</span></div>
+ <div class="box">
+  <div class="quote" id="qchip"><img src="people/lena.webp" alt=""><div class="q"><span>„Endlich Plan statt Bauchgefühl.“</span><small>Lena M. · Fitness-Creatorin</small></div></div>
+  <h2>Werde der nächste <span class="hl">Creator</span>,<br>der durchstartet</h2>
+  <p class="lead">Analyse, KI-Content und Planung an einem Ort. Deine erste Auswertung ist in wenigen Minuten fertig.</p>
+  <div class="acts"><a class="btn cta" href="#"><span>Jetzt starten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a><a class="btn ghost" href="#">Erfahrungen lesen</a></div>
+  <div class="bar"><span class="ts"><img class="s" src="stars-5.svg" alt="">4,8 · 873 Bewertungen</span><span class="ck"><span><svg class="chk" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>30-Tage-Garantie</span></span><img class="pay" src="https://dein-push.de/img/adhero/payments.png" alt="PayPal, Apple Pay, Google Pay, Visa, Mastercard, Amex, Revolut, Klarna"></div>
+ </div>
+</div></section>
+
+<!-- C3 -->
+<section class="var c3" id="c3"><div class="wrap">
+ <div class="lab"><b>C3</b>Gesichter-Orbit + Zähler <span>· Creator-Fotos schweben am Rand, Zahl zählt beim Reinscrollen hoch</span></div>
+ <div class="box">
+  <span class="ring" style="width:520px;height:520px"></span><span class="ring" style="width:820px;height:820px"></span>
+  <img class="orb o1" src="people/lena.webp" alt=""><img class="orb o2" src="people/luca.webp" alt=""><img class="orb o3" src="people/mia.webp" alt=""><img class="orb o4" src="people/sophie.webp" alt=""><img class="orb o5" src="people/jonas.webp" alt=""><img class="orb o6" src="people/anna.webp" alt="">
+  <div class="num" style="position:relative"><b id="cnt">0</b>+ Creator</div>
+  <h2>sind schon dabei.<br><span class="hl">Und du?</span></h2>
+  <p class="lead">Verbinde dein Profil und sieh in 2 Minuten, was in deiner Nische gerade funktioniert.</p>
+  <a class="btn cta" href="#"><span>Jetzt starten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a><br>
+  <span class="ts"><img class="s" src="stars-5.svg" alt="">4,8 von 5 · 873 Bewertungen</span>
+ </div>
+</div></section>
+
+<!-- K2 -->
+<section class="var k2" id="k2"><div class="wrap">
+ <div class="lab"><b>K2</b>Eingabefeld, hell, mit Plattform-Schalter <span>· Plattform wählen, Nutzername tippen, fertig</span></div>
+ <div class="box">
+  <h2>Wie gut läuft dein <span class="hl" id="k2p">Instagram</span>?</h2>
+  <p class="lead">Gib deinen Benutzernamen ein, wir zeigen dir in 2 Minuten, was in deiner Nische gerade funktioniert.</p>
+  <div class="seg" id="k2seg">
+   <button class="on" data-p="Instagram" data-ph="deinname"><img src="https://dein-push.de/img/adhero/tab-instagram.svg" alt=""><span>Instagram</span></button>
+   <button data-p="TikTok" data-ph="deinname"><img src="https://dein-push.de/img/adhero/tab-tiktok.svg" alt=""><span>TikTok</span></button>
+   <button data-p="YouTube" data-ph="deinkanal"><img src="https://dein-push.de/img/adhero/tab-youtube.svg" alt=""><span>YouTube</span></button>
+   <button data-p="Facebook" data-ph="deineseite"><img src="https://dein-push.de/img/adhero/tab-facebook.svg" alt=""><span>Facebook</span></button>
+   <button data-p="Twitch" data-ph="deinkanal"><img src="https://dein-push.de/img/adhero/tab-twitch.svg" alt=""><span>Twitch</span></button>
+  </div>
+  <form onsubmit="return false"><span class="at">@</span><input id="k2in" placeholder="deinname" aria-label="Benutzername"><button class="btn">Profil analysieren <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  <div class="ck"><span><svg class="chk" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Kein Passwort nötig</span><span><svg class="chk" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Ergebnis in 2 Minuten</span><span><svg class="chk" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>30-Tage-Garantie</span></div>
+ </div>
+</div></section>
+
+<!-- K3 -->
+<section class="var k3" id="k3"><div class="wrap">
+ <div class="lab"><b>K3</b>Eingabefeld + Live-Vorschau <span>· beim Tippen erscheint das Profil rechts und die Schritte haken sich ab</span></div>
+ <div class="box">
+  <div style="position:relative;z-index:1">
+   <h2>Starte mit deinem Profil</h2>
+   <p>Tippe deinen Benutzernamen ein und sieh sofort, was DeinPush für dich vorbereitet.</p>
+   <form onsubmit="return false"><input id="k3in" placeholder="@deinname" aria-label="Benutzername"><button class="btn">Analyse starten <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+   <small>Kein Passwort nötig · 30-Tage-Garantie · Jederzeit kündbar</small>
+  </div>
+  <div class="pv">
+   <div class="hd"><span class="ph"><i id="k3i">D</i></span><div><b id="k3n">@deinname</b><span>Instagram · Analyse wird vorbereitet</span></div></div>
+   <div class="st" id="k3st"><div><i>✓</i>Profil gefunden</div><div><i>✓</i>Nische erkannt: Lifestyle</div><div><i>✓</i>12 Trends in deiner Nische</div><div><i>✓</i>3 Post-Ideen für diese Woche</div></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- B2 -->
+<section class="var b2" id="b2"><div class="wrap">
+ <div class="lab"><b>B2</b>Split + Nischen-Analyse <span>· Karte zeigt, was man konkret bekommt: Trends und fertige Ideen</span></div>
+ <div class="box">
+  <div class="l">
+   <h2>Deine nächsten Posts, schon vorbereitet</h2>
+   <p>Die KI findet die Trends deiner Nische und macht daraus fertige Ideen. Du musst nur noch posten.</p>
+   <div class="acts"><a class="btn white" href="#">Jetzt starten <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="av"><span class="avr"><img src="people/lena.webp" alt=""><img src="people/jonas.webp" alt=""><img src="people/sophie.webp" alt=""></span>25.000+ Creator</span></div>
+  </div>
+  <div class="card">
+   <span class="float">✨ Neu für dich</span>
+   <h4>Deine Nische: Fitness <small>KI-Analyse</small></h4>
+   <div class="tags"><span class="hot">🔥 Morgenroutine</span><span>Meal Prep</span><span>Home Workout</span><span class="hot">🔥 75 Hard</span><span>Mobility</span></div>
+   <div class="idea"><em>🎬</em><div><b>Reel: 5 Übungen ohne Geräte</b><span>Passt zu deiner Zielgruppe</span></div><span class="sc">94%</span></div>
+   <div class="idea"><em>🖼️</em><div><b>Karussell: Wochenplan</b><span>Wird oft gespeichert</span></div><span class="sc">88%</span></div>
+   <div class="idea"><em>💬</em><div><b>Story: Umfrage zum Training</b><span>Bringt Interaktionen</span></div><span class="sc">81%</span></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- B3 -->
+<section class="var b3" id="b3"><div class="wrap">
+ <div class="lab"><b>B3</b>Split hell + Handy <span>· ruhiger, passt zum hellen Rest der Seite</span></div>
+ <div class="box">
+  <div>
+   <h2>Mehr Reichweite, <span class="hl">weniger Aufwand</span></h2>
+   <p>Analyse, KI-Content und Planung in einer App. Starte heute, deine Auswertung ist in Minuten da.</p>
+   <a class="btn cta" href="#"><span>Jetzt starten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+   <div class="ck"><span><svg class="chk" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Ohne Passwort</span><span><svg class="chk" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Jederzeit kündbar</span></div>
+  </div>
+  <div class="stage">
+   <div class="ph"><div class="scr"><div class="g"><svg viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M0 100C30 95 50 80 80 82S130 50 160 40 190 20 200 14" fill="none" stroke="#0071F3" stroke-width="3"/></svg></div><div class="r"><div></div><div></div></div><div class="r"><div></div><div></div></div></div></div>
+   <span class="pill2 p1"><i>📈</i>+18% Reichweite</span>
+   <span class="pill2 p2"><i>📅</i>5 Posts geplant</span>
+   <span class="pill2 p3"><i>✨</i>3 neue Ideen</span>
+  </div>
+ </div>
+</div></section>
+
+<!-- M -->
+<section class="var m" id="m"><div class="wrap">
+ <div class="lab"><b>M</b>Vorher / Nachher <span>· macht den Unterschied in einem Blick klar</span></div>
+ <div class="box">
+  <h2>Raten oder <span class="hl">wissen</span>?</h2>
+  <div class="cmp">
+   <div class="col no"><h4>Ohne DeinPush</h4><ul><li><i>✕</i>Posten nach Bauchgefühl</li><li><i>✕</i>Ideen suchen kostet Stunden</li><li><i>✕</i>Unregelmäßige Beiträge</li><li><i>✕</i>Keine Ahnung, was funktioniert</li></ul></div>
+   <span class="vs">VS</span>
+   <div class="col yes"><h4>Mit DeinPush</h4><ul><li><i>✓</i>Trends deiner Nische auf einen Blick</li><li><i>✓</i>KI erstellt fertige Post-Ideen</li><li><i>✓</i>Beiträge im Voraus geplant</li><li><i>✓</i>Klare Auswertung jeder Woche</li></ul></div>
+  </div>
+  <a class="btn cta" href="#"><span>Jetzt wechseln</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+ </div>
+</div></section>
+
+<!-- N -->
+<section class="var n" id="n"><div class="wrap">
+ <div class="lab"><b>N</b>Gutschein-Ticket (XMAS20) <span>· nutzt die laufende Weihnachtsaktion, Countdown bis 26.12.</span></div>
+ <div class="box">
+  <div class="l">
+   <h2>Starte jetzt mit 20% Rabatt</h2>
+   <p>Mit dem Code XMAS20 auf alles ab 25 € Bestellwert. Nur bis zum 26. Dezember.</p>
+   <div class="cd" id="ncd"><div><b class="d">0</b><span>Tage</span></div><div><b class="h">0</b><span>Std</span></div><div><b class="mi">0</b><span>Min</span></div></div>
+   <a class="btn" href="#">Code einlösen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="tk"><div class="a"><small>Weihnachts-Special</small><b>-20%</b><span>auf alles ab 25 € Bestellwert</span></div><div class="b">XMAS20</div></div>
+ </div>
+</div></section>
+
+<!-- O -->
+<section class="var o" id="o"><div class="wrap">
+ <div class="lab"><b>O</b>3 Schritte bis zum Start <span>· nimmt die Angst vor dem Aufwand</span></div>
+ <div class="box">
+  <h2>In 3 Schritten <span class="hl">startklar</span></h2>
+  <div class="stp">
+   <div><em>1</em><b>Profil verbinden</b><span>Nur dein Benutzername, kein Passwort.</span></div>
+   <div><em>2</em><b>Analyse abwarten</b><span>Nach 2 Minuten kennt die KI deine Nische.</span></div>
+   <div><em>3</em><b>Loslegen</b><span>Fertige Ideen nutzen und Beiträge planen.</span></div>
+  </div>
+  <a class="btn cta" href="#"><span>Schritt 1 starten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>
+  <small>Keine Vertragsbindung · Jederzeit kündbar</small>
+ </div>
+</div></section>
+
+<!-- P -->
+<section class="var p" id="p"><div class="wrap">
+ <div class="lab"><b>P</b>XXL-Typo <span>· sehr groß, sehr reduziert, runder Pfeil-Button</span></div>
+ <div class="box">
+  <div class="big">Los<br><span>geht’s.</span></div>
+  <div class="r"><p>Analyse, KI-Content und Planung für deine Kanäle. In 2 Minuten eingerichtet.</p><a class="go" href="#"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Jetzt starten</a></div>
+ </div>
+</div></section>
+
+<script>
+/* C2: Zitate wechseln */
+(function(){const Q=[['people/lena.webp','„Endlich Plan statt Bauchgefühl.“','Lena M. · Fitness-Creatorin'],['people/jonas.webp','„Die erste bezahlte Review kam nach 2 Monaten.“','Jonas B. · Tech-Creator'],['people/sophie.webp','„Mein Profil läuft auch auf Reisen.“','Sophie K. · Reise-Creatorin'],['people/luca.webp','„Kooperationen kommen von selbst.“','Luca A. · Food-Creator']];
+ const c=document.getElementById('qchip'),img=c.querySelector('img'),q=c.querySelector('.q');let i=0;
+ setInterval(()=>{q.style.opacity=0;img.style.opacity=0;setTimeout(()=>{i=(i+1)%Q.length;img.src=Q[i][0];q.innerHTML=`<span>${Q[i][1]}</span><small>${Q[i][2]}</small>`;q.style.opacity=1;img.style.opacity=1},350)},3200)})();
+/* C3: Zähler */
+(function(){const el=document.getElementById('cnt');let done=false;new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=true;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(25000*(1-Math.pow(1-p,3))).toLocaleString('de-DE');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}).observe(el)})();
+/* K2: Plattform-Schalter */
+(function(){const s=document.getElementById('k2seg');s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('k2p').textContent=b.dataset.p;document.getElementById('k2in').placeholder=b.dataset.ph})})();
+/* K3: Live-Vorschau */
+(function(){const inp=document.getElementById('k3in'),n=document.getElementById('k3n'),ini=document.getElementById('k3i'),st=[...document.querySelectorAll('#k3st div')];
+ const upd=()=>{const v=inp.value.replace(/^@/,'').trim();n.textContent='@'+(v||'deinname');ini.textContent=(v[0]||'D').toUpperCase();const k=v.length?Math.min(4,1+Math.floor(v.length/2)):0;st.forEach((d,i)=>d.classList.toggle('on',i<k))};
+ inp.addEventListener('input',upd);
+ let demo='lena.fit',j=0;const iv=setInterval(()=>{if(document.activeElement===inp||inp.value.length>=demo.length){clearInterval(iv);return}inp.value=demo.slice(0,++j);upd()},260)})();
+/* N: Countdown */
+(function(){const end=new Date('2026-12-26T23:59:59+01:00').getTime(),el=document.getElementById('ncd');const up=()=>{const t=Math.max(0,end-Date.now())/1000;el.querySelector('.d').textContent=Math.floor(t/86400);el.querySelector('.h').textContent=Math.floor(t%86400/3600);el.querySelector('.mi').textContent=Math.floor(t%3600/60)};up();setInterval(up,30000)})();
+</script>
+</body>
+</html>
