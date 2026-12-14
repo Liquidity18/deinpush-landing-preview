@@ -241,3 +241,23 @@
 #fl-ablauf .steps::before,#fl-ablauf .step::after{display:none!important}#fl-ablauf .cn{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}#fl-ablauf .cn path{fill:none;stroke:#E1E5EE;stroke-width:1.5}#fl-ablauf .cn circle{fill:#fff;stroke:#D5DBE7;stroke-width:1.5}#fl-ablauf .step{position:relative;z-index:1}#fl-ablauf .steps{gap:120px!important}@media(max-width:900px){#fl-ablauf .cn{display:none}#fl-ablauf .steps{gap:72px!important}}
 /* Darum: Karte 3 = 3X (Bild füllt die Fläche) */
 #fl-warum .card:nth-child(3) .art img{padding:0;object-fit:cover;width:100%;height:100%}
+
+/* Schritte im Scout-Stil A (Icon, Nummer, Titel, Text) */
+#fl-ablauf .sc{display:flex;flex-direction:column;gap:120px;margin-top:56px}
+#fl-ablauf .sc-row{display:grid;grid-template-columns:700px 1fr;gap:110px;align-items:center}
+#fl-ablauf .sc-row .mock{margin:0}
+#fl-ablauf .sc-tx{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;max-width:430px}
+#fl-ablauf .sc-ic{display:block;width:40px;height:40px;margin-bottom:20px;color:var(--brand-navy)}.sc-ic svg{width:40px;height:40px}
+#fl-ablauf .sc-tx h3{margin:0;font:800 30px/1.18 var(--font);color:var(--brand-navy)}.sc-tx p{margin:14px 0 0;font:500 16px/1.6 var(--font);color:var(--brand-text)}
+#fl-ablauf .sc-ln{position:absolute;left:20px;top:calc(50% + 170px);height:calc(50% - 110px);width:1px;background:#E3E6EC}.sc-ln::after{content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;border-right:1px solid #B9C0CE;border-bottom:1px solid #B9C0CE;transform:rotate(45deg);background:#fff;box-shadow:0 0 0 6px #fff}
+#fl-ablauf .sn-lb{display:block;margin-bottom:14px;font:800 13px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-blue)}.sn-lb em{font-style:normal;color:#B3BACB}
+@media(max-width:1300px){.sc-row{grid-template-columns:1.2fr 1fr;gap:56px}}
+@media(max-width:900px){.sc-row{grid-template-columns:minmax(0,1fr);gap:28px}.sc-row .mock{min-width:0;max-width:100%}.sc-tx{order:-1;max-width:none}.sc-ln{display:none}#fl-ablauf .sc{gap:72px}.sc-tx h3{font-size:24px}}
+/* Schritte: Verbinder zwischen den Texten (L1 Standard) */
+#fl-ablauf .sc-cn{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;width:20px;margin-left:-10px;pointer-events:none}
+#fl-ablauf .sc-cn i{flex:1;width:1px;background:#DCE0E8}
+#fl-ablauf .sc-cn b{display:block;width:12px;height:12px;margin:14px 0 18px;border-right:1.5px solid #AEB6C6;border-bottom:1.5px solid #AEB6C6;transform:rotate(45deg);font-size:0}
+/* Schritte Scout: kürzere Abstände + Mobile */
+#fl-ablauf .sc{gap:56px}
+@media(max-width:1300px){#fl-ablauf .sc-row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px}}
+@media(max-width:900px){#fl-ablauf .sc{gap:56px}#fl-ablauf .sc-row{grid-template-columns:minmax(0,1fr);gap:24px}#fl-ablauf .sc-row .mock{min-width:0;max-width:100%}#fl-ablauf .sc-tx{order:-1;max-width:none}#fl-ablauf .sc-tx h3{font-size:24px}}

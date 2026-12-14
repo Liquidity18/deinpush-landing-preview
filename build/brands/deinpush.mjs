@@ -29,6 +29,9 @@ faq.side = 'Alles Wichtige zu Funktionen, Konto und Daten. Deine Frage ist nicht
 faq.sideLink = 'Support kontaktieren';
 faq.items = [["Was ist DeinPush?", "DeinPush ist eine Software für Social Media. Sie bündelt Konkurrenzanalyse, KI-gestützte Content-Erstellung, Beitragsplanung und Auswertungen an einem Ort."], ["Für wen ist DeinPush gedacht?", "Für Creator, Coaches, Selbstständige und kleine Marken, die ihre Social-Media-Kanäle selbst betreuen und dabei Zeit sparen möchten."], ["Welche Plattformen werden unterstützt?", "Instagram, TikTok, YouTube, Facebook und Twitch. Du kannst mehrere Konten verbinden und alles in einer Oberfläche verwalten."], ["Wie funktioniert die Konkurrenzanalyse?", "DeinPush wertet öffentliche Beiträge aus deiner Nische aus und zeigt dir, welche Themen, Formate und Uhrzeiten gerade gut funktionieren."], ["Was macht die KI genau?", "Sie schlägt Ideen vor und erstellt Entwürfe für Texte, Captions, Hashtags und Diashows. Du prüfst die Entwürfe und entscheidest, was veröffentlicht wird."], ["Kann ich Beiträge im Voraus planen?", "Ja. Du legst Beiträge in der Warteschlange an, wählst Datum und Uhrzeit, und sie werden zum geplanten Zeitpunkt veröffentlicht."], ["Wie verbinde ich mein Konto?", "Über die offizielle Schnittstelle der jeweiligen Plattform. Die Anmeldung erfolgt direkt bei der Plattform, du kannst die Verbindung jederzeit wieder trennen."], ["Veröffentlicht DeinPush etwas ohne meine Zustimmung?", "Nein. Es wird nur veröffentlicht, was du selbst geplant oder freigegeben hast."]];
 
+// Schritte im Scout-Stil: Icon, Nummer, Titel, Text
+steps.icons = JSON.parse(readFileSync(new URL('./dp-step-icons.json', import.meta.url), 'utf8'));
+
 export default {
   ...base,
   key: 'deinpush',

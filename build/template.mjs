@@ -179,12 +179,17 @@ ${b.text.lines.map((t) => `   <p data-t="${esc(t)}"></p>`).join('\n')}
    <h2>${b.steps.h2}</h2>
    <p class="lead">${b.steps.lead}</p>
   </div>
-  <div class="steps">
+  ${b.steps.icons ? `<div class="sc">
+${S.map((s, k) => `   <div class="sc-row reveal">
+    <div class="mock"><div class="art"><div class="ui">${s.m && s.m.html ? s.m.html : mock(k, s.m, R)}</div></div></div>
+    <div class="sc-tx"><span class="sc-ic">${b.steps.icons[k]}</span><span class="sn-lb">${b.steps.label} 0${k + 1} <em>/ 0${S.length}</em></span><h3>${s.h3}</h3><p>${s.p}</p></div>
+   </div>`).join('\n')}
+  </div>` : `<div class="steps">
 ${S.map((s, k) => `   <div class="step reveal">
     <div class="txt"><span class="num">${ic.stepCheck}${b.steps.label} 0${k + 1}</span><h3>${s.h3}</h3><p>${s.p}</p></div>
     <div class="mock"><div class="art"><div class="ui">${s.m && s.m.html ? s.m.html : mock(k, s.m, R)}</div></div></div>
    </div>`).join('\n')}
-  </div>
+  </div>`}
  </div>
 </section>`,
     why: () => `
