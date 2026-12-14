@@ -261,3 +261,9 @@
 #fl-ablauf .sc{gap:56px}
 @media(max-width:1300px){#fl-ablauf .sc-row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px}}
 @media(max-width:900px){#fl-ablauf .sc{gap:56px}#fl-ablauf .sc-row{grid-template-columns:minmax(0,1fr);gap:24px}#fl-ablauf .sc-row .mock{min-width:0;max-width:100%}#fl-ablauf .sc-tx{order:-1;max-width:none}#fl-ablauf .sc-tx h3{font-size:24px}}
+/* Schritte Scout: Bildrahmen fast quadratisch */
+#fl-ablauf .sc-row{grid-template-columns:600px 1fr;gap:100px}
+#fl-ablauf .sc-row .mock .art{aspect-ratio:1/1;min-height:0;height:auto;display:flex;align-items:center;justify-content:center}
+@media(max-width:1300px){#fl-ablauf .sc-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+@media(max-width:900px){#fl-ablauf .sc-row{grid-template-columns:minmax(0,1fr);gap:24px}#fl-ablauf .sc-row .mock .art{aspect-ratio:auto;min-height:340px}}
+@media(min-width:901px){#fl-ablauf .sc-row .ui{zoom:1.15}}
