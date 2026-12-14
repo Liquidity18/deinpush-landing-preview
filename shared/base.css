@@ -511,3 +511,5 @@ header .bar{max-width:1320px}
 .cf .mil.m3 .mi{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:#0176FB;color:#fff;font-style:normal}.cf .mil.m3 .mi svg{width:14px;height:14px}
 .cf .mil.m3.hot .mi{background:#fff;color:#0176FB}
 .cf .an.r{justify-content:flex-end}.cf .an.l{justify-content:flex-start}
+.cf .cf-an{overflow:visible}.cf .an{padding:6px 0}
+@media(max-width:1239px){.cf .cf-an{display:none}}
