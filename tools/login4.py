@@ -6,7 +6,7 @@ RL='<svg class="rl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 BK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
 FW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
 DOTS='<span class="dts"><i></i><i></i><i></i></span>'
-FAVI='<span class="fv">d</span>'
+FAVI='<span class="fv"><img src="deinpush-logo.svg" alt=""></span>'
 TB={
 'a':f'<div class="tb4 ta">{DOTS}<span class="u4">{LK}<b>dein-push.de</b>{RL}</span><span></span></div>',
 'b':f'<div class="tb4 tbr">{DOTS}<span class="nv">{BK}{FW}</span><span class="u4">{LK}<b>dein-push.de</b><em>/verbinden</em></span><span class="rr">{RL}</span></div>',
@@ -22,7 +22,7 @@ CSS7='''.tb4{display:grid;grid-template-columns:56px 1fr 56px;align-items:center
 .u4{justify-self:center;display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 9px;border-radius:7px;background:#F2F4F8}
 .ta .u4{justify-self:stretch;justify-content:center;position:relative;margin:0 4px}.ta .u4 .rl{position:absolute;right:8px}
 .tbr{grid-template-columns:auto auto 1fr auto;gap:10px}.nv{display:inline-flex;gap:4px;color:#A3ABBC}.nv svg{width:10px;height:10px}.nv svg+svg{color:#CDD3DE}.tbr .u4{justify-self:stretch;justify-content:flex-start;padding-left:8px}.tbr .u4 b{margin-left:1px}
-.fv{display:inline-grid;place-items:center;width:12px;height:12px;border-radius:3.5px;background:#0176FB;color:#fff;font:800 8px/1 var(--font)}.tc .u4{gap:6px;padding:0 6px 0 5px;box-shadow:inset 0 0 0 1px #E6EAF1;background:#fff}.sep{width:1px;height:10px;background:#E3E7EE;margin:0 1px}
+.fv{display:inline-block;flex:none;width:10px;height:13px;overflow:hidden}.fv img{display:block;height:13px;width:auto;max-width:none}.tc .u4{gap:6px;padding:0 6px 0 7px;box-shadow:inset 0 0 0 1px #E6EAF1;background:#fff}.tc .fv+b{margin-left:-2px}.sep{width:1px;height:10px;background:#E3E7EE;margin:0 1px}
 .td b i{font-style:normal;color:#9AA3B5;font-weight:500}.td .u4{padding:0 10px 0 8px}
 .te{display:block;height:auto;padding:0}.te .tr{display:flex;align-items:flex-end;gap:12px;height:26px;padding:0 10px;background:#F4F6F9;border-radius:18px 18px 0 0;margin:0 -6px}.te .tr .dts{align-self:center}.tab4{display:inline-flex;align-items:center;gap:5px;height:19px;padding:0 8px;border-radius:7px 7px 0 0;background:#fff;font:600 8.5px/1 var(--font);color:#1F2638}.tab4 i{margin-left:4px;font-style:normal;color:#A3ABBC;font-size:9px}.te .ar{display:flex;align-items:center;gap:8px;height:26px;padding:0 4px}.te .nv{gap:6px}.te .nv .rl{color:#A3ABBC;width:10px}.te .u4{flex:1;justify-content:flex-start;height:18px}
 .fr4.ve{height:262px}.fr4.ve .in3{height:206px}.fr4.ve .md3{padding-top:13px;padding-bottom:11px}.fr4.ve .bs3{margin-top:12px}.fr4.ve .sb3{margin-top:6px}
