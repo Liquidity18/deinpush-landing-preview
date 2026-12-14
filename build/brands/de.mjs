@@ -100,12 +100,12 @@ export const de = (N) => ({
     // PLATZHALTER: vor Live-Schaltung durch echte TrustShop-Bewertungen ersetzen (Titel, Text, Name, Rolle, Foto, Datum)
     placeholder: true,
     items: [
-      ['Endlich Plan statt Bauchgefühl', 'Früher habe ich einfach drauflos gepostet. Jetzt weiß ich vorher, welche Themen in meiner Nische laufen, und meine Reels werden endlich gesehen.', 'Lena M.', 'Fitness-Creatorin', 'people/lena.webp', '12. Dezember 2026'],
-      ['Die erste bezahlte Review', 'Die Konkurrenzanalyse hat mir gezeigt, welche Formate fehlen. Zwei Monate später kam die erste Anfrage für eine bezahlte Produkt-Review.', 'Jonas B.', 'Tech-Creator', 'people/jonas.webp', '9. Dezember 2026'],
-      ['Mein Profil läuft auch auf Reisen', 'Ich plane meine Reiseposts jetzt eine Woche im Voraus. Mein Profil bleibt aktiv, auch wenn ich unterwegs kaum Netz habe.', 'Sophie K.', 'Reise-Creatorin', 'people/sophie.webp', '4. Dezember 2026'],
-      ['Kooperationen von selbst', 'Die KI-Diashows sparen mir jede Woche Stunden. Und mittlerweile fragen sogar Restaurants von sich aus nach einer Zusammenarbeit.', 'Luca A.', 'Food-Creator', 'people/luca.webp', '28. November 2026'],
-      ['Mehr Aufträge als je zuvor', 'Ich sehe genau, welche Bilder gut ankommen. Seitdem bekomme ich spürbar mehr Anfragen für Auftragsarbeiten.', 'Anna S.', 'Kunst-Creatorin', 'people/anna.webp', '21. November 2026'],
-      ['Schluss mit Zettelwirtschaft', 'Alles an einem Ort statt drei Apps und einer Excel-Liste. Ich poste regelmäßiger und habe trotzdem mehr Zeit fürs Training.', 'Mia L.', 'Lauf-Creatorin', 'people/mia.webp', '15. November 2026'],
+      ['Endlich Plan statt Bauchgefühl', 'Früher habe ich einfach drauflos gepostet. Jetzt weiß ich vorher, welche Themen in meiner Nische laufen, und meine Reels werden endlich gesehen.', 'Lena M.', 'Fitness-Creatorin', 'people/lena.webp', '3. Dezember 2026'],
+      ['Die erste bezahlte Review', 'Die Konkurrenzanalyse hat mir gezeigt, welche Formate fehlen. Zwei Monate später kam die erste Anfrage für eine bezahlte Produkt-Review.', 'Jonas B.', 'Tech-Creator', 'people/jonas.webp', '17. Oktober 2026'],
+      ['Mein Profil läuft auch auf Reisen', 'Ich plane meine Reiseposts jetzt eine Woche im Voraus. Mein Profil bleibt aktiv, auch wenn ich unterwegs kaum Netz habe.', 'Sophie K.', 'Reise-Creatorin', 'people/sophie.webp', '22. August 2026'],
+      ['Kooperationen von selbst', 'Die KI-Diashows sparen mir jede Woche Stunden. Und mittlerweile fragen sogar Restaurants von sich aus nach einer Zusammenarbeit.', 'Luca A.', 'Food-Creator', 'people/luca.webp', '9. November 2026'],
+      ['Mehr Aufträge als je zuvor', 'Ich sehe genau, welche Bilder gut ankommen. Seitdem bekomme ich spürbar mehr Anfragen für Auftragsarbeiten.', 'Anna S.', 'Kunst-Creatorin', 'people/anna.webp', '28. Juni 2026'],
+      ['Schluss mit Zettelwirtschaft', 'Alles an einem Ort statt drei Apps und einer Excel-Liste. Ich poste regelmäßiger und habe trotzdem mehr Zeit fürs Training.', 'Mia L.', 'Lauf-Creatorin', 'people/mia.webp', '14. September 2026'],
     ],
     disc: 'Individuelle Erfahrungen einzelner Nutzer. Ergebnisse können abweichen und sind nicht typisch.',
   },
