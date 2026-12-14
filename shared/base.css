@@ -320,3 +320,6 @@ header .bar{max-width:1320px}
 @media(max-width:767px){header .bar{padding:0 16px}}
 /* Mockups nicht mehr abschneiden: Höhe wächst mit dem Inhalt */
 .mock .art{aspect-ratio:auto;min-height:clamp(320px,32vw,420px)}
+/* Bewertungs-Wand: alle 6 Karten vollständig zeigen */
+.wallgrid{max-height:none}
+.wallgrid::after{display:none}
