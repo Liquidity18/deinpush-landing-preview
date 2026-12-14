@@ -131,3 +131,9 @@
 .ldot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #18A957;animation:lvp 1.6s infinite}
 @media(max-width:700px){.tbar{flex-direction:column;height:auto;padding:6px 0;border-radius:16px}.tbar .ti{padding:10px 18px}.tbar .tdv{display:inline-block!important;width:80%;height:1px}.ptrust2{flex-direction:row}}
 .tbar{box-shadow:none}
+/* FAQ: ruhiges Aufklappen – Frage bleibt stehen, nur die Antwort fährt auf */
+.faq .qa button,.faq .qa.open button{min-height:74px;padding:16px 24px;transition:none}
+.faq .qa .a{transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1),opacity .25s ease}
+.faq .qa .a p{padding:0 24px 22px;margin-top:-6px}
+.faq .qa button svg{transition:transform .35s cubic-bezier(.4,0,.2,1)}
+@media(max-width:900px){.faq .qa.open button{padding:16px 24px}}
