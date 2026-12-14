@@ -38,11 +38,18 @@ function soc(b, u) {
   if (!b.footer.social?.length) return '';
   return `<div class="soc">${b.footer.social.map(([f, n]) => `<a href="#" aria-label="${n}"><img src="${u(f)}" alt=""></a>`).join('')}</div>`;
 }
+const SHD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>';
+const CHV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+export function footTrust(f) {
+  const t = f.trust ? `<span class="trs">${f.trust.map((x) => `<span>${SHD}${x}</span>`).join('')}</span>` : '';
+  const l = f.locale2 ? `<div class="loc">${f.locale2.map(([k, v]) => `<div class="dd"><button type="button" class="ddb" data-k="${k}"><span>${v}</span>${CHV}</button></div>`).join('')}</div>` : '';
+  return t + l;
+}
 function footerF1(b, u) {
   const f = b.footer;
   return `<footer class="f1" data-ft="f1">${f.ctaTitle ? `<div class="ctab"><div><b>${f.ctaTitle}</b><span>${f.ctaSub}</span></div><a class="btn white" href="#start">${f.btn1} ${ARR}</a></div>` : ''}
 <div class="main"><div class="brand"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"><p>${f.tagline}</p>${soc(b, u)}</div>${fcols(b, u, Object.keys(f.cols))}</div>
-<div class="bot"><span>${f.copy}</span>${f.botLinks ? `<nav class="blk">${f.botLinks.map((l) => `<a href="#">${l}</a>`).join('')}</nav>` : ''}${f.payImg ? `<img class="pay" src="${f.payImg}" alt="${f.payAlt}">` : ''}</div><p class="legal">${f.legal}</p></footer>`;
+<div class="bot"><span>${f.copy}</span>${footTrust(f)}${f.payImg ? `<img class="pay" src="${f.payImg}" alt="${f.payAlt}">` : ''}</div><p class="legal">${f.legal}</p></footer>`;
 }
 function footerF6(b, u) {
   const f = b.footer;

@@ -101,4 +101,16 @@
     if (el) { const up = () => { const t = Math.max(0, end - Date.now()) / 1000;
       el.querySelector('.d').textContent = Math.floor(t / 86400); el.querySelector('.h').textContent = Math.floor(t % 86400 / 3600); el.querySelector('.mi').textContent = Math.floor(t % 3600 / 60); };
       up(); setInterval(up, 30000); } }
+
+  /* Sprache/Währung-Dropdowns */
+  const OPT = { lang: [['🇩🇪 Deutsch', ''], ['🇬🇧 English', ''], ['🇫🇷 Français', ''], ['🇪🇸 Español', ''], ['🇮🇹 Italiano', '']], cur: [['€ EUR', 'Euro'], ['$ USD', 'US-Dollar'], ['£ GBP', 'Pfund'], ['CHF', 'Franken']] };
+  document.querySelectorAll('.dd').forEach((d) => {
+    const b = d.querySelector('.ddb'); const k = b.dataset.k; if (!OPT[k]) return;
+    const m = document.createElement('div'); m.className = 'ddm';
+    const draw = () => { m.innerHTML = OPT[k].map(([t, s]) => `<a class="${b.querySelector('span').textContent === t ? 'on' : ''}" data-v="${t}">${t}${s ? `<small>${s}</small>` : ''}</a>`).join(''); };
+    draw(); d.appendChild(m);
+    b.addEventListener('click', (e) => { e.stopPropagation(); const o = d.classList.contains('open'); document.querySelectorAll('.dd.open').forEach((x) => x.classList.remove('open')); if (!o) d.classList.add('open'); });
+    m.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; b.querySelector('span').textContent = a.dataset.v; draw(); d.classList.remove('open'); });
+  });
+  document.addEventListener('click', () => document.querySelectorAll('.dd.open').forEach((x) => x.classList.remove('open')));
 })();
