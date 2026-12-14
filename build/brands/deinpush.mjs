@@ -55,7 +55,7 @@ export default {
   faq,
   reviews: { ...base.reviews, sum: '', source: null },
   final: { ...base.final, frame: true, h2: 'Mach aus Ideen<br><em>fertige Posts</em>', sub: 'Analysiere, erstelle und plane deine Inhalte an einem Ort.', cta: 'Konto erstellen', checks: FEATURES },
-  footer: { ...base.footer, liveLegal: '', payImg: '', only: 'f1', ctaTitle: '',
+  footer: { ...base.footer, liveLegal: '', payImg: '', only: 'f1', ctaTitle: '', social: [],
     tagline: `${N} ist dein KI-Arbeitsplatz für Social Media: Konkurrenzanalyse, KI-Content, Planung und Auswertung an einem Ort.`,
     cols: {
       Produkt: ['Konkurrenzanalyse', 'KI-Content', 'Planung', 'Auswertungen'],

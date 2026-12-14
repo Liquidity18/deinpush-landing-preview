@@ -35,6 +35,7 @@ function fcols(b, u, names) {
   return names.map((n) => `<div class="fc"><h4>${n}</h4>${F[n].map((x) => Array.isArray(x) ? `<a href="#"><img src="${u(x[0])}" alt="">${x[1]}</a>` : `<a href="#">${x}</a>`).join('')}</div>`).join('');
 }
 function soc(b, u) {
+  if (!b.footer.social?.length) return '';
   return `<div class="soc">${b.footer.social.map(([f, n]) => `<a href="#" aria-label="${n}"><img src="${u(f)}" alt=""></a>`).join('')}</div>`;
 }
 function footerF1(b, u) {
