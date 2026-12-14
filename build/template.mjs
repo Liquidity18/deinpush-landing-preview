@@ -39,7 +39,7 @@ function soc(b, u) {
 }
 function footerF1(b, u) {
   const f = b.footer;
-  return `<footer class="f1" data-ft="f1"><div class="ctab"><div><b>${f.ctaTitle}</b><span>${f.ctaSub}</span></div><a class="btn white" href="#start">${f.btn1} ${ARR}</a></div>
+  return `<footer class="f1" data-ft="f1">${f.ctaTitle ? `<div class="ctab"><div><b>${f.ctaTitle}</b><span>${f.ctaSub}</span></div><a class="btn white" href="#start">${f.btn1} ${ARR}</a></div>` : ''}
 <div class="main"><div class="brand"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"><p>${f.tagline}</p>${soc(b, u)}</div>${fcols(b, u, Object.keys(f.cols))}</div>
 <div class="bot"><span>${f.copy}</span>${f.payImg ? `<img class="pay" src="${f.payImg}" alt="${f.payAlt}">` : ''}</div><p class="legal">${f.legal}</p></footer>`;
 }
@@ -269,10 +269,10 @@ ${b.sections.map((k) => sections[k]()).join('\n')}
 
 <div class="ftv" id="fl-fuss"><div class="wrap">
 ${b.footer.liveLegal ? footerF0(b, u) : ''}
-${footerF6(b, u)}
+${b.footer.only === 'f1' ? '' : footerF6(b, u)}
 ${footerF1(b, u)}
 </div></div>
-<div class="ftsw" id="ftsw" aria-label="Footer-Variante wählen"><span>Footer</span>${b.footer.liveLegal ? '<button type="button" data-f="f0">Live</button>' : ''}<button type="button" data-f="f6" class="on">F6</button><button type="button" data-f="f1">F1</button></div>
+${b.footer.only ? '' : `<div class="ftsw" id="ftsw" aria-label="Footer-Variante wählen"><span>Footer</span>${b.footer.liveLegal ? '<button type="button" data-f="f0">Live</button>' : ''}<button type="button" data-f="f6" class="on">F6</button><button type="button" data-f="f1">F1</button></div>`}
 
 <script>
 const D=${JSON.stringify(data)};

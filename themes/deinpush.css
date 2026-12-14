@@ -13,3 +13,10 @@
  --xbar-img-m:url(https://dein-push.de/img/weihnachten/leiste-gruen-mobil.webp);
 }
 :root{--wall-bg:#FAFAFA url(../reviews-bg.webp) top center/max(1920px,100%) auto no-repeat}
+/* Ohne Linien-Muster: alle Sektionen nur mit Verlauf #EFF0FC 100% → 0% */
+:root{--sec-grad:linear-gradient(180deg,#EFF0FC 0%,rgba(239,240,252,0) 100%);
+ --hero-bg:var(--sec-grad) #fff;--faq-bg:var(--sec-grad) #fff;--wall-bg:var(--sec-grad) #fff;--why-bg:none;--final-bg:none}
+.hero .bgi{background:var(--sec-grad),#fff}.hero .fade{display:none}
+.faq .faqbg{background:var(--sec-grad),#fff}.wall{background:var(--sec-grad),#fff}
+.soft,.soft2{background:var(--sec-grad),#fff}.why .bgimg{display:none}
+.ftv .f6{background:var(--sec-grad),#fff}

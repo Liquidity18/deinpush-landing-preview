@@ -18,12 +18,8 @@ steps.items[5] = { h3: 'Erkenntnisse nutzen', p: 'Die KI fasst zusammen, was in 
     text: 'Dein Reel zum Café-Test lief überdurchschnittlich gut. Vorschlag: eine Serie „Neue Cafés in deiner Stadt“, jeden Freitag um 18 Uhr.', follower: 'Als Entwurf speichern', follow: 'Übernehmen' } };
 
 const faq = structuredClone(base.faq);
-faq.items = faq.items.map(([q, a]) => {
-  if (q.startsWith('Ist mein Konto')) return [q, 'Ja. Die Verbindung läuft über offiziell freigegebene Schnittstellen der Plattformen und du behältst jederzeit die volle Kontrolle über dein Konto.'];
-  if (q.startsWith(`Ist ${N} ein`)) return [q, `Ja. ${N} ist eine Software für Konkurrenzanalyse, KI-Content, Planung und Auswertung. Deine Inhalte erstellst und veröffentlichst du selbst, die KI unterstützt dich dabei.`];
-  if (q.startsWith('Wie funktioniert die Rückerstattung')) return ['Wie kann ich mein Abo kündigen?', 'Kündigung und Erstattung sind in unseren AGB geregelt. Bei Fragen hilft dir unser Support gerne weiter.'];
-  return [q, a];
-});
+faq.h2 = 'Häufige <span class="hl">Fragen</span>';
+faq.items = [["Was ist DeinPush?", "DeinPush ist eine Software für Social Media. Sie bündelt Konkurrenzanalyse, KI-gestützte Content-Erstellung, Beitragsplanung und Auswertungen an einem Ort."], ["Für wen ist DeinPush gedacht?", "Für Creator, Coaches, Selbstständige und kleine Marken, die ihre Social-Media-Kanäle selbst betreuen und dabei Zeit sparen möchten."], ["Welche Plattformen werden unterstützt?", "Instagram, TikTok, YouTube, Facebook und Twitch. Du kannst mehrere Konten verbinden und alles in einer Oberfläche verwalten."], ["Wie funktioniert die Konkurrenzanalyse?", "DeinPush wertet öffentliche Beiträge aus deiner Nische aus und zeigt dir, welche Themen, Formate und Uhrzeiten gerade gut funktionieren."], ["Was macht die KI genau?", "Sie schlägt Ideen vor und erstellt Entwürfe für Texte, Captions, Hashtags und Diashows. Du prüfst die Entwürfe und entscheidest, was veröffentlicht wird."], ["Kann ich Beiträge im Voraus planen?", "Ja. Du legst Beiträge in der Warteschlange an, wählst Datum und Uhrzeit, und sie werden zum geplanten Zeitpunkt veröffentlicht."], ["Wie verbinde ich mein Konto?", "Über die offizielle Schnittstelle der jeweiligen Plattform. Die Anmeldung erfolgt direkt bei der Plattform, du kannst die Verbindung jederzeit wieder trennen."], ["Veröffentlicht DeinPush etwas ohne meine Zustimmung?", "Nein. Es wird nur veröffentlicht, was du selbst geplant oder freigegeben hast."]];
 
 export default {
   ...base,
@@ -54,10 +50,15 @@ export default {
   why: { ...base.why, small: '' },
   faq,
   reviews: { ...base.reviews, sum: '', source: null },
-  final: { ...base.final, frame: true, h2: 'Mach aus Posten<br><em>echtes Wachstum</em>', sub: 'Analysiere, erstelle und plane deine Inhalte an einem Ort.', checks: FEATURES },
-  footer: { ...base.footer, liveLegal: '', payImg: '',
-    f6Title: 'Probier <span class="hl">DeinPush</span> mit deinem Profil aus', f6Text: 'Verbinde dein Konto und sieh in wenigen Minuten, was in deiner Nische funktioniert.',
-    ctaTitle: 'Bereit für deinen KI-Arbeitsplatz?', ctaSub: FEATURES.join(' · '),
+  final: { ...base.final, frame: true, h2: 'Mach aus Ideen<br><em>fertige Posts</em>', sub: 'Analysiere, erstelle und plane deine Inhalte an einem Ort.', cta: 'Konto erstellen', checks: FEATURES },
+  footer: { ...base.footer, liveLegal: '', payImg: '', only: 'f1', ctaTitle: '',
+    tagline: `${N} ist dein KI-Arbeitsplatz für Social Media: Konkurrenzanalyse, KI-Content, Planung und Auswertung an einem Ort.`,
+    cols: {
+      Produkt: ['Konkurrenzanalyse', 'KI-Content', 'Planung', 'Auswertungen'],
+      Ressourcen: ['So funktioniert’s', 'FAQ', 'Blog', 'Hilfe-Center'],
+      Unternehmen: ['Über uns', 'Kontakt', 'Preise'],
+      Rechtliches: ['Impressum', 'Datenschutz', 'AGB', 'Widerrufsbelehrung'],
+    },
     legal: `${N} ist eine Software für Social-Media-Analyse, KI-gestützte Content-Erstellung und Beitragsplanung. Meta, Google, Facebook, Instagram, TikTok, YouTube, Twitch und deren Tochterunternehmen sind weder mit ${N} verbunden noch unterstützen oder sponsern sie ${N}. Alle Logos, Marken und Markennamen gehören ihren jeweiligen Inhabern.` },
   sections: ['heroTiles', 'text', 'steps', 'why', 'reviews', 'faq', 'final'],
 };
