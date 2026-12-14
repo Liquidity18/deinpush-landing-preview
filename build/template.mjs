@@ -49,6 +49,22 @@ function footerF6(b, u) {
 <div class="bot"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"><span>${f.copy}</span>${soc(b, u)}</div><p class="legal">${f.legal}</p></footer>`;
 }
 
+function footerF0(b, u) {
+  const D = 'https://dein-push.de/img/';
+  const cat = [['Pakete', ['Social Media Pakete', 'Instagram Pakete', 'TikTok Pakete']], ['Auto-Likes', ['Instagram Auto-Likes']], ['Instagram', ['Follower', 'Likes', 'Views', 'Kommentare']], ['TikTok', ['Follower', 'Likes', 'Views', 'Kommentare']], ['YouTube', ['Abonnenten', 'Likes', 'Views']], ['Twitch', ['Follower', 'Live-Zuschauer']], ['Facebook', ['Follower', 'Likes']]];
+  const chev = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  return `<footer class="f0" data-ft="f0"><div class="cards">
+ <div class="box b1"><div class="brand"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"><img class="rt" src="${D}wp/2025/04/Frame-2121315733.webp" alt="4,8"><div class="rtt">873 Bewertungen <i></i> Hervorragend</div><img class="vf" src="${D}brands/de/element.webp" alt="Verifiziertes Unternehmen"><img class="pe" src="${D}wp/2024/03/7bf7c3fc820960be8c2045d1e884f296.webp" alt="Proven Expert"><p>Folge uns auf Social Media!</p><div class="so"><a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H8v4h2v7h4v-7h3l1-4h-4V9.5c0-.3.2-.5.5-.5z"/></svg></a></div><img class="ihk" src="${D}wp/2025/04/IHK-Ausbildung-Nuernberg-2.jpg-1.webp" alt="Wir bilden aus 2024"></div>
+  <div class="inf"><h4>Informationen</h4>${['Kontakt', 'FAQ', 'Blog', 'AGB', 'Impressum', 'Datenschutzerklärung', 'Widerrufsbelehrung', 'Vertrag widerrufen'].map((x) => `<a href="#">${x}</a>`).join('')}</div></div>
+ <div class="box b2"><h4>Kategorien</h4>${cat.map(([t, l]) => `<details><summary>${t}${chev}</summary><div>${l.map((x) => `<a href="#">${t === 'Pakete' || t === 'Auto-Likes' ? x : t + ' ' + x}</a>`).join('')}</div></details>`).join('')}</div>
+ <div class="box b3"><h4>Kontaktiere uns</h4><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v.3l-9 5.6-9-5.6z"/><path d="M3 9.2V17.5A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5V9.2l-9 5.6z"/></svg></span>
+  <p>E-Mail- &amp; Live-Chat-Support<br>Täglich: 9:00 Uhr - 23:00 Uhr</p><p>Telefonsupport: <a href="#">0441 / 21218585</a><br>Mo.-Fr.: 9:00 Uhr - 18:00 Uhr</p><p>E-Mail: <a href="#">support@dein-push.de</a></p><a class="wa" href="#"><img src="${D}brands/de/footer-whatsapp.webp" alt="WhatsApp Support – Jetzt chatten"></a></div>
+</div>
+<div class="bar"><span>© 2026 deinpush. Alle Rechte vorbehalten.</span><img src="${D}brands/de/payments.png" alt="PayPal, Klarna, Visa, Mastercard, American Express, Apple Pay, Google Pay und Revolut"></div>
+<p class="vat">Alle Preise verstehen sich inklusive der gesetzlichen Mehrwertsteuer.</p>
+<p class="lt">${b.footer.liveLegal || b.footer.legal}</p></footer>`;
+}
+
 export function render(b) {
   const R = b.root;
   const u = (x) => (/^https?:/.test(x) ? x : R + x); // '' oder '../'
@@ -239,10 +255,11 @@ ${b.nav.map(([t, h]) => `   <a href="${h}">${t}</a>`).join('\n')}
 ${b.sections.map((k) => sections[k]()).join('\n')}
 
 <div class="ftv" id="fl-fuss"><div class="wrap">
+${footerF0(b, u)}
 ${footerF6(b, u)}
 ${footerF1(b, u)}
 </div></div>
-<div class="ftsw" id="ftsw" aria-label="Footer-Variante wählen"><span>Footer</span><button type="button" data-f="f6" class="on">F6</button><button type="button" data-f="f1">F1</button></div>
+<div class="ftsw" id="ftsw" aria-label="Footer-Variante wählen"><span>Footer</span><button type="button" data-f="f0">Live</button><button type="button" data-f="f6" class="on">F6</button><button type="button" data-f="f1">F1</button></div>
 
 <script>
 const D=${JSON.stringify(data)};

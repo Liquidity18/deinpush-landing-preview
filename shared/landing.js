@@ -91,7 +91,7 @@
     const show = (k) => { document.querySelectorAll('[data-ft]').forEach((f) => (f.style.display = f.dataset.ft === k ? '' : 'none'));
       sw.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.f === k)); try { localStorage.setItem('dpFooter', k); } catch (e) {} };
     let k = new URLSearchParams(location.search).get('footer'); try { k = k || localStorage.getItem('dpFooter'); } catch (e) {}
-    show(k === 'f1' ? 'f1' : 'f6');
+    show(k === 'f1' || k === 'f0' ? k : 'f6');
     sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.f); });
   }
 

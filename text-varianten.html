@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DeinPush – Text-Sektion (Scroll-Reveal), Varianten</title>
+<link rel="stylesheet" href="shared/base.css?v=t1">
+<link rel="stylesheet" href="themes/deinpush.css?v=t1">
+<link rel="stylesheet" href="shared/variants.css?v=t1">
+<style>
+.tv{border-radius:28px;background:#fff;border:1px solid var(--line);padding:90px 40px;overflow:hidden;position:relative}
+.big{max-width:860px;margin:0 auto;font:900 clamp(28px,3.4vw,44px)/1.3 var(--font);letter-spacing:-.01em;color:var(--brand-navy)}
+.big p{margin:0 0 34px}.big p:last-child{margin:0}
+.sp{height:22vh}
+/* Inline-Icon-Kachel */
+.ic{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:.3em;background:var(--brand-sky);color:var(--brand-blue);vertical-align:-.22em;margin:0 .1em;transition:transform .3s,background .3s,color .3s}
+.ic svg{width:.7em;height:.7em}
+
+/* T1 – aktuell: Wörter füllen sich */
+.t1 .w{color:#C3C9DC;transition:color .25s}.t1 .w.on{color:var(--brand-navy)}
+.t1 .ic.on{background:var(--brand-blue);color:#fff;transform:rotate(-6deg) scale(1.06)}
+
+/* T2 – Fotos statt Icons im Text */
+.t2 .w{color:#C3C9DC;transition:color .25s}.t2 .w.on{color:var(--brand-navy)}
+.ph{display:inline-flex;vertical-align:-.25em;margin:0 .12em;padding-left:.35em}
+.ph img{width:1.25em;height:1.25em;border-radius:50%;border:3px solid #fff;margin-left:-.35em;object-fit:cover;box-shadow:0 6px 14px -6px rgba(0,16,75,.4);transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.ph.on img{transform:none;opacity:1}
+.ph.on img:nth-child(2){transition-delay:.08s}.ph.on img:nth-child(3){transition-delay:.16s}
+.pill2{display:inline-flex;align-items:center;gap:.25em;vertical-align:.08em;padding:.08em .45em .08em .15em;border-radius:999px;background:var(--brand-sky);font-size:.62em;line-height:1.4;color:var(--brand-blue);transform:scale(.8);opacity:.3;transition:all .35s}
+.pill2 img{width:1.2em;height:1.2em}
+.pill2.on{transform:none;opacity:1;background:var(--brand-blue);color:#fff}
+.pill2 img{background:#fff;border-radius:50%;padding:.12em}
+
+/* T3 – Farbverlauf läuft durch den Text */
+.t3 .big{background:linear-gradient(90deg,var(--brand-navy) 0%,var(--brand-blue) 45%,#C3C9DC 55%,#C3C9DC 100%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.t3 .big .ic{-webkit-text-fill-color:initial}
+
+/* T4 – Textmarker */
+.t4 .big{color:var(--brand-navy)}
+.mk{background:linear-gradient(transparent 58%,#BFDCFF 58%,#BFDCFF 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size .8s cubic-bezier(.6,0,.3,1);padding:0 .05em}
+.mk.on{background-size:100% 100%}
+.t4 .muted{color:#8A93AE}
+
+/* T5 – Sticky Scrollytelling */
+.t5{padding:0}
+.t5 .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;padding:0 56px}
+.t5 .lines{padding:22vh 0}
+.t5 .lines p{margin:0 0 32vh;font:900 clamp(28px,3vw,42px)/1.25 var(--font);color:#C3C9DC;transition:color .4s}
+.t5 .lines p:last-child{margin:0}
+.t5 .lines p.on{color:var(--brand-navy)}
+.t5 .lines p.on .hl{color:var(--brand-blue)}
+.t5 .lines p .hl{color:inherit;transition:color .4s}
+.t5 .stick{position:sticky;top:120px;height:480px;margin:22vh 0;border-radius:24px;background:var(--brand-sky);border:1px solid var(--line2);display:grid;place-items:center;overflow:hidden}
+.t5 .card{position:absolute;width:min(360px,80%);background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 50px -24px rgba(0,16,75,.4);padding:20px;opacity:0;transform:translateY(30px) scale(.96);transition:all .5s}
+.t5 .card.on{opacity:1;transform:none}
+.t5 .card h4{margin:0 0 12px;font:800 16px/1.2 var(--font);color:var(--brand-navy);display:flex;justify-content:space-between}
+.t5 .card h4 small{font:800 11px/1 var(--font);padding:5px 8px;border-radius:6px;background:var(--brand-sky);color:var(--brand-link)}
+.t5 .r{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:8px;font:700 13px/1.2 var(--font);color:var(--brand-navy)}
+.t5 .r img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.t5 .r span{margin-left:auto;font:700 12px/1 var(--font);color:#18A957}
+.t5 .bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:6px}
+.t5 .bars i{flex:1;border-radius:6px 6px 2px 2px;background:#CFE3FD}.t5 .bars i:last-child{background:var(--brand-blue)}
+
+/* T6 – Unschärfe weicht Wort für Wort */
+.t6 .w{display:inline-block;filter:blur(8px);opacity:.15;transform:translateY(.15em);transition:filter .5s,opacity .5s,transform .5s}
+.t6 .w.on{filter:none;opacity:1;transform:none}
+.t6 .ic{filter:blur(8px);opacity:.2;transition:all .5s}.t6 .ic.on{filter:none;opacity:1;background:var(--brand-blue);color:#fff}
+
+/* T7 – Zeilen gleiten aus einer Maske */
+.t7 .ln{display:block;overflow:hidden}
+.t7 .ln>span{display:inline-block;transform:translateY(105%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.t7 .ln.on>span{transform:none}
+.t7 .ln .hl{color:var(--brand-blue)}
+
+/* T8 – Schlüsselwörter als Pillen */
+.t8 .big{color:#9AA3BE}
+.kw{display:inline-block;padding:0 .3em;margin:0 .04em;border-radius:.35em;border:2px dashed #C3C9DC;color:#9AA3BE;line-height:1.15;transition:all .4s}
+.kw.on{border:2px solid var(--brand-blue);background:var(--brand-blue);color:#fff;transform:rotate(-1.5deg)}
+.t8 .big.done{color:var(--brand-navy)}
+
+/* T9 – Dunkel mit leuchtenden Wörtern */
+.t9{background:#00104B;border:0}
+.t9::before{content:"";position:absolute;left:50%;top:-30%;width:80%;height:80%;translate:-50% 0;background:radial-gradient(closest-side,rgba(0,113,243,.45),transparent);pointer-events:none}
+.t9 .big{position:relative}
+.t9 .w{color:rgba(255,255,255,.16);transition:color .25s,text-shadow .25s}
+.t9 .w.on{color:#fff;text-shadow:0 0 24px rgba(90,167,255,.55)}
+.t9 .ic{background:rgba(255,255,255,.08);color:#5AA7FF}.t9 .ic.on{background:var(--brand-blue);color:#fff;box-shadow:0 0 30px rgba(0,113,243,.8)}
+
+/* T10 – Zahlen zählen im Text hoch */
+.t10 .w{color:#C3C9DC;transition:color .25s}.t10 .w.on{color:var(--brand-navy)}
+.num{display:inline-block;min-width:2.6em;padding:0 .2em;border-radius:.25em;background:var(--brand-sky);color:var(--brand-blue);text-align:center;font-variant-numeric:tabular-nums}
+.t10 .side{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:44px}
+.t10 .side div{padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;font:600 14px/1.3 var(--font);color:var(--brand-text)}
+.t10 .side b{display:block;font:900 26px/1 var(--font);color:var(--brand-navy)}
+
+@media(max-width:900px){.tv{padding:60px 20px}.t5 .grid{grid-template-columns:1fr;padding:0 20px}.t5 .stick{display:none}.t5 .lines p{margin-bottom:16vh}}
+</style>
+</head>
+<body>
+<div class="vhead">
+ <h1>Text-Sektion · 10 Varianten</h1>
+ <p>Der Effekt heißt <b>Scroll Text Reveal</b> (auch „Text Fill on Scroll“). Einfach langsam scrollen, jede Variante reagiert auf die Scroll-Position.</p>
+ <nav><a href="#t1">T1 Aktuell</a><a href="#t2">T2 Fotos im Text</a><a href="#t3">T3 Farbverlauf</a><a href="#t4">T4 Textmarker</a><a href="#t5">T5 Scrollytelling</a><a href="#t6">T6 Unschärfe</a><a href="#t7">T7 Zeilen-Maske</a><a href="#t8">T8 Wort-Pillen</a><a href="#t9">T9 Dunkel + Glow</a><a href="#t10">T10 Zahlen</a></nav>
+</div>
+
+<section class="var" id="t1"><div class="wrap"><div class="lab"><b>T1</b>Aktuell <span>· Wörter füllen sich von Grau zu Navy, Icon-Kacheln kippen und werden blau</span></div>
+ <div class="tv t1"><div class="big fill" data-mode="words">
+  <p>DeinPush durchleuchtet deine Nische [scan] und zeigt dir, welche Beiträge bei der Konkurrenz gerade zünden.</p>
+  <p>Unsere KI erkennt, wer sich für dein Thema interessiert, [spark] und bringt deine Inhalte genau zu diesen Menschen.</p>
+  <p>Du gibst das Tempo vor, behältst deine Zahlen im Blick [chart] und wirst Woche für Woche sichtbarer.</p>
+ </div></div></div></section>
+
+<section class="var" id="t2"><div class="wrap"><div class="lab"><b>T2</b>Fotos und Plattform-Pillen im Text <span>· statt Icons poppen Creator-Gesichter und Plattform-Logos in die Zeile</span></div>
+ <div class="tv t2"><div class="big fill" data-mode="words">
+  <p>DeinPush durchleuchtet deine Nische auf [pill:instagram:Instagram] und [pill:tiktok:TikTok] und zeigt dir, was bei der Konkurrenz gerade zündet.</p>
+  <p>Unsere KI findet Menschen, [faces] die sich für dein Thema interessieren, und bringt deine Inhalte genau zu ihnen.</p>
+  <p>Schon über 25.000 Creator [faces2] wachsen damit Woche für Woche.</p>
+ </div></div></div></section>
+
+<section class="var" id="t3"><div class="wrap"><div class="lab"><b>T3</b>Farbverlauf läuft durch <span>· ein Navy-Blau-Verlauf wischt beim Scrollen über den ganzen Text</span></div>
+ <div class="tv t3"><div class="big" id="t3big">
+  <p>DeinPush durchleuchtet deine Nische [scan] und zeigt dir, welche Beiträge bei der Konkurrenz gerade zünden.</p>
+  <p>Unsere KI erkennt, wer sich für dein Thema interessiert, [spark] und bringt deine Inhalte genau zu diesen Menschen.</p>
+  <p>Du gibst das Tempo vor [chart] und wirst Woche für Woche sichtbarer.</p>
+ </div></div></div></section>
+
+<section class="var" id="t4"><div class="wrap"><div class="lab"><b>T4</b>Textmarker <span>· Text ist sofort lesbar, die Kernaussagen werden nacheinander hellblau markiert</span></div>
+ <div class="tv t4"><div class="big">
+  <p>DeinPush durchleuchtet deine Nische und zeigt dir, <span class="mk">welche Beiträge gerade zünden</span>.</p>
+  <p>Unsere KI erkennt, wer sich für dein Thema interessiert, und bringt deine Inhalte <span class="mk">genau zu diesen Menschen</span>.</p>
+  <p>Du gibst das Tempo vor und wirst <span class="mk">Woche für Woche sichtbarer</span>.</p>
+ </div></div></div></section>
+
+<section class="var" id="t5"><div class="wrap"><div class="lab"><b>T5</b>Scrollytelling <span>· links leuchtet ein Satz nach dem anderen auf, rechts wechselt passend die App-Karte</span></div>
+ <div class="tv t5"><div class="grid">
+  <div class="lines" id="t5lines">
+   <p>DeinPush durchleuchtet deine Nische und zeigt dir, <span class="hl">was bei der Konkurrenz zündet.</span></p>
+   <p>Unsere KI findet die Menschen, <span class="hl">die sich für dein Thema interessieren.</span></p>
+   <p>Du gibst das Tempo vor und wirst <span class="hl">Woche für Woche sichtbarer.</span></p>
+  </div>
+  <div class="stick">
+   <div class="card on"><h4>Ideen-Remix <small>KI</small></h4><div class="r">📄 Morgenroutine in 5 Schritten<span>♥ 12.400</span></div><div class="r">📄 Warum dieses Reel viral ging<span>♥ 8.200</span></div><div class="r">📄 Der Workflow, der alles ändert<span>♥ 24.100</span></div></div>
+   <div class="card"><h4>Passende Zielgruppe <small>KI-Targeting</small></h4><div class="r"><img src="people/lena.webp" alt="">@lena.fit<span>Passt</span></div><div class="r"><img src="people/sophie.webp" alt="">@sophie.reist<span>Passt</span></div><div class="r"><img src="people/luca.webp" alt="">@luca.kocht<span>Passt</span></div></div>
+   <div class="card"><h4>Deine Woche <small>+18%</small></h4><div class="bars"><i style="height:30%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:64%"></i><i style="height:78%"></i><i style="height:96%"></i></div></div>
+  </div>
+ </div></div></div></section>
+
+<section class="var" id="t6"><div class="wrap"><div class="lab"><b>T6</b>Unschärfe weicht <span>· Wörter kommen aus der Unschärfe und gleiten leicht hoch</span></div>
+ <div class="tv t6"><div class="big fill" data-mode="words">
+  <p>DeinPush durchleuchtet deine Nische [scan] und zeigt dir, welche Beiträge bei der Konkurrenz gerade zünden.</p>
+  <p>Unsere KI erkennt, wer sich für dein Thema interessiert, [spark] und bringt deine Inhalte genau zu diesen Menschen.</p>
+ </div></div></div></section>
+
+<section class="var" id="t7"><div class="wrap"><div class="lab"><b>T7</b>Zeilen aus der Maske <span>· jede Zeile gleitet von unten hinein, sehr ruhig und edel</span></div>
+ <div class="tv t7"><div class="big" id="t7big">
+  <span class="ln"><span>DeinPush durchleuchtet deine Nische</span></span>
+  <span class="ln"><span>und zeigt dir, <span class="hl">was gerade zündet.</span></span></span>
+  <span class="ln" style="margin-top:28px"><span>Unsere KI findet die Menschen,</span></span>
+  <span class="ln"><span>die sich für dein Thema interessieren.</span></span>
+  <span class="ln" style="margin-top:28px"><span>Du gibst das Tempo vor und wirst</span></span>
+  <span class="ln"><span><span class="hl">Woche für Woche sichtbarer.</span></span></span>
+ </div></div></div></section>
+
+<section class="var" id="t8"><div class="wrap"><div class="lab"><b>T8</b>Schlüsselwörter als Pillen <span>· gestrichelte Platzhalter werden nacheinander zu blauen Pillen</span></div>
+ <div class="tv t8"><div class="big" id="t8big">
+  <p>DeinPush durchleuchtet deine <span class="kw">Nische</span> und zeigt dir, welche <span class="kw">Beiträge</span> bei der Konkurrenz gerade zünden.</p>
+  <p>Unsere KI findet deine <span class="kw">Zielgruppe</span> und bringt deine <span class="kw">Inhalte</span> genau zu ihr.</p>
+  <p>Du gibst das <span class="kw">Tempo</span> vor und gewinnst Woche für Woche <span class="kw">Reichweite</span>.</p>
+ </div></div></div></section>
+
+<section class="var" id="t9"><div class="wrap"><div class="lab"><b>T9</b>Dunkel mit Glow <span>· Navy-Hintergrund, Wörter leuchten weiß auf, Icons glühen blau</span></div>
+ <div class="tv t9"><div class="big fill" data-mode="words">
+  <p>DeinPush durchleuchtet deine Nische [scan] und zeigt dir, welche Beiträge bei der Konkurrenz gerade zünden.</p>
+  <p>Unsere KI erkennt, wer sich für dein Thema interessiert, [spark] und bringt deine Inhalte genau zu diesen Menschen.</p>
+  <p>Du gibst das Tempo vor, behältst deine Zahlen im Blick [chart] und wirst Woche für Woche sichtbarer.</p>
+ </div></div></div></section>
+
+<section class="var" id="t10" style="padding-bottom:40vh"><div class="wrap"><div class="lab"><b>T10</b>Zahlen im Text <span>· Wörter füllen sich, die Zahlen zählen dabei hoch, darunter drei Fakten-Kacheln</span></div>
+ <div class="tv t10"><div class="big fill" data-mode="words">
+  <p>In nur [n:2] Minuten durchleuchtet DeinPush deine Nische [scan] und findet die Beiträge, die gerade zünden.</p>
+  <p>Über [n:25000] Creator nutzen die KI schon, um ihre Inhalte zu den richtigen Menschen zu bringen.</p>
+ </div>
+ <div class="side"><div><b>50+</b>Länder</div><div><b>4,8 / 5</b>aus 873 Bewertungen</div><div><b>30 Tage</b>Garantie</div></div>
+ </div></div></section>
+
+<script>
+const ICO={scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="11" cy="11" r="3"/><path d="m15 15-1.8-1.8"/></svg>',
+spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4c.6 3.6 2.1 5.1 5.7 5.7-3.6.6-5.1 2.1-5.7 5.7-.6-3.6-2.1-5.1-5.7-5.7C7.9 9.1 9.4 7.6 10 4z"/><path d="M18 3v4M16 5h4"/><circle cx="5.5" cy="19" r="1.5"/></svg>',
+chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M9 16v-3M13 16V9M17 16v-5"/></svg>'};
+const FACES='<span class="ph"><img src="people/lena.webp" alt=""><img src="people/jonas.webp" alt=""><img src="people/sophie.webp" alt=""></span>';
+const FACES2='<span class="ph"><img src="people/luca.webp" alt=""><img src="people/anna.webp" alt=""><img src="people/mia.webp" alt=""></span>';
+const prog=(el,a=.85,b=.35)=>{const r=el.getBoundingClientRect(),vh=innerHeight;return Math.min(1,Math.max(0,(vh*a-r.top)/(r.height+vh*(a-b))))};
+
+/* Wortweise Varianten (T1, T2, T6, T9, T10) */
+const fills=[];
+document.querySelectorAll('.fill').forEach(box=>{
+ box.querySelectorAll('p').forEach(p=>{
+  p.innerHTML=p.textContent.split(' ').map(t=>{
+   let m;
+   if(m=t.match(/^\[(scan|spark|chart)\]$/))return `<span class="ic u">${ICO[m[1]]}</span>`;
+   if(t==='[faces]')return FACES.replace('class="ph"','class="ph u"');
+   if(t==='[faces2]')return FACES2.replace('class="ph"','class="ph u"');
+   if(m=t.match(/^\[pill:(\w+):(\w+)\](.*)$/))return `<span class="pill2 u"><img src="${m[1]}-a.svg" alt="">${m[2]}</span>${m[3]}`;
+   if(m=t.match(/^\[n:(\d+)\](.*)$/))return `<span class="num u w" data-n="${m[1]}">0</span>${m[2]}`;
+   return `<span class="w u">${t}</span>`}).join(' ')});
+ fills.push([box,[...box.querySelectorAll('.u')]]);
+});
+document.querySelectorAll('#t3big p').forEach(p=>{p.innerHTML=p.innerHTML.replace(/\[(scan|spark|chart)\]/g,(_,k)=>`<span class="ic">${ICO[k]}</span>`)});
+/* T4, T8, T7, T3, T5 */
+const mks=[...document.querySelectorAll('.mk')],kws=[...document.querySelectorAll('.kw')],lns=[...document.querySelectorAll('.t7 .ln')];
+const t3=document.getElementById('t3big'),t8=document.getElementById('t8big'),t5=[...document.querySelectorAll('#t5lines p')],t5c=[...document.querySelectorAll('.t5 .card')];
+function tick(){
+ fills.forEach(([box,U])=>{const n=Math.round(prog(box)*U.length);U.forEach((e,k)=>{const on=k<n;e.classList.toggle('on',on);
+  if(e.dataset.n){const target=+e.dataset.n;if(on&&!e._done){e._done=1;const t0=performance.now();const f=t=>{const q=Math.min(1,(t-t0)/1200);e.textContent=Math.round(target*(1-Math.pow(1-q,3))).toLocaleString('de-DE');if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}})});
+ mks.forEach(m=>{const r=m.getBoundingClientRect();m.classList.toggle('on',r.top<innerHeight*.7)});
+ const p8=prog(t8),n8=Math.round(p8*kws.length);kws.forEach((k,i)=>k.classList.toggle('on',i<n8));t8.classList.toggle('done',n8===kws.length);
+ lns.forEach(l=>{l.classList.toggle('on',l.getBoundingClientRect().top<innerHeight*.85)});
+ t3.style.backgroundPosition=(100-prog(t3)*100)+'% 0';
+ let act=0;t5.forEach((p,i)=>{if(p.getBoundingClientRect().top<innerHeight*.55)act=i});t5.forEach((p,i)=>p.classList.toggle('on',i===act&&p.getBoundingClientRect().top<innerHeight*.9));t5c.forEach((c,i)=>c.classList.toggle('on',i===act));
+}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+</script>
+</body>
+</html>
