@@ -130,3 +130,4 @@
 .ldot{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:#18A957;box-shadow:0 0 0 3px rgba(24,169,87,.2)}
 .ldot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #18A957;animation:lvp 1.6s infinite}
 @media(max-width:700px){.tbar{flex-direction:column;height:auto;padding:6px 0;border-radius:16px}.tbar .ti{padding:10px 18px}.tbar .tdv{display:inline-block!important;width:80%;height:1px}.ptrust2{flex-direction:row}}
+.tbar{box-shadow:none}
