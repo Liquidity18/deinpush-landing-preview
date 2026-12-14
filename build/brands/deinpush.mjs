@@ -11,7 +11,7 @@ const steps = structuredClone(base.steps);
 steps.h2 = `So arbeitest du mit <span class="hl">${N}</span>`;
 steps.items[0].m = { ...steps.items[0].m, html: readFileSync(new URL('./dp-step1.html', import.meta.url), 'utf8') };
 steps.items[2].m.note = 'Du bringst die Ideen ein, die KI übernimmt die Fleißarbeit.';
-steps.items[3].m = { title: 'Geplante Beiträge', tag: 'Auto-Post', sub: 'Diese Woche', badge: 'Geplant',
+steps.items[3].m = { html: readFileSync(new URL('./dp-step4.html', import.meta.url), 'utf8'), title: 'Geplante Beiträge', tag: 'Auto-Post', sub: 'Diese Woche', badge: 'Geplant',
   rows: [['Reel · Mo 18:00', 'people/mia.webp'], ['Karussell · Mi 12:30', 'people/lena.webp'], ['Story · Do 19:00', 'people/sophie.webp'], ['Short · Sa 10:00', 'people/jonas.webp']] };
 steps.items[4].m = { ...steps.items[4].m, title: 'Deine Beiträge', tag: 'Auswertung', sub: 'Letzte 7 Tage', rowSub: 'Auswertung bereit', when: 'Diese Woche', note: 'Beispielhafte Darstellung.' };
 steps.items[4].m.rows = [['Reel · Morgenroutine', 'people/anna.webp'], ['Karussell · Café-Test', 'people/luca.webp'], ['Story · Q&A', 'people/lena.webp'], ['Short · 3 Tipps', 'people/mia.webp']];
@@ -71,6 +71,6 @@ export default {
     legal: `${N} ist eine Software für Social-Media-Analyse, KI-gestützte Content-Erstellung und Beitragsplanung. Meta, Google, Facebook, Instagram, TikTok, YouTube, Twitch und deren Tochterunternehmen sind weder mit ${N} verbunden noch unterstützen oder sponsern sie ${N}. Alle Logos, Marken und Markennamen gehören ihren jeweiligen Inhabern.` },
   rawS1: readFileSync(new URL('./dp-steps-s1.html', import.meta.url), 'utf8'),
   rawS4: readFileSync(new URL('./dp-steps-s4.html', import.meta.url), 'utf8'),
-  extraCss: ['dp-steps.css'],
+  extraCss: ['dp-steps.css', 'dp-ui.css'],
   sections: ['heroTiles', 'textCards', 'steps', 'why', 'reviews', 'faq', 'final'],
 };
