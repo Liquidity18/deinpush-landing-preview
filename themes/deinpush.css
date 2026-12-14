@@ -207,3 +207,9 @@
 .btn:not(.ghost):hover,.cf-btn:hover,.why-btn:hover,.arrows button:hover{box-shadow:0 10px 22px -8px rgba(1,118,251,.55)!important}
 .hero .pill.eyebrow{padding-left:12px;gap:7px}
 .hero .pill.eyebrow::before{width:16px;height:17px}
+/* Schritte: ohne Linie, große blasse Nummer über dem Titel (L6) */
+#fl-ablauf .steps::before,#fl-ablauf .step::after{display:none!important}
+#fl-ablauf .steps{counter-reset:st}#fl-ablauf .step{counter-increment:st}
+#fl-ablauf .txt .num{display:none}
+#fl-ablauf .txt::before{content:counter(st,decimal-leading-zero);display:block;margin-bottom:-6px;font:900 88px/1 var(--font);color:transparent;-webkit-text-stroke:1.5px #C9D3EA}
+@media(max-width:900px){#fl-ablauf .txt::before{font-size:64px}}
