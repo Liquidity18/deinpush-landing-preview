@@ -162,7 +162,7 @@ ${S.map((s, k) => `   <div class="step reveal">
     why: b.why.cards,
     wall: b.reviews.items,
     faq: b.faq.items,
-    reviewSource: b.reviews.source || null,
+    reviewSource: null, // "Verifiziert von …" pro Karte aus
     starColor: b.rating.starColor || null,
     countdownEnd: b.announce?.countdownEnd || null,
     words: b.text.words || {},
