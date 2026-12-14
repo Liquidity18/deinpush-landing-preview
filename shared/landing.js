@@ -62,7 +62,7 @@
 
   /* Schritt 4 + 5 */
   const tr = $('#targetRows');
-  if (tr) tr.innerHTML = D.targets.map(([h, f]) => `<div class="row"><img src="${pic(f)}" alt="" loading="lazy"><div class="f"><b>@${h}</b><span>${tr.dataset.sub}</span></div><span class="badge">${tr.dataset.badge}</span></div>`).join('');
+  if (tr) tr.innerHTML = D.targets.map(([h, f]) => `<div class="row"><img src="${pic(f)}" alt="" loading="lazy"><div class="f"><b>${/\s/.test(h) ? h : '@' + h}</b><span>${tr.dataset.sub}</span></div><span class="badge">${tr.dataset.badge}</span></div>`).join('');
   const ir = $('#interRows');
   if (ir) ir.innerHTML = D.inter.map(([h, f]) => `<div class="row"><img src="${pic(f)}" alt="" loading="lazy"><div class="f"><b>@${h}</b><span>${ir.dataset.sub}</span></div><span class="when">${ir.dataset.when}</span></div>`).join('');
   if ($('#zaraImg')) { $('#zaraImg').src = pic(D.postPics[0]); $('#marcusImg').src = pic(D.postPics[1]); }
@@ -91,7 +91,7 @@
     const show = (k) => { document.querySelectorAll('[data-ft]').forEach((f) => (f.style.display = f.dataset.ft === k ? '' : 'none'));
       sw.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.f === k)); try { localStorage.setItem('dpFooter', k); } catch (e) {} };
     let k = new URLSearchParams(location.search).get('footer'); try { k = k || localStorage.getItem('dpFooter'); } catch (e) {}
-    show(k === 'f1' || k === 'f0' ? k : 'f6');
+    show(document.querySelector('[data-ft="' + k + '"]') ? k : 'f6');
     sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.f); });
   }
 

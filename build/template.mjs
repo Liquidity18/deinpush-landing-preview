@@ -41,11 +41,11 @@ function footerF1(b, u) {
   const f = b.footer;
   return `<footer class="f1" data-ft="f1"><div class="ctab"><div><b>${f.ctaTitle}</b><span>${f.ctaSub}</span></div><a class="btn white" href="#start">${f.btn1} ${ARR}</a></div>
 <div class="main"><div class="brand"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"><p>${f.tagline}</p>${soc(b, u)}</div>${fcols(b, u, Object.keys(f.cols))}</div>
-<div class="bot"><span>${f.copy}</span><img class="pay" src="${f.payImg}" alt="${f.payAlt}"></div><p class="legal">${f.legal}</p></footer>`;
+<div class="bot"><span>${f.copy}</span>${f.payImg ? `<img class="pay" src="${f.payImg}" alt="${f.payAlt}">` : ''}</div><p class="legal">${f.legal}</p></footer>`;
 }
 function footerF6(b, u) {
   const f = b.footer;
-  return `<footer class="f6" data-ft="f6"><div class="main"><div class="l"><h3>${f.f6Title}</h3><p>${f.f6Text}</p><div class="btns"><a class="btn" href="#start">${f.btn1}</a><a class="btn ghost" href="#fl-stimmen">${f.btn2}</a></div><span class="ts"><img class="s" src="${u('stars-5.svg')}" alt="">${b.rating.score} · ${b.rating.label.replace(/^aus /, '')}</span></div><div class="r">${fcols(b, u, Object.keys(f.cols))}</div></div>
+  return `<footer class="f6" data-ft="f6"><div class="main"><div class="l"><h3>${f.f6Title}</h3><p>${f.f6Text}</p><div class="btns"><a class="btn" href="#start">${f.btn1}</a><a class="btn ghost" href="#fl-stimmen">${f.btn2}</a></div>${b.rating.score ? `<span class="ts"><img class="s" src="${u('stars-5.svg')}" alt="">${b.rating.score} · ${b.rating.label.replace(/^aus /, '')}</span>` : ''}</div><div class="r">${fcols(b, u, Object.keys(f.cols))}</div></div>
 <div class="bot"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"><span>${f.copy}</span>${soc(b, u)}</div><p class="legal">${f.legal}</p></footer>`;
 }
 
@@ -107,8 +107,8 @@ export function render(b) {
     </div>
    </div>
    <div class="ptrust">
-    <span class="rating"><b style="font-weight:900">${b.rating.score}</b><span class="stars" id="stars5"></span><span style="color:var(--muted)">${b.rating.label}</span></span>
-    <span class="vsep"></span>
+    ${b.rating.score ? `<span class="rating"><b style="font-weight:900">${b.rating.score}</b><span class="stars" id="stars5"></span><span style="color:var(--muted)">${b.rating.label}</span></span>
+    <span class="vsep"></span>` : ''}
     <span class="avs"><span>${b.rating.people}</span><span class="avrow" id="heroAv"></span></span>
    </div>
   </div>
@@ -127,8 +127,8 @@ ${b.platforms.tabs.map((p) => `   <a class="ptile" data-p="${b.platforms.files[p
   </div>
   <div class="checks">${b.hero.checks.map((c) => `<span>${ic.check}${c}</span>`).join('')}</div>
   <div class="ptrust">
-   <span class="rating"><b style="font-weight:900">${b.rating.score}</b><span class="stars" id="stars5"></span><span style="color:var(--muted)">${b.rating.label}</span></span>
-   <span class="vsep"></span>
+   ${b.rating.score ? `<span class="rating"><b style="font-weight:900">${b.rating.score}</b><span class="stars" id="stars5"></span><span style="color:var(--muted)">${b.rating.label}</span></span>
+   <span class="vsep"></span>` : ''}
    <span class="avs"><span class="avrow" id="heroAv"></span><span>${b.rating.people}</span></span>
   </div>
  </div>
@@ -189,7 +189,7 @@ ${S.map((s, k) => `   <div class="step reveal">
   <h2>${b.reviews.h2}</h2>
   ${b.reviews.lead ? `<p class="lead">${b.reviews.lead}</p>` : ''}
   <div class="wallgrid" id="wall"></div>
-  <div class="wallsum">${b.reviews.sum}</div>
+  ${b.reviews.sum ? `<div class="wallsum">${b.reviews.sum}</div>` : ''}
   ${b.reviews.source ? `<div class="tsl"><img src="${R}trustshop-icon.svg" width="22" height="22" alt="">${b.reviews.source}</div>` : ''}
   ${b.reviews.disc ? `<div class="disc">${b.reviews.disc}</div>` : ''}
  </div>
@@ -268,11 +268,11 @@ ${b.nav.map(([t, h]) => `   <a href="${h}">${t}</a>`).join('\n')}
 ${b.sections.map((k) => sections[k]()).join('\n')}
 
 <div class="ftv" id="fl-fuss"><div class="wrap">
-${footerF0(b, u)}
+${b.footer.liveLegal ? footerF0(b, u) : ''}
 ${footerF6(b, u)}
 ${footerF1(b, u)}
 </div></div>
-<div class="ftsw" id="ftsw" aria-label="Footer-Variante wählen"><span>Footer</span><button type="button" data-f="f0">Live</button><button type="button" data-f="f6" class="on">F6</button><button type="button" data-f="f1">F1</button></div>
+<div class="ftsw" id="ftsw" aria-label="Footer-Variante wählen"><span>Footer</span>${b.footer.liveLegal ? '<button type="button" data-f="f0">Live</button>' : ''}<button type="button" data-f="f6" class="on">F6</button><button type="button" data-f="f1">F1</button></div>
 
 <script>
 const D=${JSON.stringify(data)};
