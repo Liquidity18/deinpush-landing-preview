@@ -191,9 +191,10 @@ ${S.map((s, k) => `   <div class="step reveal">
    <span class="pill">${ic.medal}${b.why.pill}</span>
    <h2>${b.why.h2}</h2>
    <p class="lead">${b.why.lead}</p>
+   ${b.why.topBtn ? `<a class="cf-btn why-btn" href="#start">${b.why.topBtn} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>` : ''}
   </div>
   <div class="grid" id="whyGrid"></div>
-  <div class="cta-line"><a class="btn" href="#start">${b.why.cta}</a><small>${b.why.small}</small></div>
+  ${b.why.topBtn ? '' : `<div class="cta-line"><a class="btn" href="#start">${b.why.cta}</a><small>${b.why.small}</small></div>`}
  </div>
 </section>`,
     reviews: () => `
