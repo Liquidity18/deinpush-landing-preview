@@ -107,7 +107,7 @@ export const de = (N) => ({
       ['Mehr Aufträge als je zuvor', 'Ich sehe genau, welche Bilder gut ankommen. Seitdem bekomme ich spürbar mehr Anfragen für Auftragsarbeiten.', 'Anna S.', 'Kunst-Creatorin', 'people/anna.webp', '28. Juni 2026'],
       ['Schluss mit Zettelwirtschaft', 'Alles an einem Ort statt drei Apps und einer Excel-Liste. Ich poste regelmäßiger und habe trotzdem mehr Zeit fürs Training.', 'Mia L.', 'Lauf-Creatorin', 'people/mia.webp', '14. September 2026'],
     ],
-    disc: 'Individuelle Erfahrungen einzelner Nutzer. Ergebnisse können abweichen und sind nicht typisch.',
+    lead: 'So erleben Creator ihren Alltag mit '+N+': mehr Struktur, regelmäßigere Posts und neue Kooperationen. Jeder Weg ist anders, denn wie schnell du wächst, hängt von deiner Nische und deinem Einsatz ab.',
   },
   faq: {
     h2: 'Häufig gestellte <span class="hl">Fragen &amp; Antworten</span>',

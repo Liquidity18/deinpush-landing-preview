@@ -119,10 +119,11 @@ ${S.map((s, k) => `   <div class="step reveal">
  <div class="wrap center">
   <span class="pill"><img src="${R}star-pill.svg" width="16" height="16" alt="">${b.reviews.pill}</span>
   <h2>${b.reviews.h2}</h2>
+  ${b.reviews.lead ? `<p class="lead">${b.reviews.lead}</p>` : ''}
   <div class="wallgrid" id="wall"></div>
   <div class="wallsum">${b.reviews.sum}</div>
   ${b.reviews.source ? `<div class="tsl"><img src="${R}trustshop-icon.svg" width="22" height="22" alt="">${b.reviews.source}</div>` : ''}
-  <div class="disc">${b.reviews.disc}</div>
+  ${b.reviews.disc ? `<div class="disc">${b.reviews.disc}</div>` : ''}
  </div>
 </section>`,
     faq: () => `
