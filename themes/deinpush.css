@@ -146,6 +146,5 @@
 .tbar .tdv{height:18px}
 .tbar .tav.s{padding-left:7px}.tbar .tav.s img{width:24px;height:24px;margin-left:-7px}
 .ldot{width:8px;height:8px}
-/* Kacheln: „Verbinden“ optisch mittig, Pfeil hängt rechts */
-.ptile span{padding-left:16px}
-@media(max-width:640px){.ptile span{padding-left:0}}
+/* Hero: alter Hintergrund (Linienbild) zum Testen */
+.hero .bgi{background:#F9FAFB url(../hero-bg.webp) top center/max(1920px,100%) auto no-repeat}.hero .fade{display:block}
