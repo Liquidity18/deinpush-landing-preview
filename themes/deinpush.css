@@ -199,3 +199,9 @@
 #fl-was,#fl-ablauf,#fl-warum,#fl-stimmen,#fl-fragen{padding-top:24px;padding-bottom:96px}
 .final2{padding-top:24px;padding-bottom:72px}
 }
+/* Hero-Badge mit lila KI-Icon */
+.hero .pill.eyebrow{display:inline-flex;align-items:center;gap:8px;padding-left:6px}
+.hero .pill.eyebrow::before{content:"";width:22px;height:22px;flex:none;background:url(../ki-spark.svg) center/contain no-repeat}
+/* Buttons: kein Schatten, nur beim Hover */
+.btn,.cf-btn,.why-btn,.arrows button,header .btn,header a.cta{box-shadow:none!important;transition:background-color .2s,box-shadow .2s,transform .2s}
+.btn:not(.ghost):hover,.cf-btn:hover,.why-btn:hover,.arrows button:hover{box-shadow:0 10px 22px -8px rgba(1,118,251,.55)!important}
