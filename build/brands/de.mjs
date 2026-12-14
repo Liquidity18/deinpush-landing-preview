@@ -112,9 +112,9 @@ export const de = (N) => ({
   faq: {
     h2: 'Häufig gestellte <span class="hl">Fragen &amp; Antworten</span>',
     items: [
+      ['Wie läuft die Konkurrenzanalyse ab?', 'Wir werten öffentliche Accounts aus deiner Nische aus und zeigen dir, welche Inhalte und Formate gerade gut laufen. Per Remix entstehen daraus eigene Beiträge.'],
       [`Ist mein Konto bei ${N} sicher?`, 'Ja. Die Verbindung läuft über sichere, offizielle Wege und du behältst jederzeit die volle Kontrolle über dein Konto. Mehr als 25.000 Konten sind bereits dabei.'],
       [`Was steckt alles in ${N}?`, 'Konkurrenzanalyse, KI-Content (Viral-Bibliothek, Diashows und Remix), Beitragsplanung und Auswertungen, gebündelt in einer Plattform.'],
-      ['Wie läuft die Konkurrenzanalyse ab?', 'Wir werten öffentliche Accounts aus deiner Nische aus und zeigen dir, welche Inhalte und Formate gerade gut laufen. Per Remix entstehen daraus eigene Beiträge.'],
       [`Was macht ${N} anders als andere Tools?`, 'Bei uns greifen Analyse und KI-Content-Erstellung direkt ineinander. Wie schnell du wächst, hängt von deiner Nische ab und davon, wie regelmäßig du postest.'],
       [`Passt ${N} zu meinem Thema?`, 'Ja. Ob Fitness, Fashion, Food oder etwas ganz anderes: Die Tools stellen sich auf deine Nische ein.'],
       [`Ist ${N} ein Social-Media-Tool?`, `Ja. ${N} ist eine Software für Konkurrenzanalyse, KI-Content, Planung und Automatisierung. Wir sind kein Bot-Dienst und verkaufen keine leeren Kennzahlen.`],

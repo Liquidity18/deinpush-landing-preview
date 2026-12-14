@@ -74,7 +74,7 @@
   set('#wall', D.wall.map(([t, q, n, r, f, d]) => `<article class="rv"><div class="tp"><img class="st" src="${R}stars-5.svg" width="136" height="24" alt="5/5">${d ? `<span class="dt">${d}</span>` : ''}</div><h3>${t}</h3><p>${D.words.qo || '„'}${q}${D.words.qc || '“'}</p><div class="ft"><img src="${pic(f)}" alt="" loading="lazy"><div class="who"><b>${n}</b><span>${r}</span></div>${D.reviewSource ? `<span class="ver">${D.words.verified || 'Verifiziert von'} <img src="${R}trustshop-icon.svg" width="18" height="18" alt=""><b>${D.reviewSource}</b></span>` : ''}</div></article>`).join(''));
 
   /* FAQ */
-  const qa = ([q, a], k) => `<div class="qa${k === 2 ? ' open' : ''}"><button>${q}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button><div class="a"><div><p>${a}</p></div></div></div>`;
+  const qa = ([q, a], k) => `<div class="qa${k === 0 ? ' open' : ''}"><button>${q}<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="a"><div><p>${a}</p></div></div></div>`;
   const fc = set('#faqCols', `<div class="col">${D.faq.slice(0, 3).map(qa).join('')}</div><div class="col">${D.faq.slice(3).map((x, k) => qa(x, k + 3)).join('')}</div>`);
   if (fc) fc.addEventListener('click', (e) => { const b = e.target.closest('.qa button'); if (b) b.parentElement.classList.toggle('open'); });
 
