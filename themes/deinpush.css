@@ -42,3 +42,8 @@
 .ftv .f1 .bot .loc{justify-self:end;align-items:center}
 .ftv .f1 .legal{margin-top:20px}
 @media(max-width:1000px){.ftv .f1 .bot{grid-template-columns:1fr;justify-items:start}.ftv .f1 .bot .trs{justify-content:flex-start}.ftv .f1 .bot .loc{justify-self:start}}
+/* Sprache/Währung unter dem Markentext */
+.ftv .f1 .brand .loc{margin-top:20px}
+.dd.dn .ddm{bottom:auto;top:calc(100% + 8px);left:0;right:auto;transform:translateY(-6px)}.dd.dn.open .ddm{transform:none}
+.ftv .f1 .bot{grid-template-columns:auto 1fr}.ftv .f1 .bot .trs{justify-content:flex-end}
+@media(max-width:1000px){.ftv .f1 .bot{grid-template-columns:1fr}.ftv .f1 .bot .trs{justify-content:flex-start}}
