@@ -51,7 +51,7 @@ function footerF1(b, u) {
   const f = b.footer;
   return `<footer class="f1" data-ft="f1">${f.ctaTitle ? `<div class="ctab"><div><b>${f.ctaTitle}</b><span>${f.ctaSub}</span></div><a class="btn white" href="#start">${f.btn1} ${ARR}</a></div>` : ''}
 <div class="main"><div class="brand"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"><p>${f.tagline}</p>${f.localeInBrand ? footLoc(f, true) : ''}${soc(b, u)}</div>${fcols(b, u, Object.keys(f.cols))}</div>
-<div class="bot"><span>${f.copy}</span>${footTrust(f)}${f.payImg ? `<img class="pay" src="${f.payImg}" alt="${f.payAlt}">` : ''}</div><p class="legal">${f.legal}</p></footer>`;
+<div class="bot"><span>${f.copy}</span>${footTrust(f)}${f.payImg ? `<img class="pay" src="${f.payImg}" alt="${f.payAlt}">` : ''}</div>${f.legalOutside ? '' : `<p class="legal">${f.legal}</p>`}</footer>${f.legalOutside ? `<p class="legal-out">${f.legal}</p>` : ''}`;
 }
 function footerF6(b, u) {
   const f = b.footer;

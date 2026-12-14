@@ -76,3 +76,8 @@
 /* Dropdown-Häkchen wie im CTA-Banner */
 .ddm a.on::after{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat;color:#0176FB}
 .ftv .f1 .bot .trs svg{width:18px!important;height:18px!important}.ftv .f1 .bot .trs span{gap:7px}
+/* Rechtstext unter der Footer-Karte, Trennlinie über der Fußzeile */
+.ftv .f1 .bot{border-bottom:0;border-top:1px solid var(--line);padding:22px 0 0;margin-top:8px}
+.ftv .f1{padding-bottom:28px!important}
+.ftv .legal-out{margin:12px 0 0;padding:0;font:500 12px/1.6 var(--font);color:var(--muted)}
+
