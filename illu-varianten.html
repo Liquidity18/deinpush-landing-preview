@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>DeinPush – Illustrationen „Warum DeinPush“: Stil-Varianten</title>
+<link rel="stylesheet" href="shared/base.css?v=i5"><link rel="stylesheet" href="themes/deinpush.css?v=i5"><link rel="stylesheet" href="shared/variants.css?v=i5">
+<style>
+.sty{border-radius:28px;padding:28px;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cd{display:flex;flex-direction:column;border-radius:22px;overflow:hidden}
+.art{position:relative;aspect-ratio:5/4;display:grid;place-items:center;overflow:hidden}
+.tx2{padding:22px 22px 26px;text-align:center}
+.tx2 h3{font:900 22px/1.2 var(--font);color:var(--brand-navy)}
+.tx2 p{margin:8px 0 0;font:500 15px/1.55 var(--font);color:var(--brand-text)}
+/* gemeinsame UI */
+.uiw{position:relative;z-index:2;background:#fff;border-radius:14px;padding:14px;color:var(--brand-navy);font:600 12px/1.2 var(--font)}
+.w1{width:74%}.w2{width:62%}
+.srch{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:#F4F6FA;color:var(--muted)}
+.srch svg{width:14px;height:14px}.srch span{flex:1}.srch kbd{font:700 10px/1 var(--font);padding:3px 5px;border-radius:5px;background:#fff;border:1px solid var(--line)}
+.li{display:flex;align-items:center;gap:9px;margin-top:8px;padding:7px 8px;border-radius:9px}
+.li.top{background:var(--brand-sky)}
+.li img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.li>div{flex:1;min-width:0}.li b{display:block;font:800 11.5px/1 var(--font)}
+.li i{display:block;height:6px;margin-top:6px;border-radius:4px;background:linear-gradient(90deg,#0071F3,#5AA7FF)}
+.li em{font:800 10px/1 var(--font);font-style:normal;padding:4px 7px;border-radius:999px;background:var(--brand-blue);color:#fff}
+.li span{font:800 11px/1 var(--font);color:var(--muted)}
+.tag{position:absolute;z-index:3;padding:7px 11px;border-radius:999px;background:#18A957;color:#fff;font:800 12px/1 var(--font);box-shadow:0 10px 20px -8px rgba(0,0,0,.35)}
+.t1{right:7%;top:12%}.t2{left:7%;bottom:12%;background:var(--brand-blue)}.t3{right:8%;top:12%;background:var(--brand-navy)}.t4{right:7%;bottom:10%;background:#fff;color:var(--brand-blue)}.t5{right:8%;top:14%}.t6{right:8%;bottom:10%;background:var(--brand-navy)}
+.hd{display:flex;justify-content:space-between;align-items:center}.hd b{font:900 14px/1 var(--font)}.hd span{font:600 11px/1 var(--font);color:var(--muted)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.wk .d{display:flex;flex-direction:column;gap:4px;min-height:58px;padding:5px;border-radius:8px;background:#F4F6FA}
+.wk small{font:700 9px/1 var(--font);color:var(--muted)}
+.p{display:block;height:12px;border-radius:4px}.p.ig{background:linear-gradient(90deg,#F58529,#DD2A7B)}.p.tt{background:#111}.p.yt{background:#FF0033}
+.slot{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border-radius:9px;border:1px solid var(--line)}
+.slot .dot{width:8px;height:8px;border-radius:50%;background:#18A957}.slot b{flex:1;font:800 11.5px/1 var(--font)}.slot .tme{font:800 10px/1 var(--font);color:var(--brand-blue)}
+.cn{position:absolute;z-index:1;top:16%;left:50%;translate:-50% 0;display:flex;align-items:center;gap:0}
+.cn .nd{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#fff;box-shadow:0 12px 26px -12px rgba(0,16,75,.45)}
+.cn .nd img{width:30px;height:30px}.cn .nd img.lg{width:24px;height:32px;object-fit:cover;object-position:left}
+.cn .ln{position:relative;width:110px;height:2px;background:repeating-linear-gradient(90deg,var(--brand-blue) 0 6px,transparent 6px 11px)}
+.cn .lk{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand-blue);color:#fff;box-shadow:0 0 0 5px rgba(0,113,243,.18)}
+.cn .lk svg{width:15px;height:15px}
+.oauth{margin-top:34%;text-align:left}.oauth>b{font:900 12.5px/1.2 var(--font)}
+.perm{display:flex;flex-direction:column;gap:5px;margin-top:8px;font:700 11px/1 var(--font);color:#18A957}.perm .no{color:#E0457B}
+.bt{margin-top:10px;padding:8px;border-radius:8px;background:var(--brand-blue);color:#fff;text-align:center;font:800 11.5px/1 var(--font)}
+.prm{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;border:1.5px solid #BFDCFF;background:#F6FAFF;font:600 11px/1.3 var(--font)}
+.prm .spk{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--brand-blue);color:#fff;flex:none}
+.gen{display:flex;gap:10px;margin-top:10px}
+.thumb{position:relative;width:64px;height:84px;border-radius:9px;overflow:hidden;flex:none}.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:16px;background:rgba(0,16,75,.25)}
+.txl{flex:1}.txl i{display:block;height:7px;margin-top:6px;border-radius:4px;background:#E3ECFA}
+.chp{display:flex;gap:4px;margin-top:9px}.chp span{font:800 9.5px/1 var(--font);padding:4px 6px;border-radius:999px;background:var(--brand-sky);color:var(--brand-link)}
+.seg{display:flex;gap:2px;padding:2px;border-radius:7px;background:#F1F3F7}.seg span{padding:4px 6px;border-radius:5px;font:800 9.5px/1 var(--font);color:var(--muted)}.seg span.on{background:#fff;color:var(--brand-navy);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.kp{display:flex;gap:16px;margin-top:10px}.kp small{display:block;font:600 10px/1 var(--font);color:var(--muted)}.kp b{display:block;margin-top:4px;font:900 17px/1 var(--font)}
+.ch{width:100%;height:70px;margin-top:8px}.ch .ar{fill:rgba(0,113,243,.12)}.ch .lnn{fill:none;stroke:#0071F3;stroke-width:2.5}.ch .pt{fill:#fff;stroke:#0071F3;stroke-width:2.5}
+.stk{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;width:84%}
+.stk .tool{grid-column:1;display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:9px;background:#fff;font:800 11px/1 var(--font);color:var(--muted);text-decoration:line-through;text-decoration-color:#E0457B;box-shadow:0 6px 14px -8px rgba(0,16,75,.3)}
+.stk .x2{margin-left:12px}.stk .x3{margin-left:4px}.stk .x4{margin-left:16px}
+.stk .arr{grid-column:2;grid-row:1/5;font:900 22px/1 var(--font);color:var(--brand-blue)}
+.stk .one{grid-column:3;grid-row:1/5;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border-radius:14px;background:var(--brand-blue);color:#fff;text-align:center;font:800 12px/1.2 var(--font);box-shadow:0 16px 30px -12px rgba(0,113,243,.6)}
+.stk .one .lg{width:24px;height:32px;object-fit:cover;object-position:left;filter:brightness(0) invert(1)}
+
+/* ── Stil A: AccessGrid ── */
+.s1{background:#F6F6F7}
+.s1 .cd{background:#fff;border:1px solid #E6E7EB;border-radius:14px}
+.s1 .art{background:#FAFAFB;border-bottom:1px solid #EEEFF2;background-image:linear-gradient(#E6E7EB 1px,transparent 1px),linear-gradient(90deg,#E6E7EB 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px}
+.s1 .art::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,transparent 30%,#FAFAFB 85%)}
+.s1 .uiw,.s1 .cn .nd,.s1 .stk .tool{border:1px solid #E6E7EB;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 20px -12px rgba(0,0,0,.18)}
+.s1 .tx2{text-align:left}.s1 .tx2 h3{font:700 18px/1.25 var(--font);color:#16181D}.s1 .tx2 p{font-size:14px;color:#5B6070}
+.s1 .tag{box-shadow:none}
+/* ── Stil B: Clerk hell ── */
+.s2{background:#F7F7F8}
+.s2 .cd{background:#fff;border:1px solid #ECECEF;box-shadow:0 1px 0 rgba(0,0,0,.02),0 20px 40px -32px rgba(0,0,0,.25)}
+.s2 .art{background:radial-gradient(70% 60% at 50% 0%,#fff 0%,#F2F3F6 100%)}
+.s2 .art::before{content:"";position:absolute;left:50%;top:50%;width:360px;height:360px;translate:-50% -50%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 36px,rgba(0,0,0,.05) 36px 37px);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.s2 .uiw,.s2 .cn .nd,.s2 .stk .tool{border:1px solid rgba(0,0,0,.06);box-shadow:0 1px 1px rgba(0,0,0,.04),0 2px 4px rgba(0,0,0,.04),0 12px 24px -8px rgba(0,0,0,.14),inset 0 1px 0 #fff;background:linear-gradient(#fff,#FAFAFB)}
+.s2 .bt,.s2 .stk .one{background:linear-gradient(#2C8BFF,#0066E6);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px rgba(0,102,230,.7)}
+.s2 .tx2{text-align:left}.s2 .tx2 h3{font:700 18px/1.25 var(--font);color:#131316}.s2 .tx2 p{font-size:14px;color:#5E5F6E}
+/* ── Stil C: Clerk dunkel ── */
+.s3{background:#0B0B12}
+.s3 .cd{background:linear-gradient(180deg,#16161F,#111118);border:1px solid rgba(255,255,255,.07)}
+.s3 .art{background:radial-gradient(60% 70% at 50% 0%,rgba(0,113,243,.28),transparent 70%)}
+.s3 .art::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:16px 16px;-webkit-mask:radial-gradient(circle at 50% 40%,#000,transparent 70%);mask:radial-gradient(circle at 50% 40%,#000,transparent 70%)}
+.s3 .uiw,.s3 .cn .nd,.s3 .stk .tool{background:linear-gradient(180deg,#22222D,#1A1A23);border:1px solid rgba(255,255,255,.09);color:#EDEDF2;box-shadow:0 20px 40px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+.s3 .srch,.s3 .wk .d,.s3 .seg{background:#14141B;color:#8A8A9A}.s3 .srch kbd{background:#22222D;border-color:#2E2E3A;color:#aaa}
+.s3 .li.top{background:rgba(0,113,243,.16)}.s3 .li span,.s3 .hd span,.s3 .kp small,.s3 .wk small{color:#8A8A9A}
+.s3 .slot{border-color:#2E2E3A}.s3 .txl i{background:#2A2A36}.s3 .prm{background:#14141B;border-color:rgba(0,113,243,.5)}
+.s3 .chp span{background:rgba(0,113,243,.18);color:#7CB8FF}.s3 .seg span.on{background:#2E2E3A;color:#fff}
+.s3 .ch .ar{fill:rgba(90,167,255,.18)}.s3 .ch .lnn{stroke:#5AA7FF}.s3 .ch .pt{fill:#16161F;stroke:#5AA7FF}
+.s3 .stk .tool{color:#7A7A8A}
+.s3 .tag{box-shadow:0 0 20px rgba(0,113,243,.35)}
+.s3 .t4{background:#22222D;color:#7CB8FF}.s3 .t3,.s3 .t6{background:#0071F3}
+.s3 .cn .ln{background:repeating-linear-gradient(90deg,#5AA7FF 0 6px,transparent 6px 11px)}
+.s3 .cn .lk{box-shadow:0 0 0 5px rgba(0,113,243,.25),0 0 24px rgba(0,113,243,.8)}
+.s3 .cn .nd img.lg{filter:brightness(0) invert(1)}
+.s3 .tx2{text-align:left}.s3 .tx2 h3{font:700 18px/1.25 var(--font);color:#fff}.s3 .tx2 p{font-size:14px;color:#9A9AAB}
+/* ── Stil D: ReadMe Blueprint ── */
+.s4{background:#fff;background-image:linear-gradient(#EEF0F6 1px,transparent 1px),linear-gradient(90deg,#EEF0F6 1px,transparent 1px);background-size:40px 40px}
+.s4 .grid{gap:0;border:1px solid #DDE1EC;background:#fff}
+.s4 .cd{border-radius:0;border-right:1px solid #DDE1EC;border-bottom:1px solid #DDE1EC;position:relative}
+.s4 .cd:nth-child(3n){border-right:0}.s4 .cd:nth-child(n+4){border-bottom:0}
+.s4 .cd::before,.s4 .cd::after{content:"";position:absolute;z-index:4;width:9px;height:9px;background:#fff;border:1.5px solid var(--brand-blue);rotate:45deg}
+.s4 .cd::before{left:-5px;top:-5px}.s4 .cd::after{right:-5px;bottom:-5px}
+.s4 .art{padding-top:26px;background:#FBFCFE;background-image:linear-gradient(#EEF0F6 1px,transparent 1px),linear-gradient(90deg,#EEF0F6 1px,transparent 1px);background-size:20px 20px}
+.s4 .uiw,.s4 .cn .nd,.s4 .stk .tool{border:1px solid #DDE1EC;border-radius:8px;box-shadow:4px 4px 0 #E6EDFB}
+.s4 .tag{border-radius:4px;box-shadow:none;font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.s4 .mono{position:absolute;left:14px;top:12px;z-index:3;font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--brand-blue)}
+.s4 .tx2{text-align:left;border-top:1px solid #EEF0F6}.s4 .tx2 h3{font:600 19px/1.25 Georgia,"Times New Roman",serif;color:#121543}.s4 .tx2 p{font-size:14px}
+/* ── Stil E: aktuell aufgeräumt ── */
+.s5{background:linear-gradient(180deg,#EFF0FC,#fff)}
+.s5 .cd{background:#fff;border:1px solid var(--line);padding:12px;border-radius:24px}
+.s5 .art{border-radius:14px;background:var(--brand-sky)}
+.s5 .art::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 40%,rgba(255,255,255,.8),transparent 70%)}
+.s5 .uiw,.s5 .cn .nd,.s5 .stk .tool{border:1px solid var(--line);box-shadow:0 18px 40px -20px rgba(0,16,75,.35)}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.s4 .cd:nth-child(3n){border-right:1px solid #DDE1EC}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.sty{padding:12px}.s4 .cd{border-right:0!important}}
+</style></head><body>
+<div class="vhead"><h1>Illustrationen „Darum DeinPush“ · 5 Stile × 6 Karten</h1><p>Statt Clipart-Icons echte kleine UI-Ausschnitte aus dem Produkt. Gleicher Inhalt, fünf Looks nach AccessGrid, Clerk und ReadMe.</p><nav><a href="#s1">Stil A · Raster & UI-Ausschnitte</a><a href="#s2">Stil B · Weiche 3D-UI (hell)</a><a href="#s3">Stil C · Dunkles Bento</a><a href="#s4">Stil D · Blueprint mit Rasterlinien</a><a href="#s5">Stil E · Aktuell, aber aufgeräumt</a></nav></div>
+<section class="var" id="s1"><div class="wrap"><div class="lab"><b>A</b>Stil A · Raster & UI-Ausschnitte <span>· inspiriert von AccessGrid: hellgrau, gestrichelte Raster-Kacheln im Hintergrund, scharfe kleine UI-Fenster, viel Weißraum</span></div><div class="sty s1"><div class="grid"><article class="cd"><div class="art a-konk"><div class="uiw w1">
+  <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span>#fitness · Konkurrenz</span><kbd>⌘K</kbd></div>
+  <div class="li top"><img src="people/lena.webp" alt=""><div><b>@fitlab.berlin</b><i style="width:92%"></i></div><em>Top</em></div>
+  <div class="li"><img src="people/jonas.webp" alt=""><div><b>@studio.mira</b><i style="width:64%"></i></div><span>8,2k</span></div>
+  <div class="li"><img src="people/anna.webp" alt=""><div><b>@brandhaus</b><i style="width:41%"></i></div><span>5,1k</span></div>
+ </div><span class="tag t1">+38 % Engagement</span></div><div class="tx2"><h3>Konkurrenz im Blick</h3><p>Finde heraus, welche Beiträge in deiner Nische funktionieren, und übertrage erfolgreiche Muster per KI auf deine eigenen Inhalte.</p></div></article><article class="cd"><div class="art a-plan"><div class="uiw w1">
+  <div class="hd"><b>Dezember</b><span>Woche 51</span></div>
+  <div class="wk"><div class="d"><small>Mo</small><i class="p ig"></i></div><div class="d"><small>Di</small></div><div class="d"><small>Mi</small><i class="p tt"></i></div><div class="d"><small>Do</small><i class="p ig"></i><i class="p yt"></i></div><div class="d"><small>Fr</small></div><div class="d"><small>Sa</small><i class="p tt"></i></div><div class="d"><small>So</small></div></div>
+  <div class="slot"><span class="dot"></span><b>Reel: Morgenroutine</b><span class="tme">Do · 18:00</span></div>
+ </div><span class="tag t2">✓ 5 Posts geplant</span></div><div class="tx2"><h3>Planung ohne Chaos</h3><p>Entwürfe, Warteschlange und Veröffentlichung an einem Ort. Kein Hin und Her mehr zwischen Tabellen, Notizen und Erinnerungen.</p></div></article><article class="cd"><div class="art a-api"><div class="cn">
+  <div class="nd"><img src="deinpush-logo.svg" alt="" class="lg"></div>
+  <div class="ln"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
+  <div class="nd"><img src="instagram-a.svg" alt=""></div>
+ </div>
+ <div class="uiw w2 oauth"><b>DeinPush möchte verbinden</b><div class="perm"><span>✓ Beiträge lesen</span><span>✓ Statistiken lesen</span><span class="no">✕ Passwort</span></div><div class="bt">Erlauben</div></div>
+ <span class="tag t3">Offizielle API</span></div><div class="tx2"><h3>Sichere Anbindung</h3><p>Deine Konten werden über offiziell freigegebene Schnittstellen der Plattformen verbunden.</p></div></article><article class="cd"><div class="art a-ki"><div class="uiw w1">
+  <div class="prm"><span class="spk">✦</span><span>Schreib eine Caption zu meinem Workout-Reel</span></div>
+  <div class="gen"><div class="thumb"><img src="people/mia.webp" alt=""><span class="pl">▶</span></div><div class="txl"><i style="width:94%"></i><i style="width:80%"></i><i style="width:58%"></i><div class="chp"><span>#fitness</span><span>#morgen</span></div></div></div>
+ </div><span class="tag t4">✦ KI-Remix</span></div><div class="tx2"><h3>Content per KI</h3><p>Viral-Bibliothek, Diashows und fertige Entwürfe: Du postest öfter und hast trotzdem weniger Arbeit.</p></div></article><article class="cd"><div class="art a-ausw"><div class="uiw w1">
+  <div class="hd"><b>Reichweite</b><div class="seg"><span>7T</span><span class="on">30T</span><span>90T</span></div></div>
+  <div class="kp"><div><small>Aufrufe</small><b>18.920</b></div><div><small>Follower</small><b>+2.480</b></div></div>
+  <svg class="ch" viewBox="0 0 220 70" preserveAspectRatio="none"><path class="ar" d="M0 62 C30 58 40 50 70 48 S120 30 150 26 S200 8 220 4 L220 70 L0 70Z"/><path class="lnn" d="M0 62 C30 58 40 50 70 48 S120 30 150 26 S200 8 220 4"/><circle class="pt" cx="220" cy="4" r="4"/></svg>
+ </div><span class="tag t5">↑ 24 %</span></div><div class="tx2"><h3>Klare Auswertungen</h3><p>Erkenne, was funktioniert und wo du ansetzen solltest, mit Kennzahlen, die wirklich etwas aussagen.</p></div></article><article class="cd"><div class="art a-zeit"><div class="stk">
+  <div class="tool x1"><span>📊</span>Tabelle</div><div class="tool x2"><span>📝</span>Notizen</div><div class="tool x3"><span>👩‍💻</span>Freelancer</div><div class="tool x4"><span>⏰</span>Erinnerungen</div>
+  <div class="arr">→</div>
+  <div class="one"><img src="deinpush-logo.svg" alt="" class="lg"><b>Alles in DeinPush</b></div>
+ </div><span class="tag t6">8 Std. / Woche gespart</span></div><div class="tx2"><h3>Spart Zeit und Geld</h3><p>Eine Plattform statt vieler Tools und Freelancer. Oft günstiger als eine Teilzeitkraft für Social Media.</p></div></article></div></div></div></section><section class="var" id="s2"><div class="wrap"><div class="lab"><b>B</b>Stil B · Weiche 3D-UI (hell) <span>· inspiriert von Clerk: weiche, plastische UI-Elemente mit Licht von oben, sanfte Schatten, Ringe und Glow</span></div><div class="sty s2"><div class="grid"><article class="cd"><div class="art a-konk"><div class="uiw w1">
+  <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span>#fitness · Konkurrenz</span><kbd>⌘K</kbd></div>
+  <div class="li top"><img src="people/lena.webp" alt=""><div><b>@fitlab.berlin</b><i style="width:92%"></i></div><em>Top</em></div>
+  <div class="li"><img src="people/jonas.webp" alt=""><div><b>@studio.mira</b><i style="width:64%"></i></div><span>8,2k</span></div>
+  <div class="li"><img src="people/anna.webp" alt=""><div><b>@brandhaus</b><i style="width:41%"></i></div><span>5,1k</span></div>
+ </div><span class="tag t1">+38 % Engagement</span></div><div class="tx2"><h3>Konkurrenz im Blick</h3><p>Finde heraus, welche Beiträge in deiner Nische funktionieren, und übertrage erfolgreiche Muster per KI auf deine eigenen Inhalte.</p></div></article><article class="cd"><div class="art a-plan"><div class="uiw w1">
+  <div class="hd"><b>Dezember</b><span>Woche 51</span></div>
+  <div class="wk"><div class="d"><small>Mo</small><i class="p ig"></i></div><div class="d"><small>Di</small></div><div class="d"><small>Mi</small><i class="p tt"></i></div><div class="d"><small>Do</small><i class="p ig"></i><i class="p yt"></i></div><div class="d"><small>Fr</small></div><div class="d"><small>Sa</small><i class="p tt"></i></div><div class="d"><small>So</small></div></div>
+  <div class="slot"><span class="dot"></span><b>Reel: Morgenroutine</b><span class="tme">Do · 18:00</span></div>
+ </div><span class="tag t2">✓ 5 Posts geplant</span></div><div class="tx2"><h3>Planung ohne Chaos</h3><p>Entwürfe, Warteschlange und Veröffentlichung an einem Ort. Kein Hin und Her mehr zwischen Tabellen, Notizen und Erinnerungen.</p></div></article><article class="cd"><div class="art a-api"><div class="cn">
+  <div class="nd"><img src="deinpush-logo.svg" alt="" class="lg"></div>
+  <div class="ln"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
+  <div class="nd"><img src="instagram-a.svg" alt=""></div>
+ </div>
+ <div class="uiw w2 oauth"><b>DeinPush möchte verbinden</b><div class="perm"><span>✓ Beiträge lesen</span><span>✓ Statistiken lesen</span><span class="no">✕ Passwort</span></div><div class="bt">Erlauben</div></div>
+ <span class="tag t3">Offizielle API</span></div><div class="tx2"><h3>Sichere Anbindung</h3><p>Deine Konten werden über offiziell freigegebene Schnittstellen der Plattformen verbunden.</p></div></article><article class="cd"><div class="art a-ki"><div class="uiw w1">
+  <div class="prm"><span class="spk">✦</span><span>Schreib eine Caption zu meinem Workout-Reel</span></div>
+  <div class="gen"><div class="thumb"><img src="people/mia.webp" alt=""><span class="pl">▶</span></div><div class="txl"><i style="width:94%"></i><i style="width:80%"></i><i style="width:58%"></i><div class="chp"><span>#fitness</span><span>#morgen</span></div></div></div>
+ </div><span class="tag t4">✦ KI-Remix</span></div><div class="tx2"><h3>Content per KI</h3><p>Viral-Bibliothek, Diashows und fertige Entwürfe: Du postest öfter und hast trotzdem weniger Arbeit.</p></div></article><article class="cd"><div class="art a-ausw"><div class="uiw w1">
+  <div class="hd"><b>Reichweite</b><div class="seg"><span>7T</span><span class="on">30T</span><span>90T</span></div></div>
+  <div class="kp"><div><small>Aufrufe</small><b>18.920</b></div><div><small>Follower</small><b>+2.480</b></div></div>
+  <svg class="ch" viewBox="0 0 220 70" preserveAspectRatio="none"><path class="ar" d="M0 62 C30 58 40 50 70 48 S120 30 150 26 S200 8 220 4 L220 70 L0 70Z"/><path class="lnn" d="M0 62 C30 58 40 50 70 48 S120 30 150 26 S200 8 220 4"/><circle class="pt" cx="220" cy="4" r="4"/></svg>
+ </div><span class="tag t5">↑ 24 %</span></div><div class="tx2"><h3>Klare Auswertungen</h3><p>Erkenne, was funktioniert und wo du ansetzen solltest, mit Kennzahlen, die wirklich etwas aussagen.</p></div></article><article class="cd"><div class="art a-zeit"><div class="stk">
+  <div class="tool x1"><span>📊</span>Tabelle</div><div class="tool x2"><span>📝</span>Notizen</div><div class="tool x3"><span>👩‍💻</span>Freelancer</div><div class="tool x4"><span>⏰</span>Erinnerungen</div>
+  <div class="arr">→</div>
+  <div class="one"><img src="deinpush-logo.svg" alt="" class="lg"><b>Alles in DeinPush</b></div>
+ </div><span class="tag t6">8 Std. / Woche gespart</span></div><div class="tx2"><h3>Spart Zeit und Geld</h3><p>Eine Plattform statt vieler Tools und Freelancer. Oft günstiger als eine Teilzeitkraft für Social Media.</p></div></article></div></div></div></section><section class="var" id="s3"><div class="wrap"><div class="lab"><b>C</b>Stil C · Dunkles Bento <span>· inspiriert von Clerk (dunkle Sektion): Navy-Karten, leuchtende UI-Elemente, feines Licht, sehr hochwertig</span></div><div class="sty s3"><div class="grid"><article class="cd"><div class="art a-konk"><div class="uiw w1">
+  <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span>#fitness · Konkurrenz</span><kbd>⌘K</kbd></div>
+  <div class="li top"><img src="people/lena.webp" alt=""><div><b>@fitlab.berlin</b><i style="width:92%"></i></div><em>Top</em></div>
+  <div class="li"><img src="people/jonas.webp" alt=""><div><b>@studio.mira</b><i style="width:64%"></i></div><span>8,2k</span></div>
+  <div class="li"><img src="people/anna.webp" alt=""><div><b>@brandhaus</b><i style="width:41%"></i></div><span>5,1k</span></div>
+ </div><span class="tag t1">+38 % Engagement</span></div><div class="tx2"><h3>Konkurrenz im Blick</h3><p>Finde heraus, welche Beiträge in deiner Nische funktionieren, und übertrage erfolgreiche Muster per KI auf deine eigenen Inhalte.</p></div></article><article class="cd"><div class="art a-plan"><div class="uiw w1">
+  <div class="hd"><b>Dezember</b><span>Woche 51</span></div>
+  <div class="wk"><div class="d"><small>Mo</small><i class="p ig"></i></div><div class="d"><small>Di</small></div><div class="d"><small>Mi</small><i class="p tt"></i></div><div class="d"><small>Do</small><i class="p ig"></i><i class="p yt"></i></div><div class="d"><small>Fr</small></div><div class="d"><small>Sa</small><i class="p tt"></i></div><div class="d"><small>So</small></div></div>
+  <div class="slot"><span class="dot"></span><b>Reel: Morgenroutine</b><span class="tme">Do · 18:00</span></div>
+ </div><span class="tag t2">✓ 5 Posts geplant</span></div><div class="tx2"><h3>Planung ohne Chaos</h3><p>Entwürfe, Warteschlange und Veröffentlichung an einem Ort. Kein Hin und Her mehr zwischen Tabellen, Notizen und Erinnerungen.</p></div></article><article class="cd"><div class="art a-api"><div class="cn">
+  <div class="nd"><img src="deinpush-logo.svg" alt="" class="lg"></div>
+  <div class="ln"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
+  <div class="nd"><img src="instagram-a.svg" alt=""></div>
+ </div>
+ <div class="uiw w2 oauth"><b>DeinPush möchte verbinden</b><div class="perm"><span>✓ Beiträge lesen</span><span>✓ Statistiken lesen</span><span class="no">✕ Passwort</span></div><div class="bt">Erlauben</div></div>
+ <span class="tag t3">Offizielle API</span></div><div class="tx2"><h3>Sichere Anbindung</h3><p>Deine Konten werden über offiziell freigegebene Schnittstellen der Plattformen verbunden.</p></div></article><article class="cd"><div class="art a-ki"><div class="uiw w1">
+  <div class="prm"><span class="spk">✦</span><span>Schreib eine Caption zu meinem Workout-Reel</span></div>
+  <div class="gen"><div class="thumb"><img src="people/mia.webp" alt=""><span class="pl">▶</span></div><div class="txl"><i style="width:94%"></i><i style="width:80%"></i><i style="width:58%"></i><div class="chp"><span>#fitness</span><span>#morgen</span></div></div></div>
+ </div><span class="tag t4">✦ KI-Remix</span></div><div class="tx2"><h3>Content per KI</h3><p>Viral-Bibliothek, Diashows und fertige Entwürfe: Du postest öfter und hast trotzdem weniger Arbeit.</p></div></article><article class="cd"><div class="art a-ausw"><div class="uiw w1">
+  <div class="hd"><b>Reichweite</b><div class="seg"><span>7T</span><span class="on">30T</span><span>90T</span></div></div>
+  <div class="kp"><div><small>Aufrufe</small><b>18.920</b></div><div><small>Follower</small><b>+2.480</b></div></div>
+  <svg class="ch" viewBox="0 0 220 70" preserveAspectRatio="none"><path class="ar" d="M0 62 C30 58 40 50 70 48 S120 30 150 26 S200 8 220 4 L220 70 L0 70Z"/><path class="lnn" d="M0 62 C30 58 40 50 70 48 S120 30 150 26 S200 8 220 4"/><circle class="pt" cx="220" cy="4" r="4"/></svg>
+ </div><span class="tag t5">↑ 24 %</span></div><div class="tx2"><h3>Klare Auswertungen</h3><p>Erkenne, was funktioniert und wo du ansetzen solltest, mit Kennzahlen, die wirklich etwas aussagen.</p></div></article><article class="cd"><div class="art a-zeit"><div class="stk">
+  <div class="tool x1"><span>📊</span>Tabelle</div><div class="tool x2"><span>📝</span>Notizen</div><div class="tool x3"><span>👩‍💻</span>Freelancer</div><div class="tool x4"><span>⏰</span>Erinnerungen</div>
+  <div class="arr">→</div>
+  <div class="one"><img src="deinpush-logo.svg" alt="" class="lg"><b>Alles in DeinPush</b></div>
+ </div><span class="tag t6">8 Std. / Woche gespart</span></div><div class="tx2"><h3>Spart Zeit und Geld</h3><p>Eine Plattform statt vieler Tools und Freelancer. Oft günstiger als eine Teilzeitkraft für Social Media.</p></div></article></div></div></div></section><section class="var" id="s4"><div class="wrap"><div class="lab"><b>D</b>Stil D · Blueprint mit Rasterlinien <span>· inspiriert von ReadMe: durchgehende Linien-Raster, Rauten an den Kreuzungen, Mono-Labels, nummerierte Karten</span></div><div class="sty s4"><div class="grid"><article class="cd"><div class="art a-konk"><div class="uiw w1">
+  <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span>#fitness · Konkurrenz</span><kbd>⌘K</kbd></div>
+  <div class="li top"><img src="people/lena.webp" alt=""><div><b>@fitlab.berlin</b><i style="width:92%"></i></div><em>Top</em></div>
+  <div class="li"><img src="people/jonas.webp" alt=""><div><b>@studio.mira</b><i style="width:64%"></i></div><span>8,2k</span></div>
+  <div class="li"><img src="people/anna.webp" alt=""><div><b>@brandhaus</b><i style="width:41%"></i></div><span>5,1k</span></div>
+ </div><span class="tag t1">+38 % Engagement</span><span class=mono>01 · KONKURRENZ</span></div><div class="tx2"><h3>Konkurrenz im Blick</h3><p>Finde heraus, welche Beiträge in deiner Nische funktionieren, und übertrage erfolgreiche Muster per KI auf deine eigenen Inhalte.</p></div></article><article class="cd"><div class="art a-plan"><div class="uiw w1">
+  <div class="hd"><b>Dezember</b><span>Woche 51</span></div>
+  <div class="wk"><div class="d"><small>Mo</small><i class="p ig"></i></div><div class="d"><small>Di</small></div><div class="d"><small>Mi</small><i class="p tt"></i></div><div class="d"><small>Do</small><i class="p ig"></i><i class="p yt"></i></div><div class="d"><small>Fr</small></div><div class="d"><small>Sa</small><i class="p tt"></i></div><div class="d"><small>So</small></div></div>
+  <div class="slot"><span class="dot"></span><b>Reel: Morgenroutine</b><span class="tme">Do · 18:00</span></div>
+ </div><span class="tag t2">✓ 5 Posts geplant</span><span class=mono>02 · PLANUNG</span></div><div class="tx2"><h3>Planung ohne Chaos</h3><p>Entwürfe, Warteschlange und Veröffentlichung an einem Ort. Kein Hin und Her mehr zwischen Tabellen, Notizen und Erinnerungen.</p></div></article><article class="cd"><div class="art a-api"><div class="cn">
+  <div class="nd"><img src="deinpush-logo.svg" alt="" class="lg"></div>
+  <div class="ln"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
+  <div class="nd"><img src="instagram-a.svg" alt=""></div>
+ </div>
+ <div class="uiw w2 oauth"><b>DeinPush möchte verbinden</b><div class="perm"><span>✓ Beiträge lesen</span><span>✓ Statistiken lesen</span><span class="no">✕ Passwort</span></div><div class="bt">Erlauben</div></div>
+ <span class="tag t3">Offizielle API</span><span class=mono>03 · ANBINDUNG</span></div><div class="tx2"><h3>Sichere Anbindung</h3><p>Deine Konten werden über offiziell freigegebene Schnittstellen der Plattformen verbunden.</p></div></article><article class="cd"><div class="art a-ki"><div class="uiw w1">
+  <div class="prm"><span class="spk">✦</span><span>Schreib eine Caption zu meinem Workout-Reel</span></div>
+  <div class="gen"><div class="thumb"><img src="people/mia.webp" alt=""><span class="pl">▶</span></div><div class="txl"><i style="width:94%"></i><i style="width:80%"></i><i style="width:58%"></i><div class="chp"><span>#fitness</span><span>#morgen</span></div></div></div>
+ </div><span class="tag t4">✦ KI-Remix</span><span class=mono>04 · KI-CONTENT</span></div><div class="tx2"><h3>Content per KI</h3><p>Viral-Bibliothek, Diashows und fertige Entwürfe: Du postest öfter und hast trotzdem weniger Arbeit.</p></div></article><article class="cd"><div class="art a-ausw"><div class="uiw w1">
+  <div class="hd"><b>Reichweite</b><div class="seg"><span>7T</span><span class="on">30T</span><span>90T</span></div></div>
+  <div class="kp"><div><small>Aufrufe</small><b>18.920</b></div><div><small>Follower</small><b>+2.480</b></div></div>
+  <svg class="ch" viewBox="0 0 220 70" preserveAspectRatio="none"><path class="ar" d="M0 62 C30 58 40 50 70 48 S120 30 150 26 S200 8 220 4 L220 70 L0 70Z"/><path class="lnn" d="M0 62 C30 58 40 50 70 48 S120 30 150 26 S200 8 220 4"/><circle class="pt" cx="220" cy="4" r="4"/></svg>
+ </div><span class="tag t5">↑ 24 %</span><span class=mono>05 · AUSWERTUNG</span></div><div class="tx2"><h3>Klare Auswertungen</h3><p>Erkenne, was funktioniert und wo du ansetzen solltest, mit Kennzahlen, die wirklich etwas aussagen.</p></div></article><article class="cd"><div class="art a-zeit"><div class="stk">
+  <div class="tool x1"><span>📊</span>Tabelle</div><div class="tool x2"><span>📝</span>Notizen</div><div class="tool x3"><span>👩‍💻</span>Freelancer</div><div class="tool x4"><span>⏰</span>Erinnerungen</div>
+  <div class="arr">→</div>
+  <div class="one"><img src="deinpush-logo.svg" alt="" class="lg"><b>Alles in DeinPush</b></div>
+ </div><span class="tag t6">8 Std. / Woche gespart</span><span class=mono>06 · ZEIT & GELD</span></div><div class="tx2"><h3>Spart Zeit und Geld</h3><p>Eine Plattform statt vieler Tools und Freelancer. Oft günstiger als eine Teilzeitkraft für Social Media.</p></div></article></div></div></div></section><section class="var" id="s5"><div class="wrap"><div class="lab"><b>E</b>Stil E · Aktuell, aber aufgeräumt <span>· euer jetziger Stil (hellblaue Fläche), nur mit echten UI-Ausschnitten statt Clipart-Icons</span></div><div class="sty s5"><div class="grid"><article class="cd"><div class="art a-konk"><div class="uiw w1">
+  <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span>#fitness · Konkurrenz</span><kbd>⌘K</kbd></div>
+  <div class="li top"><img src="people/lena.webp" alt=""><div><b>@fitlab.berlin</b><i style="width:92%"></i></div><em>Top</em></div>
+  <div class="li"><img src="people/jonas.webp" alt=""><div><b>@studio.mira</b><i style="width:64%"></i></div><span>8,2k</span></div>
+  <div class="li"><img src="people/anna.webp" alt=""><div><b>@brandhaus</b><i style="width:41%"></i></div><span>5,1k</span></div>
+ </div><span class="tag t1">+38 % Engagement</span></div><div class="tx2"><h3>Konkurrenz im Blick</h3><p>Finde heraus, welche Beiträge in deiner Nische funktionieren, und übertrage erfolgreiche Muster per KI auf deine eigenen Inhalte.</p></div></article><article class="cd"><div class="art a-plan"><div class="uiw w1">
+  <div class="hd"><b>Dezember</b><span>Woche 51</span></div>
+  <div class="wk"><div class="d"><small>Mo</small><i class="p ig"></i></div><div class="d"><small>Di</small></div><div class="d"><small>Mi</small><i class="p tt"></i></div><div class="d"><small>Do</small><i class="p ig"></i><i class="p yt"></i></div><div class="d"><small>Fr</small></div><div class="d"><small>Sa</small><i class="p tt"></i></div><div class="d"><small>So</small></div></div>
+  <div class="slot"><span class="dot"></span><b>Reel: Morgenroutine</b><span class="tme">Do · 18:00</span></div>
+ </div><span class="tag t2">✓ 5 Posts geplant</span></div><div class="tx2"><h3>Planung ohne Chaos</h3><p>Entwürfe, Warteschlange und Veröffentlichung an einem Ort. Kein Hin und Her mehr zwischen Tabellen, Notizen und Erinnerungen.</p></div></article><article class="cd"><div class="art a-api"><div class="cn">
+  <div class="nd"><img src="deinpush-logo.svg" alt="" class="lg"></div>
+  <div class="ln"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
+  <div class="nd"><img src="instagram-a.svg" alt=""></div>
+ </div>
+ <div class="uiw w2 oauth"><b>DeinPush möchte verbinden</b><div class="perm"><span>✓ Beiträge lesen</span><span>✓ Statistiken lesen</span><span class="no">✕ Passwort</span></div><div class="bt">Erlauben</div></div>
+ <span class="tag t3">Offizielle API</span></div><div class="tx2"><h3>Sichere Anbindung</h3><p>Deine Konten werden über offiziell freigegebene Schnittstellen der Plattformen verbunden.</p></div></article><article class="cd"><div class="art a-ki"><div class="uiw w1">
+  <div class="prm"><span class="spk">✦</span><span>Schreib eine Caption zu meinem Workout-Reel</span></div>
+  <div class="gen"><div class="thumb"><img src="people/mia.webp" alt=""><span class="pl">▶</span></div><div class="txl"><i style="width:94%"></i><i style="width:80%"></i><i style="width:58%"></i><div class="chp"><span>#fitness</span><span>#morgen</span></div></div></div>
+ </div><span class="tag t4">✦ KI-Remix</span></div><div class="tx2"><h3>Content per KI</h3><p>Viral-Bibliothek, Diashows und fertige Entwürfe: Du postest öfter und hast trotzdem weniger Arbeit.</p></div></article><article class="cd"><div class="art a-ausw"><div class="uiw w1">
+  <div class="hd"><b>Reichweite</b><div class="seg"><span>7T</span><span class="on">30T</span><span>90T</span></div></div>
+  <div class="kp"><div><small>Aufrufe</small><b>18.920</b></div><div><small>Follower</small><b>+2.480</b></div></div>
+  <svg class="ch" viewBox="0 0 220 70" preserveAspectRatio="none"><path class="ar" d="M0 62 C30 58 40 50 70 48 S120 30 150 26 S200 8 220 4 L220 70 L0 70Z"/><path class="lnn" d="M0 62 C30 58 40 50 70 48 S120 30 150 26 S200 8 220 4"/><circle class="pt" cx="220" cy="4" r="4"/></svg>
+ </div><span class="tag t5">↑ 24 %</span></div><div class="tx2"><h3>Klare Auswertungen</h3><p>Erkenne, was funktioniert und wo du ansetzen solltest, mit Kennzahlen, die wirklich etwas aussagen.</p></div></article><article class="cd"><div class="art a-zeit"><div class="stk">
+  <div class="tool x1"><span>📊</span>Tabelle</div><div class="tool x2"><span>📝</span>Notizen</div><div class="tool x3"><span>👩‍💻</span>Freelancer</div><div class="tool x4"><span>⏰</span>Erinnerungen</div>
+  <div class="arr">→</div>
+  <div class="one"><img src="deinpush-logo.svg" alt="" class="lg"><b>Alles in DeinPush</b></div>
+ </div><span class="tag t6">8 Std. / Woche gespart</span></div><div class="tx2"><h3>Spart Zeit und Geld</h3><p>Eine Plattform statt vieler Tools und Freelancer. Oft günstiger als eine Teilzeitkraft für Social Media.</p></div></article></div></div></div></section>
+</body></html>
