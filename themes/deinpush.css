@@ -104,3 +104,8 @@
 .lvs{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;background:#fff;border:1px solid var(--line);font:800 16px/1 var(--font);color:var(--brand-navy)}
 .lvs i{position:relative;width:10px;height:10px;border-radius:50%;background:#18A957}.lvs i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #18A957;animation:lvp 1.6s infinite}
 @keyframes lvp{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(1.6)}}
+/* CTA: Funktionen schmaler, Button so breit wie die Zeile */
+.cf-act{display:inline-flex;flex-direction:column;align-items:stretch}
+.cf-act .cf-btn{width:auto;max-width:none}
+.cf-ck.plain li{padding:0 12px}
+.cf p{margin-top:16px}.cf-act{margin-top:28px}.cf-act .cf-btn{margin-top:0}.cf-ck.plain{margin-top:16px}
