@@ -357,3 +357,8 @@ header .bar{max-width:1320px}
 .wallgrid .rv .ft span.ver{display:inline-flex;align-items:center;gap:5px;margin:0;font:500 13px/1 var(--font);color:var(--brand-text);white-space:nowrap;flex:none}
 @media(max-width:400px){.wallgrid .rv .ft span.ver{font-size:12px;gap:4px}}
 @media(max-width:640px){.wallgrid .rv .ft{flex-wrap:wrap}.wallgrid .rv .ft span.ver{width:100%;margin-top:4px;padding-top:12px;border-top:1px solid #EEF0F4;font-size:13px}}
+/* FAQ: weniger Abstand zwischen Frage und Antwort, wenn geöffnet */
+.faq .qa button{transition:padding .3s,min-height .3s}
+.faq .qa.open button{min-height:0;padding:24px 24px 8px}
+.faq .qa .a p{padding-bottom:22px}
+@media(max-width:900px){.faq .qa.open button{padding:22px 24px 6px}}
