@@ -8,7 +8,7 @@
   const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; return el; };
 
   set('#stars5', star.repeat(5));
-  set('#heroAv', D.avatars.map((f) => `<img src="${pic(f)}" alt="" loading="lazy">`).join('') + `<span class="du">${D.words.you || 'DU?'}</span>`);
+  set('#heroAv', D.avatars.map((f) => `<img src="${pic(f)}" alt="" loading="lazy">`).join('') + (D.words.you === '' ? '' : `<span class="du">${D.words.you || 'DU?'}</span>`));
 
   /* wechselndes Wort im Hero */
   const rot = $('#rot');

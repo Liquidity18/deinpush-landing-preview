@@ -37,7 +37,7 @@ export default {
   hero: { ...base.hero, h1a: 'Dein KI-Arbeitsplatz für', h1b: 'Content, Planung und Analyse', checks: FEATURES,
     tilesSub: '👉 Wähle dein Netzwerk, verbinde dein Profil und die KI analysiert deine Nische.', tileCta: 'Verbinden' },
   rating: { ...base.rating, score: '', label: '', people: 'Für Creator, Coaches und kleine Marken' },
-  text: { ...base.text,
+  text: { ...base.text, words: { ...(base.text.words || {}), you: '' },
     lines: [
       `${N} durchleuchtet deine Nische|scan|und zeigt dir, welche Beiträge bei der Konkurrenz gerade gut ankommen.`,
       'Unsere KI erkennt, was deine Zielgruppe interessiert,|spark|und hilft dir, genau dazu passende Inhalte zu erstellen.',
