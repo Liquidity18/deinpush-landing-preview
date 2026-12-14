@@ -148,3 +148,7 @@
 .ldot{width:8px;height:8px}
 /* Hero: alter Hintergrund (Linienbild) zum Testen */
 .hero .bgi{background:#F9FAFB url(../hero-bg.webp) top center/max(1920px,100%) auto no-repeat}.hero .fade{display:block}
+/* Schritte: Bildrahmen weiß außen, hellblau innen */
+#fl-ablauf .mock{padding:12px;border-radius:32px;background:#fff;border:1px solid #E6E9F1;box-shadow:0 24px 50px -36px rgba(0,16,75,.25)}
+#fl-ablauf .mock .art{border-radius:22px;background:#E9F2FE}
+@media(max-width:900px){#fl-ablauf .mock{padding:8px;border-radius:24px}#fl-ablauf .mock .art{border-radius:18px}}
