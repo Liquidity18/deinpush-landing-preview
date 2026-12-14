@@ -513,3 +513,4 @@ header .bar{max-width:1320px}
 .cf .an.r{justify-content:flex-end}.cf .an.l{justify-content:flex-start}
 .cf .cf-an{overflow:visible}.cf .an{padding:6px 0}
 @media(max-width:1239px){.cf .cf-an{display:none}}
+.cf .mil.m3 .mi svg{width:15px;height:15px}
