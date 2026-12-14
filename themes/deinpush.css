@@ -187,3 +187,15 @@
 #fl-ablauf .step .ui .row:nth-child(n+4){display:none}
 #fl-ablauf #interRows .row:nth-child(n+3){display:none}
 #fl-ablauf .mock .art{min-height:384px}@media(max-width:900px){#fl-ablauf .mock .art{min-height:0}}
+/* Abstände: oben in der Sektion 40px bis zum Inhalt, unten 168px bis zum Beginn der nächsten Sektion (Hintergrund) */
+@media(min-width:768px){
+.hero .in{padding-bottom:168px}
+#fl-was,#fl-ablauf,#fl-warum,#fl-stimmen,#fl-fragen{padding-top:40px;padding-bottom:168px}
+#fl-fragen{padding-bottom:187px}
+.final2{padding-top:40px;padding-bottom:120px}
+}
+@media(max-width:767px){
+.hero .in{padding-bottom:96px}
+#fl-was,#fl-ablauf,#fl-warum,#fl-stimmen,#fl-fragen{padding-top:24px;padding-bottom:96px}
+.final2{padding-top:24px;padding-bottom:72px}
+}
