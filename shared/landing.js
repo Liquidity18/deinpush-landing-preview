@@ -85,6 +85,16 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
+  /* Footer-Auswahl (nur Vorschau): ?footer=f1 oder Schalter unten rechts */
+  const sw = $('#ftsw');
+  if (sw) {
+    const show = (k) => { document.querySelectorAll('[data-ft]').forEach((f) => (f.style.display = f.dataset.ft === k ? '' : 'none'));
+      sw.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.f === k)); try { localStorage.setItem('dpFooter', k); } catch (e) {} };
+    let k = new URLSearchParams(location.search).get('footer'); try { k = k || localStorage.getItem('dpFooter'); } catch (e) {}
+    show(k === 'f1' ? 'f1' : 'f6');
+    sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.f); });
+  }
+
   /* Countdown in der Aktionsleiste */
   if (D.countdownEnd) { const end = new Date(D.countdownEnd).getTime(), el = $('#xcd');
     if (el) { const up = () => { const t = Math.max(0, end - Date.now()) / 1000;

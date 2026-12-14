@@ -28,6 +28,27 @@ const ic = {
 const secIcon = [ic.shield, ic.shield, ic.card, ic.lock16];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+
+const ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function fcols(b, u, names) {
+  const F = b.footer.cols;
+  return names.map((n) => `<div class="fc"><h4>${n}</h4>${F[n].map((x) => Array.isArray(x) ? `<a href="#"><img src="${u(x[0])}" alt="">${x[1]}</a>` : `<a href="#">${x}</a>`).join('')}</div>`).join('');
+}
+function soc(b, u) {
+  return `<div class="soc">${b.footer.social.map(([f, n]) => `<a href="#" aria-label="${n}"><img src="${u(f)}" alt=""></a>`).join('')}</div>`;
+}
+function footerF1(b, u) {
+  const f = b.footer;
+  return `<footer class="f1" data-ft="f1"><div class="ctab"><div><b>${f.ctaTitle}</b><span>${f.ctaSub}</span></div><a class="btn white" href="#start">${f.btn1} ${ARR}</a></div>
+<div class="main"><div class="brand"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"><p>${f.tagline}</p>${soc(b, u)}</div>${fcols(b, u, Object.keys(f.cols))}</div>
+<div class="bot"><span>${f.copy}</span><img class="pay" src="${f.payImg}" alt="${f.payAlt}"></div><p class="legal">${f.legal}</p></footer>`;
+}
+function footerF6(b, u) {
+  const f = b.footer;
+  return `<footer class="f6" data-ft="f6"><div class="main"><div class="l"><h3>${f.f6Title}</h3><p>${f.f6Text}</p><div class="btns"><a class="btn" href="#start">${f.btn1}</a><a class="btn ghost" href="#fl-stimmen">${f.btn2}</a></div><span class="ts"><img class="s" src="${u('stars-5.svg')}" alt="">${b.rating.score} · ${b.rating.label.replace(/^aus /, '')}</span></div><div class="r">${fcols(b, u, Object.keys(f.cols))}</div></div>
+<div class="bot"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"><span>${f.copy}</span>${soc(b, u)}</div><p class="legal">${f.legal}</p></footer>`;
+}
+
 export function render(b) {
   const R = b.root;
   const u = (x) => (/^https?:/.test(x) ? x : R + x); // '' oder '../'
@@ -216,24 +237,11 @@ ${b.nav.map(([t, h]) => `   <a href="${h}">${t}</a>`).join('\n')}
 </header>
 ${b.sections.map((k) => sections[k]()).join('\n')}
 
-<footer id="fl-fuss">
- <div class="wrap">
-  <div class="top">
-   <div>
-    <img class="flogo" src="${u(b.logo.footer || b.logo.src)}" alt="${b.name}" width="${b.logo.w}" height="${b.logo.h}">
-    <h3>${b.footer.h3}</h3>
-    <div class="btns"><a class="btn" href="#start">${b.footer.btn1}</a><a class="btn ghost" href="#fl-stimmen">${b.footer.btn2}</a></div>
-   </div>
-   <div><h4>${b.footer.platformsH}</h4><div class="lst" id="footPl"></div></div>
-   <div><h4>${b.footer.securityH}</h4><div class="lst">
-${b.footer.security.map((s, k) => `    <span>${secIcon[k] || ic.shield}${s}</span>`).join('\n')}
-    <span style="margin-top:6px">${b.footer.locale}</span>
-   </div></div>
-  </div>
-  <div class="legal">${b.footer.legal}</div>
-  <div class="bot"><span>${b.footer.copy}</span><nav>${b.footer.links.map((l) => `<a href="#">${l}</a>`).join('')}</nav></div>
- </div>
-</footer>
+<div class="ftv" id="fl-fuss"><div class="wrap">
+${footerF6(b, u)}
+${footerF1(b, u)}
+</div></div>
+<div class="ftsw" id="ftsw" aria-label="Footer-Variante wählen"><span>Footer</span><button type="button" data-f="f6" class="on">F6</button><button type="button" data-f="f1">F1</button></div>
 
 <script>
 const D=${JSON.stringify(data)};
