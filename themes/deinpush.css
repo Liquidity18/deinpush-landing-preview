@@ -154,3 +154,15 @@
 @media(max-width:900px){#fl-ablauf .mock{padding:8px;border-radius:24px}#fl-ablauf .mock .art{border-radius:18px}}
 #fl-ablauf .mock{border-radius:20px;box-shadow:none}#fl-ablauf .mock .art{border-radius:12px}
 @media(max-width:900px){#fl-ablauf .mock{border-radius:16px}#fl-ablauf .mock .art{border-radius:10px}}
+/* Einheitlicher Abstand zwischen Sektionen: 168px (84 oben + 84 unten), mobil 112px */
+@media(min-width:768px){
+.hero .in{padding-bottom:84px}
+#fl-was,#fl-ablauf,#fl-warum,#fl-stimmen,#fl-fragen{padding-top:84px;padding-bottom:84px}
+.final2{padding-top:84px;padding-bottom:84px}
+}
+@media(max-width:767px){
+.hero .in{padding-bottom:56px}
+#fl-was,#fl-ablauf,#fl-warum,#fl-stimmen,#fl-fragen{padding-top:56px;padding-bottom:56px}
+.final2{padding-top:56px;padding-bottom:56px}
+}
+@media(min-width:768px){#fl-fragen{padding-bottom:103px}}
