@@ -84,3 +84,4 @@
 /* Drei Karten: K2 – zentriert mit rundem Icon */
 .tcc{text-align:center}
 .tci{width:64px;height:64px;margin:0 auto;border-radius:50%;box-shadow:0 0 0 8px #F3F8FF}.tci svg{width:28px;height:28px}
+#fl-stimmen .rv p{flex:none}#fl-stimmen .rv .ft{margin-top:18px;padding-top:0;border-top:0}
