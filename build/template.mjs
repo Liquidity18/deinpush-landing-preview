@@ -195,13 +195,21 @@ ${S.map((s, k) => `   <div class="step reveal">
 <!-- STIMMEN -->
 <section class="sec wall" id="fl-stimmen">
  <div class="wrap center">
-  <span class="pill"><img src="${R}star-pill.svg" width="16" height="16" alt="">${b.reviews.pill}</span>
+  <span class="pill">${b.reviews.noStarIcon ? '' : `<img src="${R}star-pill.svg" width="16" height="16" alt="">`}${b.reviews.pill}</span>
   <h2>${b.reviews.h2}</h2>
   ${b.reviews.lead ? `<p class="lead">${b.reviews.lead}</p>` : ''}
   <div class="wallgrid" id="wall"></div>
   ${b.reviews.sum ? `<div class="wallsum">${b.reviews.sum}</div>` : ''}
   ${b.reviews.source ? `<div class="tsl"><img src="${R}trustshop-icon.svg" width="22" height="22" alt="">${b.reviews.source}</div>` : ''}
   ${b.reviews.disc ? `<div class="disc">${b.reviews.disc}</div>` : ''}
+ </div>
+</section>`,
+    textCards: () => `
+<!-- TEXT als 3 Karten -->
+<section class="sec tcards" id="fl-was">
+ <div class="wrap">
+  <div class="tch"><span class="pill">${b.textCards.pill}</span><h2>${b.textCards.h2}</h2></div>
+  <div class="tcg">${b.textCards.cards.map(([icn, h, p]) => `<div class="tcc"><span class="tci">${icn}</span><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
  </div>
 </section>`,
     faq: () => b.faq.layout === 'side' ? `
@@ -252,6 +260,7 @@ ${S.map((s, k) => `   <div class="step reveal">
     wall: b.reviews.items,
     faq: b.faq.items,
     faqClosed: !!b.faq.closed,
+    revTags: b.reviews.tags || null,
     faqSplit: !!b.faq.even,
     reviewSource: null, // "Verifiziert von …" pro Karte aus
     starColor: b.rating.starColor || null,
