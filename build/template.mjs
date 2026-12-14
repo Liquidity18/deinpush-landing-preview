@@ -32,7 +32,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 function fcols(b, u, names) {
   const F = b.footer.cols;
-  return names.map((n) => `<div class="fc"><h4>${n}</h4>${F[n].map((x) => Array.isArray(x) ? `<a href="#"><img src="${u(x[0])}" alt="">${x[1]}</a>` : `<a href="#">${x}</a>`).join('')}</div>`).join('');
+  return names.map((n) => `<div class="fc"><h4>${n}</h4>${F[n].map((x) => Array.isArray(x) ? `<a href="#"><img src="${u(x[0])}" alt="">${x[1]}</a>` : (x && x.href) ? `<a href="${x.href}"${/^https?:/.test(x.href) ? ' target="_blank" rel="noopener"' : ''}>${x.t}</a>` : `<a href="#">${x}</a>`).join('')}</div>`).join('');
 }
 function soc(b, u) {
   if (!b.footer.social?.length) return '';

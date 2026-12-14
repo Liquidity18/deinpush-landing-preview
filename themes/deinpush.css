@@ -277,3 +277,4 @@
 /* Darum: Titel + Text zentriert */
 #fl-warum .card .tx2{text-align:center}#fl-warum .card .tx2 h3{justify-content:center}
 #fl-warum .card .tx2{gap:4px}#fl-warum .card .tx2 p{margin-top:2px}
+@media(min-width:1001px){.ftv .f1 .main{grid-template-columns:1.5fr repeat(3,1fr)}}

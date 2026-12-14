@@ -66,10 +66,9 @@ export default {
   footer: { ...base.footer, liveLegal: '', payImg: '', only: 'f1', ctaTitle: '', social: [], trust: ['DSGVO-konform', 'SOC 2 Typ II', 'Zahlungen nach PCI DSS', '256-Bit-Verschlüsselung'], locale2: [['lang', '🇩🇪 Deutsch'], ['cur', '€ EUR']], localeInBrand: true, legalOutside: true,
     tagline: `${N} ist dein KI-Arbeitsplatz für Social Media: Konkurrenzanalyse, KI-Content, Planung und Auswertung an einem Ort.`,
     cols: {
-      Produkt: ['Konkurrenzanalyse', 'KI-Content', 'Planung', 'Auswertungen'],
-      Ressourcen: ['So funktioniert’s', 'FAQ', 'Blog', 'Hilfe-Center'],
-      Unternehmen: ['Über uns', 'Kontakt', 'Preise'],
-      Rechtliches: ['Impressum', 'Datenschutz', 'AGB', 'Widerrufsbelehrung', 'Cookie-Einstellungen', 'Verträge hier kündigen'],
+      Produkt: [{ t: 'Funktionen', href: '#fl-warum' }, { t: 'So funktioniert’s', href: '#fl-ablauf' }, { t: 'Erfahrungen', href: '#fl-stimmen' }],
+      Hilfe: [{ t: 'FAQ', href: '#fl-fragen' }, { t: 'Kontakt', href: 'https://dein-push.de/kontakt' }],
+      Rechtliches: [{ t: 'Impressum', href: 'https://dein-push.de/impressum' }, { t: 'Datenschutz', href: 'https://dein-push.de/datenschutzerklarung' }, { t: 'AGB', href: 'https://dein-push.de/agb' }, { t: 'Widerrufsbelehrung', href: 'https://dein-push.de/widerrufsbelehrung' }, { t: 'Vertrag widerrufen', href: 'https://dein-push.de/vertrag-widerrufen' }],
     },
     legal: `${N} ist eine Software für Social-Media-Analyse, KI-gestützte Content-Erstellung und Beitragsplanung. Meta, Google, Facebook, Instagram, TikTok, YouTube, Twitch und deren Tochterunternehmen sind weder mit ${N} verbunden noch unterstützen oder sponsern sie ${N}. Alle Logos, Marken und Markennamen gehören ihren jeweiligen Inhabern.` },
   rawS1: readFileSync(new URL('./dp-steps-s1.html', import.meta.url), 'utf8'),
