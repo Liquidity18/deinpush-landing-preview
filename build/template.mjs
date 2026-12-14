@@ -142,11 +142,11 @@ export function render(b) {
 ${b.platforms.tabs.map((p) => `   <a class="ptile" data-p="${b.platforms.files[p]}" href="#fl-ablauf"><img src="${b.tileIcons?.[b.platforms.files[p]] || `https://dein-push.de/img/adhero/tab-${b.platforms.files[p]}.svg`}" alt="" width="52" height="52"><b>${p}</b><span>${b.hero.tileCta} ${ic.arrow}</span></a>`).join('\n')}
   </div>
   <div class="checks">${b.hero.checks.map((c) => `<span>${ic.check}${c}</span>`).join('')}</div>
-  <div class="ptrust">
+  ${b.hero.trustHtml ? `<div class="ptrust2">${b.hero.trustHtml}</div>` : `  <div class="ptrust">
    ${b.rating.score ? `<span class="rating"><b style="font-weight:900">${b.rating.score}</b><span class="stars" id="stars5"></span><span style="color:var(--muted)">${b.rating.label}</span></span>
    <span class="vsep"></span>` : ''}
    <span class="avs"><span class="avrow" id="heroAv"></span><span>${b.rating.people}</span></span>
-  </div>
+  </div>`}
  </div>
 </section>`,
     logos: () => `

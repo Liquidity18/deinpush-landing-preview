@@ -85,3 +85,15 @@
 .tcc{text-align:center}
 .tci{width:64px;height:64px;margin:0 auto;border-radius:50%;box-shadow:0 0 0 8px #F3F8FF}.tci svg{width:28px;height:28px}
 #fl-stimmen .rv p{flex:none}#fl-stimmen .rv .ft{margin-top:18px;padding-top:0;border-top:0}
+/* Hero: Funktionen als Rahmen-Chips, Vertrauenszeile mit Trennern */
+.hero-tiles .checks{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.hero-tiles .checks span{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);font:700 15px/1 var(--font);color:var(--brand-navy)}
+.ptrust2{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 24px;margin-top:22px}
+.tdv{width:1px;height:34px;background:#D9DEEA}
+.tav{display:flex;padding-left:12px}.tav img{width:48px;height:48px;margin-left:-12px;border-radius:50%;border:3px solid #fff;object-fit:cover;box-shadow:0 4px 12px rgba(0,16,75,.12)}
+.tav.s{padding-left:9px}.tav.s img{width:36px;height:36px;margin-left:-9px;border-width:2px}
+.tl1{display:flex;align-items:center;gap:16px}.t2{display:flex;flex-direction:column;gap:4px;text-align:left}.t2 b{font:800 17px/1.2 var(--font);color:var(--brand-navy)}.t2 em{font:700 17px/1.2 var(--font);font-style:normal;color:var(--brand-blue)}
+.tst{display:inline-flex;gap:3px}.tst svg{width:22px;height:22px;fill:#F5B52E}.tsc{margin-left:-12px;font:900 19px/1 var(--font);color:var(--brand-navy)}
+.tcr{margin-left:-12px;font:700 17px/1 var(--font);color:var(--brand-navy)}
+@media(max-width:900px){.tdv{display:none}.ptrust2{flex-direction:column}.tsc,.tcr{margin-left:0}}
+.cf p{font-size:16px;line-height:24px}.cf-ck.plain li{font-size:12px}
