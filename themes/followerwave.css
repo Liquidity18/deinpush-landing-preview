@@ -149,3 +149,15 @@ header .right .dv{height:28px}
 .ftv .fc h4{color:var(--brand-navy)}
 .ftv .soc a{border-radius:50%}
 .ftsw,.ftsw button{font-weight:500}
+
+/* Feinschliff Desktop-Footer + Mobile */
+.ftv .f6 .r{gap:18px}
+.ftv .f6 .r .fc a{font-size:14px}
+.btn.sm{white-space:nowrap}
+@media(max-width:480px){
+ header .logo img{height:16px}
+ header .btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+ .xbar .t{font-size:12px;line-height:1.15;white-space:normal;max-width:96px}
+ .xbar .m{font-size:12px}
+ .xbar .cdn b{font-size:13px}
+}
