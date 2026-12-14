@@ -1,0 +1,260 @@
+// Gemeinsame Struktur für alle Marken-Landingpages (DeinPush, FollowerWave, GetMoreFame).
+// Inhalt + Design kommen aus build/brands/<marke>.mjs, das Aussehen aus themes/<marke>.css.
+// Reihenfolge/Auswahl der Sektionen pro Marke: brand.sections (für spätere A/B-Anpassungen).
+
+const ic = {
+  spark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5 2.6 7.4 8 8-5.4.6-7.4 3-8 8-.6-5-2.6-7.4-8-8 5.4-.6 7.4-3 8-8z"/></svg>',
+  arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>',
+  arrowR: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>',
+  bolt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  globe: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+  heart: '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 5 6.8 5c2 0 3.5 1.1 4.2 2.5h2C13.7 6.1 15.2 5 17.2 5c3.5 0 5.8 3.3 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>',
+  list: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 2 2 4-4M3 17l2 2 4-4M13 7h8M13 17h8"/></svg>',
+  stepCheck: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+  medal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg>',
+  chat: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/><path d="M12 15s-3-1.8-3-3.8A1.7 1.7 0 0 1 12 10a1.7 1.7 0 0 1 3 1.2c0 2-3 3.8-3 3.8z"/></svg>',
+  q: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg>',
+  mail: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  user: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  lock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  play: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>',
+  heart2: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.3-8.8-8.6C2 8.2 4.2 5 7.5 5c1.8 0 3.3 1 4.5 2.5C13.2 6 14.7 5 16.5 5 19.8 5 22 8.2 20.8 11.4 19 15.7 12 20 12 20z"/></svg>',
+  shield: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>',
+  card: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>',
+  lock16: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+};
+const secIcon = [ic.shield, ic.shield, ic.card, ic.lock16];
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export function render(b) {
+  const R = b.root;
+  const u = (x) => (/^https?:/.test(x) ? x : R + x); // '' oder '../'
+  const S = b.steps.items;
+  const sections = {
+    hero: () => `
+<!-- HERO -->
+<section class="hero" id="start">
+ <div class="bgi"></div><div class="fade"></div>${b.hero.decor || ''}
+ <div class="in">
+  <span class="pill eyebrow">${ic.spark}${b.hero.eyebrow}</span>
+  <h1>${b.hero.h1a} <span class="rot" id="rot"><span>${b.platforms.rotate[0]}</span></span><br>${b.hero.h1b}</h1>
+  ${b.hero.sub ? `<p class="hsub">${b.hero.sub}</p>` : ''}
+  <a class="btn cta" href="#plattform"><span>${b.hero.cta}</span>${ic.arrow}</a>
+  <div class="checks">${b.hero.checks.map((c) => `<span>${ic.check}${c}</span>`).join('')}</div>
+
+  <div class="pcard" id="plattform">
+   <div class="tabs" id="plats" role="tablist"></div>
+   <div class="pbody">
+    <div class="l">
+     <span class="pill">${ic.bolt}${b.plat.pill}</span>
+     <h3>${b.plat.h3}</h3>
+     <p>${b.plat.p}</p>
+     <a class="btn" id="platBtn" href="#fl-ablauf"><img id="platBtnIc" src="${R}instagram.svg" alt="" width="19" height="19" style="filter:brightness(0) invert(1)"><span id="platBtnTx"></span></a>
+    </div>
+    <div class="r">
+     <div class="live"><span class="ic">${ic.globe}</span><div><small>${b.plat.liveTag}</small><div>${b.plat.live}</div></div></div>
+     <svg class="globe" id="globe" viewBox="0 0 340 340" aria-hidden="true"></svg>
+    </div>
+   </div>
+   <div class="ptrust">
+    <span class="rating"><b style="font-weight:900">${b.rating.score}</b><span class="stars" id="stars5"></span><span style="color:var(--muted)">${b.rating.label}</span></span>
+    <span class="vsep"></span>
+    <span class="avs"><span>${b.rating.people}</span><span class="avrow" id="heroAv"></span></span>
+   </div>
+  </div>
+ </div>
+</section>`,
+    logos: () => `
+<!-- LOGOS -->
+<section class="logos">
+ <div class="wrap"><h2>${b.logos.h2}</h2></div>
+ <div class="marq"><div class="tr" id="logoTrack"></div></div>
+</section>`,
+    text: () => `
+<!-- TEXT -->
+<section class="tx soft">
+ <div class="wrap">
+  <div class="box" id="txBox">
+${b.text.lines.map((t) => `   <p data-t="${esc(t)}"></p>`).join('\n')}
+  </div>
+  <div class="loved">${ic.heart}${b.text.loved}</div>
+ </div>
+ <div class="chips"><div class="tr" id="chipTrack"></div></div>
+</section>`,
+    steps: () => `
+<!-- ABLAUF -->
+<section class="sec" id="fl-ablauf">
+ <div class="wrap">
+  <div class="steps-head">
+   <span class="pill">${ic.list}${b.steps.pill}</span>
+   <h2>${b.steps.h2}</h2>
+   <p class="lead">${b.steps.lead}</p>
+  </div>
+  <div class="steps">
+${S.map((s, k) => `   <div class="step reveal">
+    <div class="txt"><span class="num">${ic.stepCheck}${b.steps.label} 0${k + 1}</span><h3>${s.h3}</h3><p>${s.p}</p></div>
+    <div class="mock"><div class="art"><div class="ui">${mock(k, s.m, R)}</div></div></div>
+   </div>`).join('\n')}
+  </div>
+ </div>
+</section>`,
+    why: () => `
+<!-- WARUM -->
+<section class="sec why soft center" id="fl-warum">
+ <div class="bgimg"></div>
+ <div class="wrap" style="position:relative">
+  <div style="max-width:760px;margin:0 auto">
+   <span class="pill">${ic.medal}${b.why.pill}</span>
+   <h2>${b.why.h2}</h2>
+   <p class="lead">${b.why.lead}</p>
+  </div>
+  <div class="grid" id="whyGrid"></div>
+  <div class="cta-line"><a class="btn" href="#start">${b.why.cta}</a><small>${b.why.small}</small></div>
+ </div>
+</section>`,
+    reviews: () => `
+<!-- STIMMEN -->
+<section class="sec wall" id="fl-stimmen">
+ <div class="wrap center">
+  <span class="pill">${ic.chat}${b.reviews.pill}</span>
+  <h2>${b.reviews.h2}</h2>
+  <div class="wallgrid" id="wall"></div>
+  <div class="wallsum">${b.reviews.sum}</div>
+  <div class="disc">${b.reviews.disc}</div>
+ </div>
+</section>`,
+    faq: () => `
+<!-- FAQ -->
+<section class="faq center" id="fl-fragen">
+ <div class="faqbg"></div>
+ <div class="wrap" style="position:relative">
+  <span class="pill">${ic.q}FAQ</span>
+  <h2>${b.faq.h2}</h2>
+  <div class="cols" id="faqCols" style="text-align:left"></div>
+  <p class="faqmore">${b.faq.more}</p>
+ </div>
+</section>`,
+    final: () => `
+<!-- CTA -->
+<section class="final">
+ <div class="wrap"><div class="box">
+  <div class="bgimg"></div>${b.final.decor || ''}
+  <h2>${b.final.h2}</h2>
+  <a class="btn white" href="#start">${b.final.cta} ${ic.arrowR}</a>
+  <small>${b.final.small}</small>
+ </div></div>
+</section>`,
+  };
+
+  const data = {
+    root: R,
+    img: b.imgBase,
+    platforms: b.platforms,
+    btnTpl: b.plat.btn,
+    avatars: b.rating.avatars,
+    logos: b.logos.list,
+    chips: b.text.chips,
+    targets: S[3].m.rows,
+    inter: S[4].m.rows,
+    why: b.why.cards,
+    wall: b.reviews.items,
+    faq: b.faq.items,
+    starColor: b.rating.starColor || null,
+    countdownEnd: b.announce?.countdownEnd || null,
+    words: b.text.words || {},
+  };
+
+  return `<!DOCTYPE html>
+<html lang="${b.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>${b.title}</title>
+${b.head || ''}
+<link rel="stylesheet" href="${R}shared/base.css?v=${b.v}">
+<link rel="stylesheet" href="${R}themes/${b.key}.css?v=${b.v}">
+</head>
+<body class="brand-${b.key}">
+${b.announce ? b.announce.html : ''}
+<header>
+ <div class="bar">
+  <a class="logo" href="#"><img src="${u(b.logo.src)}" alt="${b.name}" width="${b.logo.w}" height="${b.logo.h}"></a>
+  <nav>
+${b.nav.map(([t, h]) => `   <a href="${h}">${t}</a>`).join('\n')}
+  </nav>
+  <div class="right">
+   <a class="kt" href="#fl-fuss">${ic.mail}${b.header.contact}</a>
+   <span class="dv"></span><a class="btn sm" href="#start">${b.header.cta}</a>
+  </div>
+ </div>
+</header>
+${b.sections.map((k) => sections[k]()).join('\n')}
+
+<footer id="fl-fuss">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <img class="flogo" src="${u(b.logo.footer || b.logo.src)}" alt="${b.name}" width="${b.logo.w}" height="${b.logo.h}">
+    <h3>${b.footer.h3}</h3>
+    <div class="btns"><a class="btn" href="#start">${b.footer.btn1}</a><a class="btn ghost" href="#fl-stimmen">${b.footer.btn2}</a></div>
+   </div>
+   <div><h4>${b.footer.platformsH}</h4><div class="lst" id="footPl"></div></div>
+   <div><h4>${b.footer.securityH}</h4><div class="lst">
+${b.footer.security.map((s, k) => `    <span>${secIcon[k] || ic.shield}${s}</span>`).join('\n')}
+    <span style="margin-top:6px">${b.footer.locale}</span>
+   </div></div>
+  </div>
+  <div class="legal">${b.footer.legal}</div>
+  <div class="bot"><span>${b.footer.copy}</span><nav>${b.footer.links.map((l) => `<a href="#">${l}</a>`).join('')}</nav></div>
+ </div>
+</footer>
+
+<script>
+const D=${JSON.stringify(data)};
+</script>
+<script src="${R}shared/landing.js?v=${b.v}"></script>
+</body>
+</html>
+`;
+}
+
+function mock(k, m, R) {
+  if (k === 0) return `
+     <h4>${m.title} <img src="${R}instagram-a.svg" width="22" height="22" alt=""></h4>
+     <div class="avatar-c">${ic.user}</div>
+     <div class="field">${m.field}</div>
+     <a class="btn">${m.btn}</a>
+     <div class="secure">${ic.lock}${m.secure}</div>
+    `;
+  if (k === 1) return `
+     <h4>${m.title} <small>${m.tag}</small></h4>
+     <div class="sub">${m.sub}</div>
+${m.rows.map(([h, t, l, c]) => `     <div class="row"><span class="doc">📄</span><div class="f"><b>${h}</b><span>${t}</span></div><div class="k">♥ ${l} · 💬 ${c}</div></div>`).join('\n')}
+     <div class="note">${m.note}</div>
+    `;
+  if (k === 2) return `
+     <h4>${m.title} <small>${m.tag}</small></h4>
+     <div class="tiles2"><div class="t1">${ic.play}${m.t1}</div><div class="t2">${ic.heart2}${m.t2}</div></div>
+     <div class="prog">✨ ${m.prog} <i><b></b></i></div>
+     <div class="note">${m.note}</div>
+    `;
+  if (k === 3) return `
+     <h4>${m.title} <small>${m.tag}</small></h4>
+     <div id="targetRows" data-sub="${esc(m.sub)}" data-badge="${esc(m.badge)}"></div>
+    `;
+  if (k === 4) return `
+     <h4>${m.title} <span class="badge g">${m.tag}</span></h4>
+     <div class="sub">${m.sub}</div>
+     <div id="interRows" data-sub="${esc(m.rowSub)}" data-when="${esc(m.when)}"></div>
+     <div class="spark"><i style="height:30%"></i><i style="height:38%"></i><i style="height:34%"></i><i style="height:50%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:92%"></i></div>
+     <div class="note">📈 ${m.note}</div>
+    `;
+  return `
+     <div class="post"><div class="hd"><img id="zaraImg" style="width:36px;height:36px;border-radius:50%;object-fit:cover" alt=""><div style="flex:1"><b class="pname">${m.user}</b><div class="pwhen">${m.when}</div></div><span class="badge">${m.tag}</span></div>
+      <p>${m.text}</p>
+      <div class="pmore">${m.more}</div></div>
+     <div class="follow"><img id="marcusImg" style="width:34px;height:34px;border-radius:50%;object-fit:cover" alt=""><b>${m.follower}</b><a>${m.follow}</a></div>
+    `;
+}

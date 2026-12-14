@@ -1,0 +1,140 @@
+// Gemeinsame deutsche Texte für DeinPush und FollowerWave.
+// Gleiche Idee und Abfolge wie die BuzzHike-Vorlage, aber eigene Formulierungen.
+// {N} wird durch den Markennamen ersetzt.
+
+export const IMG = 'https://deinpush.de/img/funnel/landing/';
+
+export const platforms = {
+  rotate: ['Instagram', 'TikTok', 'YouTube', 'Facebook', 'Twitch'],
+  tabs: ['Instagram', 'TikTok', 'Facebook', 'YouTube', 'Twitch'],
+  files: { Instagram: 'instagram', TikTok: 'tiktok', YouTube: 'youtube', Facebook: 'facebook', Twitch: 'twitch' },
+};
+
+export const de = (N) => ({
+  lang: 'de',
+  imgBase: IMG,
+  platforms,
+  nav: [['Analysen', '#fl-ablauf'], ['Inhalte', '#fl-ablauf'], ['Planung', '#fl-ablauf'], ['Bewertungen', '#fl-stimmen'], ['Ergebnisse', '#fl-warum']],
+  header: { contact: 'Kontakt', cta: 'Jetzt starten' },
+  hero: {
+    eyebrow: 'KI-Plattform für Creator',
+    h1a: 'Mehr Reichweite auf',
+    h1b: 'mit smarter KI',
+    cta: 'Jetzt starten',
+    checks: ['Start in 2 Minuten', 'Ohne Passwort', '30-Tage-Garantie'],
+  },
+  plat: {
+    pill: 'Schnellstart',
+    h3: 'Wo möchtest du wachsen?',
+    p: '👉 Wähle dein Netzwerk, verbinde dein Profil und deine KI legt sofort los.',
+    btn: 'Weiter mit {p}',
+    liveTag: 'LIVE',
+    live: 'Creator aus über 50 Ländern sind schon dabei.',
+  },
+  rating: {
+    avatars: ['morgan.webp', 'nora.jpeg', 'keira.jpeg', 'elliot.jpeg', 'zara.jpeg'],
+    people: 'Mehr als 25.000 Creator und Marken',
+  },
+  logos: {
+    h2: 'Diese Marken und Creator <span class="hl">setzen auf uns</span>',
+    list: ['farfetch', 'mixtiles', 'mont_blanc', 'sennheiser', 'bonprix', 'victorias_secret', 'birkenstock', 'dbrand'],
+  },
+  text: {
+    lines: [
+      `${N} durchleuchtet deine Nische|scan|und zeigt dir, welche Beiträge bei der Konkurrenz gerade zünden.`,
+      'Unsere KI erkennt, wer sich für dein Thema interessiert,|spark|und bringt deine Inhalte genau zu diesen Menschen.',
+      'Du gibst das Tempo vor, behältst deine Zahlen im Blick|chart|und wirst Woche für Woche sichtbarer.',
+    ],
+    loved: 'Creator im ganzen Land sind begeistert.',
+    chips: [
+      ['Fitness-Creatorin', 'Hamburg', 'Zielgruppe wächst', 'morgan.webp'],
+      ['Reise-Creatorin', 'München', 'Konstant im Plus', 'keira.jpeg'],
+      ['Tech-Creatorin', 'Berlin', 'Mehr Reichweite im Thema', 'nora.jpeg'],
+      ['Food-Creator', 'Köln', 'Community wächst', 'elliot.jpeg'],
+      ['Kunst-Creatorin', 'Leipzig', 'Neue Fans gewonnen', 'zara.jpeg'],
+    ],
+  },
+  steps: {
+    pill: 'In 6 Schritten',
+    h2: `So wächst du mit <span class="hl">${N}</span>`,
+    lead: 'Dein kompletter Social-Media-Ablauf an einem Ort.',
+    label: 'Schritt',
+    items: [
+      { h3: 'Profil verbinden', p: 'Verbinde deine Konten mit wenigen Klicks. Schon in den ersten Minuten lernt die KI deine Nische kennen.',
+        m: { title: 'Instagram verbinden', field: '@deinname', btn: 'Profil verbinden', secure: 'Verschlüsselte Verbindung' } },
+      { h3: 'Konkurrenz verstehen, eigene Ideen entwickeln', p: 'Vergleiche Beiträge, Engagement und Trends anderer Accounts. Die KI macht aus funktionierenden Ansätzen neue Bilder und Texte in deinem Stil, fertig zum Posten.',
+        m: { title: 'Ideen-Remix', tag: 'KI', sub: 'Öffentliche Beiträge aus deiner Nische werden ausgewertet …',
+          rows: [['@fitlab.berlin', 'Morgenroutine in 5 Schritten …', '12.400', '89'], ['@studio.mira', 'Warum dieses Reel viral ging …', '8.200', '42'], ['@brandhaus', 'Der Workflow, der alles ändert …', '24.100', '312']],
+          note: 'Erkenne, was ankommt, und mach etwas Eigenes daraus.' } },
+      { h3: 'Inhalte mit KI erstellen', p: 'Viral-Bibliothek, KI-Diashows und smarte Vorlagen helfen dir, regelmäßig zu posten, ohne stundenlang daran zu sitzen.',
+        m: { title: 'Content-Studio', tag: 'Inklusive', t1: 'Diashow', t2: 'Reaktion', prog: 'KI erstellt deinen Beitrag …', note: 'Du kümmerst dich um die Inhalte, dein Growth Manager um die Reichweite.' } },
+      { h3: 'Planen und automatisch posten', p: 'Lege Beiträge im Voraus an und bestimme, wie oft gepostet wird. Dein Kanal bleibt aktiv, auch wenn du gerade offline bist.',
+        m: { title: 'Passende Zielgruppe', tag: 'KI-Targeting', sub: 'Gleiche Nische', badge: 'Passt',
+          rows: [['lena.unterwegs', 'keira.jpeg'], ['sarah.style', 'sarah.jpeg'], ['nora.tech', 'nora.jpeg'], ['lucia.kocht', 'lucia.jpeg']] } },
+      { h3: 'Ergebnisse auswerten', p: 'Sieh auf einen Blick, welche Beiträge funktionieren und welche nicht, und verbessere deine Strategie mit jedem Post.',
+        m: { title: 'Deine Community', tag: 'Wächst stetig', sub: 'Neue Interaktionen', rowSub: 'hat auf deinen Beitrag reagiert', when: 'Gerade eben',
+          rows: [['monica.green_', 'monica.jpeg'], ['henry.runs', 'henry.jpeg'], ['olivia.dunn', 'olivia.jpeg'], ['stella.shots', 'stella.jpeg']],
+          note: 'Beispielhafte Darstellung. Echte Ergebnisse können deutlich abweichen.' } },
+      { h3: 'Erkenntnisse nutzen', p: 'Mit optionalen Reichweiten-Tools finden mehr passende Menschen zu deinem Profil und interagieren mit deinen Inhalten.',
+        m: { user: 'zara.creates', when: 'Vor 5 Minuten', tag: 'Neu', text: 'Endlich das neue Café um die Ecke getestet ☕️ Super gemütlich und das Team ist total herzlich. Klare Empfehlung, ich komme ganz sicher wieder!', more: 'Mehr anzeigen', follower: '@marcus.hale', follow: '+ Folgen' } },
+    ],
+  },
+  why: {
+    pill: `Darum ${N}`,
+    h2: 'Alles, was Creator brauchen, <span class="hl">an einem Ort</span>',
+    lead: `${N} bündelt Konkurrenzanalyse, KI-Content und Planung in einer Plattform. So arbeitest du wie mit einer eigenen Social-Media-Agentur, nur ohne deren Kosten.`,
+    cards: [
+      ['Konkurrenz im Blick', '🔍', 'Finde heraus, welche Beiträge in deiner Nische funktionieren, und übertrage erfolgreiche Muster per KI auf deine eigenen Inhalte.'],
+      ['Planung ohne Chaos', '📅', 'Entwürfe, Warteschlange und Veröffentlichung an einem Ort. Kein Hin und Her mehr zwischen Tabellen, Notizen und Erinnerungen.'],
+      ['Sichere Anbindung', '🛡️', 'Deine Konten werden über offiziell freigegebene Schnittstellen der Plattformen verbunden.'],
+      ['Content per KI', '✨', 'Viral-Bibliothek, Diashows und fertige Entwürfe: Du postest öfter und hast trotzdem weniger Arbeit.'],
+      ['Klare Auswertungen', '📈', 'Erkenne, was funktioniert und wo du ansetzen solltest, mit Kennzahlen, die wirklich etwas aussagen.'],
+      ['Spart Zeit und Geld', '⏱️', 'Eine Plattform statt vieler Tools und Freelancer. Oft günstiger als eine Teilzeitkraft für Social Media.'],
+    ],
+    cta: 'Jetzt starten',
+    small: 'Keine Vertragsbindung · Jederzeit kündbar',
+  },
+  reviews: {
+    pill: 'Erfahrungen',
+    h2: 'Echte Creator, <span class="hl">echte Erfahrungen</span>',
+    items: [
+      ['Seit ich sehe, was bei anderen funktioniert, poste ich viel strukturierter und vor allem regelmäßiger.', 'Morgan K.', 'Fitness-Creatorin', 'morgan.webp'],
+      ['Mit einer klaren Content-Strategie kam meine erste bezahlte Produkt-Review.', 'Nora P.', 'Tech-Creatorin', 'nora.jpeg'],
+      ['Meine Reisevideos bringen mir jetzt echte Kooperationen.', 'Keira W.', 'Reise-Creatorin', 'keira.jpeg'],
+      ['Plötzlich melden sich Restaurants bei mir und fragen nach einer Zusammenarbeit.', 'Elliot R.', 'Food-Creator', 'elliot.jpeg'],
+      ['Seit ich konstant poste, bekomme ich deutlich mehr Auftragsanfragen für meine Bilder.', 'Zara O.', 'Kunst-Creatorin', 'zara.jpeg'],
+    ],
+    disc: 'Individuelle Erfahrungen einzelner Nutzer. Ergebnisse können abweichen und sind nicht typisch.',
+  },
+  faq: {
+    h2: 'Häufig gestellte <span class="hl">Fragen &amp; Antworten</span>',
+    items: [
+      [`Ist mein Konto bei ${N} sicher?`, 'Ja. Die Verbindung läuft über sichere, offizielle Wege und du behältst jederzeit die volle Kontrolle über dein Konto. Mehr als 25.000 Konten sind bereits dabei.'],
+      [`Was steckt alles in ${N}?`, 'Konkurrenzanalyse, KI-Content (Viral-Bibliothek, Diashows und Remix), Beitragsplanung und Auswertungen, gebündelt in einer Plattform.'],
+      ['Wie läuft die Konkurrenzanalyse ab?', 'Wir werten öffentliche Accounts aus deiner Nische aus und zeigen dir, welche Inhalte und Formate gerade gut laufen. Per Remix entstehen daraus eigene Beiträge.'],
+      [`Was macht ${N} anders als andere Tools?`, 'Bei uns greifen Analyse und KI-Content-Erstellung direkt ineinander. Wie schnell du wächst, hängt von deiner Nische ab und davon, wie regelmäßig du postest.'],
+      [`Passt ${N} zu meinem Thema?`, 'Ja. Ob Fitness, Fashion, Food oder etwas ganz anderes: Die Tools stellen sich auf deine Nische ein.'],
+      [`Ist ${N} ein Social-Media-Tool?`, `Ja. ${N} ist eine Software für Konkurrenzanalyse, KI-Content, Planung und Automatisierung. Wir sind kein Bot-Dienst und verkaufen keine leeren Kennzahlen.`],
+      ['Wie funktioniert die Rückerstattung?', 'Innerhalb von 30 Tagen nach dem Kauf kannst du eine Erstattung beantragen, unser Support prüft jeden Antrag einzeln. Gratisguthaben und Aktionsleistungen sind davon ausgenommen. Bestimmte Ergebnisse auf den Plattformen können wir nicht garantieren. Alle Details findest du in unseren Erstattungs- und Abrechnungsrichtlinien.'],
+    ],
+    more: 'Deine Frage war nicht dabei? <a href="#">Alle FAQ’s anschauen.</a>',
+  },
+  final: { h2: 'Social Media,<br>endlich entspannt', cta: 'Jetzt starten', small: 'Keine Vertragsbindung · Jederzeit kündbar' },
+  footer: {
+    h3: `Über 25.000 Creator und Marken in mehr als 50 Ländern wachsen bereits mit ${N}.`,
+    btn1: 'Jetzt starten', btn2: 'Erfahrungen lesen',
+    platformsH: 'Plattformen', securityH: 'Sicherheit',
+    security: ['DSGVO-konform', 'SOC 2 Typ II', 'Zahlungen nach PCI DSS', '256-Bit-Verschlüsselung'],
+    locale: '🇩🇪 Deutsch · € EUR',
+    legal: `${N} ist eine unabhängige Social-Media-Marketing-Agentur. Meta, Google, Facebook, Instagram, TikTok, YouTube, Twitch und deren Tochterunternehmen sind weder mit ${N} verbunden noch unterstützen oder sponsern sie ${N}. Wir schützen deine Privatsphäre: Für unsere Leistungen brauchen wir nur deinen Benutzernamen, niemals dein Passwort oder andere persönliche Daten. Alle Logos, Marken und Markennamen gehören ihren jeweiligen Inhabern, wir erheben darauf keine Eigentumsansprüche. Wir halten die Community-Regeln und Richtlinien dieser Plattformen vollständig ein.`,
+    copy: `© 2026 ${N}. Alle Rechte vorbehalten.`,
+    links: ['Impressum', 'Datenschutzerklärung', 'Allgemeine Geschäftsbedingungen', 'Widerrufsbelehrung', 'Vertrag widerrufen', 'Preise', 'Kontakt'],
+  },
+  sections: ['hero', 'logos', 'text', 'steps', 'why', 'reviews', 'faq', 'final'],
+});
+
+export const xbar = ({ code, img, imgM }) => `<div class="xbar"><div class="bgd"></div><div class="in">
+ <span class="t"><em>🎄</em>Merry Christmas-Special!</span>
+ <span class="m"><span class="long">Mit dem Code</span><span class="code">${code}</span><span class="long">– 20% Rabatt auf alles ab 25 € Bestellwert.</span><span class="short">20% Rabatt ab 25 €!</span></span>
+ <div class="cdn" id="xcd"><div><b class="d">12</b><span>Tage</span></div><i></i><div><b class="h">16</b><span>Std</span></div><i></i><div><b class="mi">35</b><span>Min</span></div></div>
+</div></div>`;

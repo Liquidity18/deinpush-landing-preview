@@ -1,0 +1,14 @@
+/* DeinPush – Design wie dein-push.de (Figtree, Blau #0071F3, Navy #00104B) */
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(../figtree-500.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(../figtree-700.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(../figtree-800.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:900;font-display:swap;src:url(../figtree-900.woff2) format('woff2')}
+:root{
+ --hero-bg:#F9FAFB url(../hero-bg.webp) top center/max(1920px,100%) auto no-repeat;
+ --faq-bg:#FAFAFB url(../faq-bg.webp) top center/max(1920px,100%) auto no-repeat;
+ --why-bg:url(https://dein-push.de/img/wp/2025/05/carv-background-scaled-1.webp);
+ --final-bg:url(https://dein-push.de/img/seo/mask_group-1-scaled.webp);
+ --xbar-bg:#204D35;
+ --xbar-img:url(https://dein-push.de/img/weihnachten/leiste-gruen.webp);
+ --xbar-img-m:url(https://dein-push.de/img/weihnachten/leiste-gruen-mobil.webp);
+}
