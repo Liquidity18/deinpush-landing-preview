@@ -50,13 +50,13 @@ export function footTrust(f) {
 function footerF1(b, u) {
   const f = b.footer;
   return `<footer class="f1" data-ft="f1">${f.ctaTitle ? `<div class="ctab"><div><b>${f.ctaTitle}</b><span>${f.ctaSub}</span></div><a class="btn white" href="#start">${f.btn1} ${ARR}</a></div>` : ''}
-<div class="main"><div class="brand"><a class="lgl" href="#start" aria-label="${b.name} – nach oben"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"></a><p>${f.tagline}</p>${f.localeInBrand ? footLoc(f, true) : ''}${soc(b, u)}</div>${fcols(b, u, Object.keys(f.cols))}</div>
+<div class="main"><div class="brand"><a class="lgl" href="#top" aria-label="${b.name} – nach oben"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"></a><p>${f.tagline}</p>${f.localeInBrand ? footLoc(f, true) : ''}${soc(b, u)}</div>${fcols(b, u, Object.keys(f.cols))}</div>
 <div class="bot"><span>${f.copy}</span>${footTrust(f)}${f.payImg ? `<img class="pay" src="${f.payImg}" alt="${f.payAlt}">` : ''}</div>${f.legalOutside ? '' : `<p class="legal">${f.legal}</p>`}</footer>${f.legalOutside ? `<p class="legal-out">${f.legal}</p>` : ''}`;
 }
 function footerF6(b, u) {
   const f = b.footer;
   return `<footer class="f6" data-ft="f6"><div class="main"><div class="l"><h3>${f.f6Title}</h3><p>${f.f6Text}</p><div class="btns"><a class="btn" href="#start">${f.btn1}</a><a class="btn ghost" href="#fl-stimmen">${f.btn2}</a></div>${b.rating.score ? `<span class="ts"><img class="s" src="${u('stars-5.svg')}" alt="">${b.rating.score} · ${b.rating.label.replace(/^aus /, '')}</span>` : ''}</div><div class="r">${fcols(b, u, Object.keys(f.cols))}</div></div>
-<div class="bot"><a class="lgl" href="#start" aria-label="${b.name} – nach oben"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"></a><span>${f.copy}</span>${soc(b, u)}</div><p class="legal">${f.legal}</p></footer>`;
+<div class="bot"><a class="lgl" href="#top" aria-label="${b.name} – nach oben"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"></a><span>${f.copy}</span>${soc(b, u)}</div><p class="legal">${f.legal}</p></footer>`;
 }
 
 function footerF0(b, u) {
@@ -64,7 +64,7 @@ function footerF0(b, u) {
   const cat = [['Pakete', ['Social Media Pakete', 'Instagram Pakete', 'TikTok Pakete']], ['Auto-Likes', ['Instagram Auto-Likes']], ['Instagram', ['Follower', 'Likes', 'Views', 'Kommentare']], ['TikTok', ['Follower', 'Likes', 'Views', 'Kommentare']], ['YouTube', ['Abonnenten', 'Likes', 'Views']], ['Twitch', ['Follower', 'Live-Zuschauer']], ['Facebook', ['Follower', 'Likes']]];
   const chev = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
   return `<footer class="f0" data-ft="f0"><div class="cards">
- <div class="box b1"><div class="brand"><a class="lgl" href="#start" aria-label="${b.name} – nach oben"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"></a><img class="rt" src="${D}wp/2025/04/Frame-2121315733.webp" alt="4,8"><div class="rtt">873 Bewertungen <i></i> Hervorragend</div><img class="vf" src="${D}brands/de/element.webp" alt="Verifiziertes Unternehmen"><img class="pe" src="${D}wp/2024/03/7bf7c3fc820960be8c2045d1e884f296.webp" alt="Proven Expert"><p>Folge uns auf Social Media!</p><div class="so"><a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H8v4h2v7h4v-7h3l1-4h-4V9.5c0-.3.2-.5.5-.5z"/></svg></a></div><img class="ihk" src="${D}wp/2025/04/IHK-Ausbildung-Nuernberg-2.jpg-1.webp" alt="Wir bilden aus 2024"></div>
+ <div class="box b1"><div class="brand"><a class="lgl" href="#top" aria-label="${b.name} – nach oben"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"></a><img class="rt" src="${D}wp/2025/04/Frame-2121315733.webp" alt="4,8"><div class="rtt">873 Bewertungen <i></i> Hervorragend</div><img class="vf" src="${D}brands/de/element.webp" alt="Verifiziertes Unternehmen"><img class="pe" src="${D}wp/2024/03/7bf7c3fc820960be8c2045d1e884f296.webp" alt="Proven Expert"><p>Folge uns auf Social Media!</p><div class="so"><a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H8v4h2v7h4v-7h3l1-4h-4V9.5c0-.3.2-.5.5-.5z"/></svg></a></div><img class="ihk" src="${D}wp/2025/04/IHK-Ausbildung-Nuernberg-2.jpg-1.webp" alt="Wir bilden aus 2024"></div>
   <div class="inf"><h4>Informationen</h4>${['Kontakt', 'FAQ', 'Blog', 'AGB', 'Impressum', 'Datenschutzerklärung', 'Widerrufsbelehrung', 'Vertrag widerrufen'].map((x) => `<a href="#">${x}</a>`).join('')}</div></div>
  <div class="box b2"><h4>Kategorien</h4>${cat.map(([t, l]) => `<details><summary>${t}${chev}</summary><div>${l.map((x) => `<a href="#">${t === 'Pakete' || t === 'Auto-Likes' ? x : t + ' ' + x}</a>`).join('')}</div></details>`).join('')}</div>
  <div class="box b3"><h4>Kontaktiere uns</h4><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v.3l-9 5.6-9-5.6z"/><path d="M3 9.2V17.5A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5V9.2l-9 5.6z"/></svg></span>
@@ -297,11 +297,11 @@ ${b.head || ''}
 <link rel="stylesheet" href="${R}shared/base.css?v=${b.v}">
 <link rel="stylesheet" href="${R}themes/${b.key}.css?v=${b.v}">${(b.extraCss||[]).map((f) => `<link rel="stylesheet" href="${R}themes/${f}?v=${b.v}">`).join('')}
 </head>
-<body class="brand-${b.key}">
+<body class="brand-${b.key}" id="top">
 ${b.announce ? b.announce.html : ''}
 <header>
  <div class="bar">
-  <a class="logo" href="#start"><img src="${u(b.logo.src)}" alt="${b.name}" width="${b.logo.w}" height="${b.logo.h}"></a>
+  <a class="logo" href="#top"><img src="${u(b.logo.src)}" alt="${b.name}" width="${b.logo.w}" height="${b.logo.h}"></a>
   <nav>
 ${b.nav.map(([t, h]) => `   <a href="${h}">${t}</a>`).join('\n')}
   </nav>
