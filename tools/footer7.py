@@ -25,7 +25,7 @@ def platcol():
 LOC = f'<div class="loc"><span class="ddb">🇩🇪 Deutsch{CHEV}</span><span class="ddb">€ EUR{CHEV}</span></div>'
 def trust(cls=''): return f'<span class="trs {cls}">' + ''.join(f'<span>{SH}{t}</span>' for t in TRUST) + '</span>'
 COPY = '<span class="cp">© 2026 DeinPush. Alle Rechte vorbehalten.</span>'
-LOGO = '<img class="lg" src="deinpush-logo.svg" alt="DeinPush">'
+LOGO = '<a href="index.html#start" style="display:inline-block;line-height:0"><img class="lg" src="deinpush-logo.svg" alt="DeinPush"></a>'
 ICONS = ''.join(f'<img src="{f}-a.svg" alt="">' for f, _ in PLATS)
 BTN = f'<a class="fbtn" href="index.html#start">Konto erstellen {ARROW}</a>'
 

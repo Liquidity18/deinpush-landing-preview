@@ -291,3 +291,4 @@
 .ddm a small{display:none}
 /* Footer: gleiche Rundung wie der Abschluss-Banner (18px) */
 .ftv footer.f1{border-radius:18px}
+.ftv a.lgl{display:inline-block;line-height:0}
