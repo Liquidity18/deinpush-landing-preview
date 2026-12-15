@@ -44,8 +44,8 @@ export default {
   title: 'DeinPush | KI-Plattform für Creator – Vorschau',
   logo: { src: 'deinpush-logo.svg', w: 175, h: 40 },
   tileIcons: { instagram: 'instagram-a.svg', tiktok: 'tiktok-a.svg', facebook: 'facebook-a.svg', youtube: 'youtube-a.svg', twitch: 'twitch-a.svg' },
-  nav: [['Funktionen', '#fl-warum'], ['So funktioniert’s', '#fl-ablauf'], ['Erfahrungen', '#fl-stimmen'], ['FAQ', '#fl-fragen']],
-  header: { contact: 'Kontakt', cta: 'Jetzt starten', contactHref: 'https://deinpush.de/contact' },
+  nav: [['Funktionen', '#fl-warum'], ['So funktioniert’s', '#fl-ablauf'], ['Erfahrungen', '#fl-stimmen'], ['Preise', 'preise.html'], ['FAQ', '#fl-fragen']],
+  header: { contact: 'Kontakt', cta: 'Jetzt starten', contactHref: 'kontakt.html' },
   // Wie auf deinpush.de/start: Plattform-Kacheln und „Konto erstellen" führen in die Bestellstrecke.
   // Die Strecke startet nur über deinpush.de/start (direkte /setup-Links leiten zur Startseite um),
   // daher hier auf die Plattform-Auswahl der Live-Seite. Beim Einbau in Next: data-destination → landingNavigate.

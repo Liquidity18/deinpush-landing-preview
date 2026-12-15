@@ -10,8 +10,8 @@ Q = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.
 PLATS = [('instagram', 'Instagram'), ('tiktok', 'TikTok'), ('youtube', 'YouTube'), ('facebook', 'Facebook'), ('twitch', 'Twitch')]
 DE = 'https://dein-push.de/'
 COLS = {
-    'Produkt': [('Funktionen', 'index.html#fl-warum'), ('Preise', 'https://deinpush.de/pricing'), ('So funktioniert’s', 'index.html#fl-ablauf'), ('Erfahrungen', 'index.html#fl-stimmen')],
-    'Hilfe': [('FAQ', 'index.html#fl-fragen'), ('Kontakt', 'https://deinpush.de/contact')],
+    'Produkt': [('Funktionen', 'index.html#fl-warum'), ('Preise', 'preise.html'), ('So funktioniert’s', 'index.html#fl-ablauf'), ('Erfahrungen', 'index.html#fl-stimmen')],
+    'Hilfe': [('FAQ', 'index.html#fl-fragen'), ('Kontakt', 'kontakt.html')],
     'Rechtliches': [('Impressum', 'https://deinpush.de/impressum'), ('Datenschutz', 'https://deinpush.de/privacy'), ('AGB', 'https://deinpush.de/terms-of-service'), ('Widerrufsbelehrung', 'https://deinpush.de/refund-policy'), ('Vertrag widerrufen', DE + 'vertrag-widerrufen')],
 }
 TRUST = ['DSGVO-konform', 'SOC 2 Typ II', 'Zahlungen nach PCI DSS', '256-Bit-Verschlüsselung']
