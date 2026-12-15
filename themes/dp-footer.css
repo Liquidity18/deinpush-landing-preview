@@ -92,4 +92,6 @@
 
 .ftx .fx{overflow:visible}.ftx .wrap{padding-top:0}.ftx .legal-out{margin:14px 4px 0}
 .ftv.ftx footer.fx.v9{padding:120px 56px 0}
-@media(max-width:1000px){.ftv.ftx footer.fx.v9{padding:36px 24px 0}}
+.ftv.ftx footer.fx.v9.plain{padding:56px 56px 0;background:#fff;border:1px solid var(--line);box-shadow:none}
+.ftx .fx .ddb{padding:7px 10px;border:1px solid var(--line);border-radius:10px;box-shadow:none;font:700 13px/1 var(--font)}
+@media(max-width:1000px){.ftv.ftx footer.fx.v9,.ftv.ftx footer.fx.v9.plain{padding:36px 24px 0}}

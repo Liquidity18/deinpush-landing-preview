@@ -195,6 +195,9 @@ print('f8 ok')
 # ---- F9 für die Seite ----
 def f9_page():
     h = [x for x in V8 if x[0] == 'F9'][0][2]
+    # ohne die schwebende Abschluss-Karte: normaler Footer
+    h = h[h.find('<footer'):h.rfind('</div>')]
+    h = h.replace('<footer class="fx v9">', '<footer class="fx v9 plain">', 1)
     h = h.replace('index.html#', '#').replace(LOC, '{{LOC}}')
     h = h.replace('<a href="#start" style=', '<a href="#top" style=')
     return h + f'<p class="legal-out">{LEGAL}</p>'
@@ -202,5 +205,5 @@ open(R + 'build/brands/dp-footer.html', 'w').write(f9_page())
 import re as _re
 page_css = CSS.split('.fx{--n:', 1)[1]
 page_css = '.fx{--n:' + page_css
-open(R + 'themes/dp-footer.css', 'w').write('/* Footer F9, erzeugt von tools/footer7.py */\n' + page_css + CSS8 + '\n.ftx .fx{overflow:visible}.ftx .wrap{padding-top:0}.ftx .legal-out{margin:14px 4px 0}\n.ftv.ftx footer.fx.v9{padding:120px 56px 0}\n@media(max-width:1000px){.ftv.ftx footer.fx.v9{padding:36px 24px 0}}\n')
+open(R + 'themes/dp-footer.css', 'w').write('/* Footer F9, erzeugt von tools/footer7.py */\n' + page_css + CSS8 + '\n.ftx .fx{overflow:visible}.ftx .wrap{padding-top:0}.ftx .legal-out{margin:14px 4px 0}\n.ftv.ftx footer.fx.v9{padding:120px 56px 0}\n.ftv.ftx footer.fx.v9.plain{padding:56px 56px 0;background:#fff;border:1px solid var(--line);box-shadow:none}\n.ftx .fx .ddb{padding:7px 10px;border:1px solid var(--line);border-radius:10px;box-shadow:none;font:700 13px/1 var(--font)}\n@media(max-width:1000px){.ftv.ftx footer.fx.v9,.ftv.ftx footer.fx.v9.plain{padding:36px 24px 0}}\n')
 print('f9 page ok')
