@@ -60,7 +60,7 @@ body{background:#F6F7FB}
 .cap b{padding:5px 9px;border-radius:7px;background:var(--brand-blue);color:#fff;font:900 13px/1 var(--font)}
 .cap.now b{background:#9AA2B6}
 .lgl{margin:14px 4px 0;font:500 12px/1.6 var(--font);color:#8A92A8}
-.fx{--n:#00053D;--b:#0177FC;--m:#5D6680;position:relative;overflow:hidden;padding:56px 56px 0;border-radius:28px;background:#fff;box-shadow:0 0 0 1px #E8EBF3;font-family:var(--font);color:var(--n);text-align:left}
+.fx{--n:#00053D;--b:#0177FC;--m:#5D6680;position:relative;overflow:hidden;padding:56px 56px 0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E8EBF3;font-family:var(--font);color:var(--n);text-align:left}
 .fx a{color:inherit;text-decoration:none}
 .fx .lg{height:40px;width:auto;display:block}
 .fx .main{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
@@ -81,7 +81,7 @@ body{background:#F6F7FB}
 .fx .pls{display:flex;gap:8px}.fx .pls img{width:36px;height:36px;padding:7px;border-radius:11px;background:#fff;box-shadow:0 0 0 1px #E3E7EF}
 
 /* F1 */
-.v1 .top{display:flex;align-items:center;gap:28px;margin-bottom:48px;padding:26px 28px;border-radius:20px;background:linear-gradient(100deg,#EAF2FE,#F3F0FF)}
+.v1 .top{display:flex;align-items:center;gap:28px;margin-bottom:48px;padding:26px 28px;border-radius:14px;background:linear-gradient(100deg,#EAF2FE,#F3F0FF)}
 .v1 .top>div:first-child{flex:1}.v1 .top b{display:block;font:800 22px/1.2 var(--font)}.v1 .top span{display:block;margin-top:6px;font:500 15px/1.4 var(--font);color:var(--m)}
 
 /* F2 */
@@ -141,3 +141,53 @@ def page():
 
 open(R + 'footer-runde-7.html', 'w').write(page())
 print('ok')
+
+# =================== Runde 8 · F1 weiter ===================
+def seccol(title='Sicherheit'):
+    return f'<div class="fc scol"><h4>{title}</h4>' + ''.join(f'<span>{SH}{t}</span>' for t in TRUST) + '</div>'
+AVS = '<span class="avs">' + ''.join(f'<img src="people/{n}.webp" alt="">' for n in ('lena', 'jonas', 'sophie', 'luca')) + '</span>'
+GHOST = f'<a class="fbtn gh" href="index.html#fl-ablauf">So funktioniert’s</a>'
+V8 = []
+V8.append(('F6', 'Wie F1, Vertrauen als eigene Spalte „Sicherheit“', f'''<footer class="fx v1 v6"><div class="top"><div><b>Bereit für deinen nächsten Post?</b><span>Konto erstellen, Profil verbinden, die KI legt los.</span></div><div class="pls">{ICONS}</div>{BTN}</div>
+<div class="main m5"><div class="brand">{LOGO}<p>{TAG}</p>{LOC}</div>{col("Produkt")}{col("Hilfe")}{col("Rechtliches")}{seccol()}</div>
+<div class="bot">{COPY}<div class="pls">{ICONS}</div></div></footer>'''))
+V8.append(('F7', 'Dunkle Abschluss-Leiste, Sicherheit als Spalte, Sprache unten rechts', f'''<footer class="fx v7"><div class="top dk"><div><b>Mach aus Ideen fertige Posts.</b><span>Analysiere, erstelle und plane deine Inhalte an einem Ort.</span></div>{BTN}</div>
+<div class="main m5"><div class="brand">{LOGO}<p>{TAG}</p><div class="pls">{ICONS}</div></div>{col("Produkt")}{col("Hilfe")}{col("Rechtliches")}{seccol()}</div>
+<div class="bot">{COPY}{LOC}</div></footer>'''))
+V8.append(('F8', 'Leiste mit Creator-Avataren und zwei Knöpfen, Vertrauen als Chips unter der Marke', f'''<footer class="fx v1 v8"><div class="top"><div class="who">{AVS}<div><b>Bereit für deinen nächsten Post?</b><span>25.000+ Creator planen schon mit DeinPush.</span></div></div><div class="two">{GHOST}{BTN}</div></div>
+<div class="main"><div class="brand">{LOGO}<p>{TAG}</p>{trust("chip2")}</div>{col("Produkt")}{col("Hilfe")}{col("Rechtliches")}</div>
+<div class="bot">{COPY}{LOC}</div></footer>'''))
+V8.append(('F9', 'Leiste als Karte über dem Rand, fünf Spalten inkl. Sicherheit', f'''<div class="lift fx0"><div class="top fl"><div><b>Bereit für deinen nächsten Post?</b><span>Konto erstellen, Profil verbinden, die KI legt los.</span></div><div class="pls">{ICONS}</div>{BTN}</div>
+<footer class="fx v9"><div class="main m5"><div class="brand">{LOGO}<p>{TAG}</p>{LOC}</div>{col("Produkt")}{col("Hilfe")}{col("Rechtliches")}{seccol("Sicher & geprüft")}</div>
+<div class="bot">{COPY}<span class="mu">DeinPush · KI-Arbeitsplatz für Creator</span></div></footer></div>'''))
+
+CSS8 = '''
+.fx .main.m5{grid-template-columns:1.45fr 1fr .9fr 1.05fr 1.2fr;gap:32px}
+.fx .fc.scol span{display:flex;align-items:center;gap:9px;margin-bottom:13px;font:600 15px/1.3 var(--font);color:var(--m)}
+.fx .fc.scol svg{flex:none;width:18px;height:18px;color:#16A34A}
+.fx .mu{font:500 13.5px/1 var(--font);color:var(--m)}
+.v7 .top.dk{display:flex;align-items:center;gap:28px;margin-bottom:48px;padding:28px 30px;border-radius:14px;background:#00053D;background-image:radial-gradient(120% 140% at 100% 0,rgba(1,119,252,.45),transparent 55%)}
+.v7 .top.dk>div{flex:1}.v7 .top.dk b{display:block;font:800 24px/1.2 var(--font);color:#fff}.v7 .top.dk span{display:block;margin-top:6px;font:500 15px/1.4 var(--font);color:#B9C3DD}
+.v7 .brand .pls{margin-top:4px}
+.v8 .top .who{flex:1;display:flex;align-items:center;gap:16px}
+.v8 .top .avs{display:flex;flex:none;padding-left:10px}.v8 .avs img{width:42px;height:42px;border-radius:50%;object-fit:cover;margin-left:-10px;border:3px solid #fff}
+.v8 .two{display:flex;gap:10px}
+.fx .fbtn.gh{background:#fff;color:var(--n)!important;box-shadow:inset 0 0 0 1px #D9E0EC}
+.fx .trs.chip2{flex-direction:column;align-items:flex-start;gap:8px}
+.fx .trs.chip2 span{padding:8px 12px;border-radius:10px;background:#F3FBF6;box-shadow:inset 0 0 0 1px #D5F0DF;color:#127A3D}
+.lift{position:relative;padding-top:60px}
+.lift .top.fl{position:absolute;left:48px;right:48px;top:0;z-index:2;display:flex;align-items:center;gap:28px;padding:26px 30px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E3E9F4,0 30px 60px -30px rgba(10,40,110,.35)}
+.lift .top.fl>div:first-child{flex:1}.lift .top.fl b{display:block;font:800 22px/1.2 var(--font)}.lift .top.fl span{display:block;margin-top:6px;font:500 15px/1.4 var(--font);color:#5D6680}
+.lift .pls{display:flex;gap:8px}.lift .pls img{width:36px;height:36px;padding:7px;border-radius:11px;background:#fff;box-shadow:0 0 0 1px #E3E7EF}
+.lift .fbtn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 24px;border-radius:14px;background:#0177FC;color:#fff;font:800 16px/1 var(--font);white-space:nowrap;text-decoration:none}.lift .fbtn svg{width:18px;height:18px}
+.lift .top.fl b,.lift .top.fl span{font-family:var(--font);color:#00053D}.lift .top.fl span{color:#5D6680}
+.v9{padding-top:120px;background:linear-gradient(180deg,#F1F6FF,#fff 160px)}
+@media(max-width:1000px){.fx .main.m5{grid-template-columns:1fr 1fr}.v7 .top.dk,.v8 .top,.v8 .two{flex-wrap:wrap}.lift .top.fl{position:static;flex-wrap:wrap}.lift{padding-top:0}.v9{padding-top:36px}}
+'''
+def page8():
+    body = ''.join(f'<section class="vsec"><p class="cap{" now" if k == "F1" else ""}"><b>{k}</b>{t}</p>{h}<p class="lgl">{LEGAL}</p></section>' for k, t, h in [V[0]] + V8)
+    return f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>DeinPush – Footer, Runde 8</title>
+<link rel="stylesheet" href="shared/base.css?v=r8"><link rel="stylesheet" href="themes/deinpush.css?v=r8"><link rel="stylesheet" href="shared/variants.css?v=r8"><style>{CSS}{CSS8}</style></head><body class="brand-deinpush">
+<div class="vhead"><h1>Footer · Runde 8</h1><p>F1 (grau) ist die Basis. F6, F7 und F9 haben die Vertrauens-Punkte als eigene Spalte wie Produkt, Hilfe und Rechtliches.</p><nav><a href="index.html">Zur Seite</a><a href="footer-runde-7.html">Runde 7</a></nav></div>{body}<div style="height:80px"></div></body></html>'''
+open(R + 'footer-runde-8.html', 'w').write(page8())
+print('f8 ok')

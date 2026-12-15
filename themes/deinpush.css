@@ -289,3 +289,5 @@
 .mock .ui,.why .art.wa{pointer-events:none;user-select:none}
 /* Währungsmenü: nur Kürzel und Häkchen, ohne Beschreibung rechts */
 .ddm a small{display:none}
+/* Footer: gleiche Rundung wie der Abschluss-Banner (18px) */
+.ftv footer.f1{border-radius:18px}

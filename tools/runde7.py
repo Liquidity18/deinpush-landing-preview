@@ -85,3 +85,20 @@ w('darum-runde-8.html', HEAD('DeinPush – Darum, Runde 8').replace('.vg.four{gr
 <div class="vhead"><h1>Darum DeinPush · Runde 8</h1><p>B1 ist gesetzt. Konkurrenz und Content: links die bisherige Fassung (grau), daneben drei überarbeitete. Spart Zeit und Geld: vier neue Ideen.</p>
 <nav><a href="index.html">Zur Seite</a><a href="darum-runde-7.html">Runde 7</a></nav></div>{body}<div style="height:80px"></div></body></html>""")
 print('r8 ok')
+
+# ---- Schritte Runde 8 ----
+body = ''
+for n, title, vs in S.VARIANTS8:
+    cells = ''
+    for k, t, h in vs:
+        if h is None:
+            h = phtml(S.REF8[k]) if k in S.REF8 else cur[num[n]]
+            now = True
+        else:
+            h = phtml(h); now = False
+        cells += f'<div><div class="mock"><div class="art"><div class="ui">{h}</div></div></div><p class="cap{" now" if now else ""}"><b>{k}</b>{t}</p></div>'
+    body += f'<section class="vsec"><h2>Schritt {n} <small>{title}</small></h2><div id="fl-ablauf" class="vw"><div class="vg four">{cells}</div></div></section>'
+w('schritte-runde-8.html', HEAD('DeinPush – Schritte, Runde 8') + f"""
+<div class="vhead"><h1>Schritte · Runde 8</h1><p>Grau: Ausgangsfassung. Daneben die Verbesserungen. Bei Schritt 06 sind 6C und 6D zu einer Ansicht vereint.</p>
+<nav><a href="index.html">Zur Seite</a><a href="schritte-runde-7.html">Runde 7</a><a href="darum-runde-8.html">Darum · Runde 8</a></nav></div>{body}<div style="height:80px"></div></body></html>""")
+print('s8 ok')
