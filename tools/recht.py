@@ -67,7 +67,7 @@ CSS = '''
 .legal-hero{padding:64px 0 40px;text-align:center;background:var(--sec-grad),#fff}
 .legal-hero h1{margin:16px 0 0;font:900 clamp(34px,4.6vw,56px)/1.08 var(--font);letter-spacing:-.02em;color:var(--brand-navy)}
 .legal-hero p{margin:12px 0 0;font:700 clamp(17px,1.6vw,20px)/1.4 var(--font);color:#2E3769}
-.legal-wrap{max-width:1260px;margin:0 auto;padding:0 0 110px}
+.legal-wrap{max-width:1260px;margin:0 auto;padding:0 0 80px}
 .imp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:0 0 40px}
 .imp-grid>div{padding:26px 24px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E6E9F1}
 .imp-grid h3{margin:0;font:800 21px/1.25 var(--font);color:var(--brand-navy)}
@@ -91,7 +91,7 @@ CSS = '''
 .wd-note{display:none;margin-top:4px;padding:12px 14px;border-radius:12px;background:#FFF7E6;color:#8A5A00;font:600 14px/1.5 var(--font)}
 .wd-form.sent .wd-note{display:block}
 .wd-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:900px){.legal-wrap{padding:0 0 72px}.imp-grid{grid-template-columns:1fr 1fr;gap:14px}.legal-card{padding:26px 20px}.wd-two{grid-template-columns:1fr}}
+@media(max-width:900px){.legal-wrap{padding:0 0 32px}.imp-grid{grid-template-columns:1fr 1fr;gap:14px}.legal-card{padding:26px 20px}.wd-two{grid-template-columns:1fr}}
 @media(max-width:560px){.imp-grid{grid-template-columns:1fr}}
 '''
 

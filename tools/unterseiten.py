@@ -133,7 +133,8 @@ CSS = '''
 .plan li i{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:#E6F6EC;color:#16A34A}.plan li i svg{width:11px;height:11px}
 .guar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font:600 14px/1 var(--font);color:var(--muted)}
 .guar span{display:inline-flex;align-items:center;gap:7px}.guar svg{width:17px;height:17px;color:#16A34A}
-.cmp-sec{padding:96px 0 40px;background:var(--sec-grad),#fff}
+.cmp-sec{padding:80px 0 80px;background:var(--sec-grad),#fff}
+@media(max-width:640px){.cmp-sec{padding:48px 0 48px}}
 .cmp-sec .head{text-align:center}
 .cmp-sec h2{margin-top:14px}
 .cmp{max-width:1260px;margin:34px auto 0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E6E9F1;overflow:hidden;text-align:left}
@@ -170,7 +171,7 @@ CSS = '''
 .kt-topics p{margin:6px 0 0;font:500 13.5px/1.5 var(--font);color:var(--muted)}
 .kt-self{margin-top:26px;font:500 15px/1.5 var(--font);color:var(--muted)}.kt-self a{font-weight:800;color:var(--brand-navy)}
 /* Kontakt wie dein-push.de */
-.kt2{padding:80px 0 40px;background:var(--sec-grad),#fff}
+.kt2{padding:80px 0 80px;background:var(--sec-grad),#fff}
 .kt2-hd{text-align:center}.kt2-hd h1{margin:0;font:900 clamp(36px,5vw,62px)/1.08 var(--font);letter-spacing:-.02em;color:var(--brand-navy)}.kt2 .hl{color:var(--brand-blue)}
 .kt2-hd p{margin:18px auto 0;max-width:620px;font:500 16.5px/1.6 var(--font);color:#2E3769}
 .kt2-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:1260px;margin:48px auto 0}
@@ -226,7 +227,7 @@ CSS = '''
 .kv-row .ch{flex:none;width:18px;height:18px;color:var(--brand-blue)}
 .kc.kv6 .kb{align-items:stretch;text-align:center;padding:30px 30px 28px}.kc.kv6 .tg{align-self:center;padding:6px 10px;border-radius:7px;background:var(--brand-sky);color:var(--brand-blue);font:800 13px/1 var(--font)}.kc.kv6 h2{margin-top:14px}.kc.kv6 .kb>p{flex:none;margin-bottom:10px}
 @media(max-width:960px){.kt2-grid,.kt2-row{grid-template-columns:1fr}.kt2-grid{max-width:520px}}
-@media(max-width:560px){.kt2{padding:52px 0 24px}.kt2-form .two{grid-template-columns:1fr}.kt2-info,.kt2-form{padding:26px 20px}}
+@media(max-width:560px){.kt2{padding:52px 0 48px}.kt2-form .two{grid-template-columns:1fr}.kt2-info,.kt2-form{padding:26px 20px}}
 @media(max-width:960px){.plans{grid-template-columns:1fr;max-width:480px;gap:30px}.cr{grid-template-columns:1.2fr repeat(3,1fr)}.cr>span{padding:12px 8px;font-size:13px}.cr.ch em{font-size:18px}.cr.ch a{font-size:11.5px;height:34px}}
 @media(max-width:640px){.sub-hero{padding:48px 0 24px}.kt-topics{grid-template-columns:1fr}.cmp{margin-left:-6px;margin-right:-6px}.cr{grid-template-columns:1.1fr repeat(3,.9fr)}.cr.ch a{display:none}}
 '''
