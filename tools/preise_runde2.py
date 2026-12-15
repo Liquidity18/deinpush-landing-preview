@@ -267,6 +267,8 @@ def cmpv(cls):
     t = U.cmp_table().replace('<div class="cmp">', f'<div class="cmp {cls}">', 1)
     return f'<div class="cmpw">{t}</div>'
 SECTIONS = [
+    ('Preise · Vergleichstabelle verbessern', 'Varianten für den ganzen Tabellenkörper (Basis: V7 auf der Seite).', [(k, t, h, 'g wide') for k, t, h in VV.table_variants()]),
+    ('Preise · Kopf der Vergleichstabelle', 'Varianten für die Kopfzeile von V7 (jetzt auf der Seite). Darunter zur Orientierung die erste Gruppe.', [(k, t, h, 'g wide') for k, t, h in VV.head_variants()]),
     ('Kontakt · Telefon- und E-Mail-Zeile', 'Andere Anordnungen der beiden Kontakt-Zeilen in der Karte „Direkt erreichen“. Ecken überall 8 px wie im CTA-Banner.', [(k, t, h, 'g') for k, t, h in KV.zvariants()]),
     ('Preise · Pläne vergleichen, Runde 2', 'Neue Ideen nach Linear, Notion & Co. Auf voller Rasterbreite. V7 und V12: beim Scrollen bleibt der Kopf oben.', [(k, t, h, 'g wide ' + c) for k, t, h, c in VV.variants()]),
     ('Preise · Karten wie Umschalter T1', 'Starter und Pro in Dunkelblau 5 % mit feiner Linie, die obere Karte weiß. Umschalter schon T1.', [('P1·g', 'neu', p1('c-g'), 'g')]),
@@ -320,7 +322,7 @@ a = pr.find('<div class="bill-sw"'); b = pr.find('<div class="guar">')
 pr = pr[:a] + '<div class="p1 c-c pl-live">' + p1_cards() + '</div>\n' + pr[b:]
 pr = re.sub(r"<script>\(function\(\)\{const sw=document\.querySelector\('\.bill-sw'\).*?</script>", '', pr, flags=re.S)
 a = pr.find('<div class="cmp">'); b = pr.find('</div></section>', a)
-pr = pr[:a] + VV.table('t7', 'lin', tip=True, sticky=True).replace('<div class="cmpw">', '<div class="cmpw cmp-live">', 1) + pr[b:]
+pr = pr[:a] + VV.table('t7', 'lin', tip=True, sticky=True, fic=True).replace('<div class="cmpw">', '<div class="cmpw cmp-live">', 1) + pr[b:]
 pr = pr.replace('</body>', LIVE_JS.replace("document.querySelectorAll('.pl-live [data-m][data-y]')", "document.querySelectorAll('.pl-live [data-m][data-y],.cmpw.cmp-live [data-m][data-y]')") + '</body>')
 pr = pr.replace('<link rel="stylesheet" href="themes/dp-sub.css">', '<link rel="stylesheet" href="themes/dp-sub.css"><link rel="stylesheet" href="themes/dp-p1.css">', 1)
 open(R + 'preise.html', 'w').write(pr)
