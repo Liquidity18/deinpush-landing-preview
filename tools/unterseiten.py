@@ -165,6 +165,55 @@ CSS = '''
 .kt-topics b{display:block;margin-top:12px;font:800 15.5px/1.2 var(--font);color:var(--brand-navy)}
 .kt-topics p{margin:6px 0 0;font:500 13.5px/1.5 var(--font);color:var(--muted)}
 .kt-self{margin-top:26px;font:500 15px/1.5 var(--font);color:var(--muted)}.kt-self a{font-weight:800;color:var(--brand-navy)}
+/* Kontakt wie dein-push.de */
+.kt2{padding:80px 0 40px;background:var(--sec-grad),#fff}
+.kt2-hd{text-align:center}.kt2-hd h1{margin:0;font:900 clamp(36px,5vw,62px)/1.08 var(--font);letter-spacing:-.02em;color:var(--brand-navy)}.kt2 .hl{color:var(--brand-blue)}
+.kt2-hd p{margin:18px auto 0;max-width:620px;font:500 16.5px/1.6 var(--font);color:#2E3769}
+.kt2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1260px;margin:48px auto 0}
+.kc{display:flex;flex-direction:column;padding:12px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #E6E9F1}
+.kc .kb{display:flex;flex:1;flex-direction:column;align-items:center;padding:22px 18px 16px;text-align:center}
+.kc h2{margin:0;font:900 clamp(24px,2.3vw,32px)/1.15 var(--font);color:var(--brand-navy)}
+.kc .kb>p:not(.hrs){flex:1;margin:12px 0 0;font:500 15.5px/1.6 var(--font);color:#3D4566}
+.kbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:300px;height:54px;margin-top:24px;border-radius:12px;background:var(--brand-blue);color:#fff;font:700 16px/1 var(--font);text-decoration:none}.kbtn svg{width:20px;height:20px}
+.hrs{display:flex;align-items:center;gap:6px;margin:12px 0 0;font:600 13px/1 var(--font);color:var(--muted)}.hrs svg{width:14px;height:14px}
+.ill{position:relative;height:160px;border-radius:16px;background:#E9F2FF;overflow:hidden}
+.lm{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-blue);color:#fff}.lm svg{width:13px;height:14px}
+.ill.ph .dev{position:absolute;left:50%;top:18px;width:58%;height:170px;transform:translateX(-50%);padding:10px 14px;border-radius:26px;background:#fff;box-shadow:0 0 0 3px #D4E4FB}
+.ill.ph .notch{display:block;width:44px;height:8px;margin:0 auto 12px;border-radius:9px;background:#E3ECF9}
+.ill.ph .call{display:flex;align-items:center;gap:10px}.ill.ph .lm{width:36px;height:36px}.ill.ph .lm svg{width:16px;height:18px}
+.ill.ph small{display:block;font:600 10px/1 var(--font);color:var(--muted)}.ill.ph b{display:block;margin-top:3px;font:800 14px/1 var(--font);color:var(--brand-navy)}
+.ill.ph .keys{display:flex;justify-content:space-between;margin-top:18px}.ill.ph .keys span{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 8.5px/1 var(--font);color:var(--muted)}.ill.ph .keys i{width:26px;height:26px;border-radius:50%;background:#EEF2F8}
+.ill.ml .win{position:absolute;left:14px;right:14px;top:14px;bottom:-10px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #D9E5F7}
+.ill.ml .wh{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #EEF1F6}.ill.ml .wh b{font:800 12px/1 var(--font);color:var(--brand-navy)}.ill.ml .wh span{width:16px;height:16px;border-radius:5px;background:var(--brand-blue)}
+.ill.ml .row{display:flex;align-items:center;gap:10px;margin-top:10px}.ill.ml small{width:62px;font:700 11.5px/1 var(--font);color:var(--brand-navy)}
+.ill.ml em{flex:1;padding:7px 9px;border-radius:7px;box-shadow:0 0 0 1px #E3E8F1;font:600 11px/1 var(--font);font-style:normal;color:var(--brand-navy)}
+.ill.ml em.ln{height:24px;background:linear-gradient(#E7ECF4,#E7ECF4) 9px 50%/60% 6px no-repeat}.ill.ml em.b{background:linear-gradient(var(--brand-blue),var(--brand-blue)) 9px 9px/40% 5px no-repeat,linear-gradient(#E7ECF4,#E7ECF4) 9px 18px/70% 5px no-repeat}
+.ill.ch{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:14px 16px}
+.ill.ch .m{display:flex;align-items:center;gap:8px}.ill.ch .m.r{justify-content:flex-end}
+.ill.ch .m>span:not(.lm){padding:8px 12px;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(0,16,75,.08);font:600 12.5px/1.2 var(--font);color:var(--brand-navy)}
+.ill.ch .m.r>span{background:var(--brand-blue);color:#fff}
+.kt2-row{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;max-width:1260px;margin:24px auto 0;align-items:start}
+.kt2-info,.kt2-form{padding:34px 38px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #E6E9F1}
+.kt2-info{text-align:center}
+.kt2-info h2,.kt2-form h2{margin:0;font:900 clamp(24px,2.4vw,32px)/1.2 var(--font);color:var(--brand-navy)}
+.kt2-info>p{margin:14px 0 0;font:500 15.5px/1.6 var(--font);color:#3D4566}
+.faqb{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;margin-top:22px;border-radius:12px;background:var(--brand-blue);color:#fff;font:700 16px/1 var(--font);text-decoration:none}.faqb svg{width:18px;height:18px}
+.kt2-info ul{margin:24px 0 0;padding:0;list-style:none;text-align:left}.kt2-info li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #EEF1F6;font:500 14.5px/1.4 var(--font);color:#3D4566}.kt2-info li b{color:var(--brand-navy)}
+.kt2-form{text-align:center}
+.kt2-form .tg{display:inline-block;margin-bottom:14px;padding:6px 10px;border-radius:7px;background:var(--brand-sky);color:var(--brand-blue);font:800 13px/1 var(--font)}
+.kt2-form .s{margin:12px 0 0;font:500 15.5px/1.6 var(--font);color:#3D4566}
+.kt2-form form{display:grid;gap:18px;margin-top:26px;text-align:left}
+.kt2-form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kt2-form label{display:block;font:700 15px/1 var(--font);color:var(--brand-navy)}
+.kt2-form input:not([type=checkbox]),.kt2-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:14px 16px;border-radius:10px;border:1px solid #D9E0EC;background:#fff;font:500 15px/1.4 var(--font);color:var(--brand-navy);outline:none}
+.kt2-form textarea{min-height:150px;resize:vertical}
+.kt2-form input:focus,.kt2-form textarea:focus{border-color:var(--brand-blue);box-shadow:0 0 0 4px rgba(1,119,252,.12)}
+.kt2-form.tried :invalid,.kt2-form form.tried :invalid{border-color:#E5484D}
+.kt2-form .cb{display:flex;gap:10px;font:500 13.5px/1.5 var(--font);color:#3D4566}.kt2-form .cb input{flex:none;width:17px;height:17px;margin:2px 0 0;accent-color:var(--brand-blue)}.kt2-form .cb a{color:var(--brand-navy);font-weight:700}
+.kt2-form button{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border:0;border-radius:12px;background:var(--brand-blue);color:#fff;font:700 16.5px/1 var(--font);cursor:pointer}.kt2-form button svg{width:18px;height:18px}
+.kt2-form .err{margin:0;font:600 13.5px/1.4 var(--font);color:#C2272D}
+@media(max-width:960px){.kt2-grid,.kt2-row{grid-template-columns:1fr}.kt2-grid{max-width:520px}}
+@media(max-width:560px){.kt2{padding:52px 0 24px}.kt2-form .two{grid-template-columns:1fr}.kt2-info,.kt2-form{padding:26px 20px}}
 @media(max-width:960px){.plans{grid-template-columns:1fr;max-width:480px;gap:30px}.cr{grid-template-columns:1.2fr repeat(3,1fr)}.cr>span{padding:12px 8px;font-size:13px}.cr.ch em{font-size:18px}.cr.ch a{font-size:11.5px;height:34px}}
 @media(max-width:640px){.sub-hero{padding:48px 0 24px}.kt-topics{grid-template-columns:1fr}.cmp{margin-left:-6px;margin-right:-6px}.cr{grid-template-columns:1.1fr repeat(3,.9fr)}.cr.ch a{display:none}}
 '''
@@ -204,18 +253,41 @@ I_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 I_BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>'
 I_COG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg>'
 MAILADR = 'support@dein-push.de'
+PHONE = ('0441 / 21218585', '+4944121218585')
+I_PHONE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>'
+I_MAILF = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v.3l-9 5.6-9-5.6z"/><path d="M3 9.1V17.5A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5V9.1l-8.5 5.3a1 1 0 0 1-1 0z"/></svg>'
+I_CHATF = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><circle cx="8" cy="11" r="1.4" fill="#fff"/><circle cx="12" cy="11" r="1.4" fill="#fff"/><circle cx="16" cy="11" r="1.4" fill="#fff"/></svg>'
+I_SENDA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+I_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
+LOGO_M = '<span class="lm">' + SP + '</span>'
+ILL_PHONE = f'''<div class="ill ph" aria-hidden="true"><div class="dev"><i class="notch"></i><div class="call">{LOGO_M}<div><small>00:08</small><b>DeinPush</b></div></div>
+<div class="keys"><span><i></i>Stumm</span><span><i></i>Ziffernblock</span><span><i></i>Lautsprecher</span></div></div></div>'''
+ILL_MAIL = f'''<div class="ill ml" aria-hidden="true"><div class="win"><div class="wh"><b>E-Mail schreiben</b><span></span></div>
+<div class="row"><small>An:</small><em>{MAILADR}</em></div><div class="row"><small>Betreff:</small><em class="ln"></em></div><div class="row"><small>Nachricht:</small><em class="ln b"></em></div></div></div>'''
+ILL_CHAT = f'''<div class="ill ch" aria-hidden="true"><div class="m l">{LOGO_M}<span>Wie können wir helfen?</span></div><div class="m r"><span>Frage zu meinem Plan.</span></div><div class="m l">{LOGO_M}<span>Ich helfe gerne!</span></div></div>'''
+def kcard(ill, t, d, href, ic, lab, hours, cls=''):
+    return f'''<article class="kc {cls}">{ill}<div class="kb"><h2>{t}</h2><p>{d}</p><a class="kbtn" href="{href}">{ic}<span>{lab}</span></a><p class="hrs">{I_CLOCK}{hours}</p></div></article>'''
 kontakt_main = f'''
-<section class="sub-hero" id="kontakt"><div class="wrap">
-{PILL('Kontakt')}
-<h1>Wir sind <span class="hl">für dich da</span></h1>
-<p class="lead">Fragen zu DeinPush, zu deiner Bestellung oder zur Einrichtung deines Kontos? Schreib unserem Team direkt – wir lesen jede Nachricht und antworten so schnell wie möglich.</p>
-<div class="kt-card"><span class="ki">{MAIL}</span><small>Support-E-Mail</small><a class="mail" href="mailto:{MAILADR}">{MAILADR}</a>
-<div class="kt-btns"><button type="button" class="pri" id="ktCopy">{COPY}<span>Adresse kopieren</span></button><a class="sec" href="mailto:{MAILADR}">{EXT}Im Mail-Programm öffnen</a></div></div>
-<div class="kt-topics"><div><i>{I_BAG}</i><b>Deine Bestellung</b><p>Fragen zu Plan, Zahlung oder Rechnung.</p></div><div><i>{I_COG}</i><b>Einrichtung</b><p>Hilfe beim Verbinden deines Kontos.</p></div><div><i>{I_USER}</i><b>Dein Konto</b><p>Einstellungen, Kündigung und Daten.</p></div></div>
-<p class="kt-self">Lieber selbst nachlesen? <a href="index.html#fl-fragen">Zu den häufigen Fragen</a></p>
-</div></section>'''
-COPY_JS = f'''<script>(function(){{const b=document.getElementById('ktCopy');if(!b)return;b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText('{MAILADR}')}}catch(e){{const t=document.createElement('textarea');t.value='{MAILADR}';document.body.appendChild(t);t.select();try{{document.execCommand('copy')}}catch(_){{}}t.remove()}}b.classList.add('done');b.querySelector('span').textContent='Kopiert';setTimeout(()=>{{b.classList.remove('done');b.querySelector('span').textContent='Adresse kopieren'}},1800)}})}})();</script>'''
-html = page('Kontakt | DeinPush – Vorschau', kontakt_main).replace('</body>', COPY_JS + '</body>')
+<section class="kt2" id="kontakt"><div class="wrap">
+<div class="kt2-hd"><h1><span class="hl">Kontaktiere</span> uns!</h1><p>Du hast Fragen zu DeinPush oder Probleme mit deinem Konto?<br>Unser Team steht dir gerne zur Verfügung.</p></div>
+<div class="kt2-grid">
+{kcard(ILL_PHONE, 'Telefonsupport', 'Unser Telefonsupport steht dir für direkte und persönliche Unterstützung zur Verfügung. Bei dringenden Fragen oder Problemen erreichst du uns.', 'tel:'+PHONE[1], I_PHONE, PHONE[0], 'Mo.–Fr.: 9:00 – 18:00 Uhr')}
+{kcard(ILL_MAIL, 'E-Mail-Support', 'Unser E-Mail-Support ist täglich für dich da. Schicke uns deine Anfrage, und wir werden schnell und effizient antworten. Dein Anliegen wird zeitnah bearbeitet.', 'mailto:'+MAILADR, I_MAILF, MAILADR, 'Täglich: 9:00 – 23:00 Uhr')}
+{kcard(ILL_CHAT, 'Live-Chat-Support', 'Nutze unseren Live-Chat für sofortige Hilfe. Unser Team steht dir täglich zur Verfügung, um deine Fragen in Echtzeit zu beantworten und schnelle Lösungen zu bieten.', '#', I_CHATF, 'unten rechts klicken', 'Täglich: 9:00 – 23:00 Uhr', 'chat')}
+</div>
+<div class="kt2-row">
+<article class="kt2-info"><h2><span class="hl">Schnelle Antwort?</span><br>Schau in die FAQ.</h2><p>Viele Fragen zu Plänen, Einrichtung und Kündigung sind schon beantwortet.</p>
+<a class="faqb" href="index.html#fl-fragen">Zu den häufigen Fragen {I_SENDA}</a>
+<ul><li><b>E-Mail- & Live-Chat-Support</b><span>Täglich: 9:00 – 23:00 Uhr</span></li><li><b>Telefonsupport</b><span>Mo.–Fr.: 9:00 – 18:00 Uhr</span></li></ul></article>
+<article class="kt2-form"><span class="tg">Support</span><h2>Wir freuen uns auf deine Nachricht</h2><p class="s">Unser Support-Team steht dir gerne zur Verfügung. Kontaktiere uns gerne über das Formular.</p>
+<form id="ktForm" novalidate><div class="two"><label>Dein Name *<input name="name" required placeholder="Max Mustermann" autocomplete="name"></label><label>Bestell-ID<input name="order" placeholder="#123456"></label></div>
+<label>Deine E-Mail-Adresse *<input name="email" type="email" required placeholder="max@mustermann.de" autocomplete="email"></label>
+<label>Deine Nachricht *<textarea name="msg" required></textarea></label>
+<label class="cb"><input type="checkbox" name="ok" required><span>Ja, ich habe die Hinweise zum <a href="datenschutz.html">Datenschutz</a> zur Kenntnis genommen und bin damit einverstanden, dass meine Angaben zur Kontaktaufnahme verarbeitet werden.</span></label>
+<button type="submit">Nachricht senden {I_SENDA}</button><p class="err" hidden>Bitte fülle alle Pflichtfelder aus und bestätige den Datenschutz-Hinweis.</p></form></article>
+</div></div></section>'''
+FORM_JS = '''<script>(function(){const f=document.getElementById('ktForm');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const er=f.querySelector('.err');if(!f.checkValidity()){er.hidden=false;f.classList.add('tried');return}er.hidden=true;const d=Object.fromEntries(new FormData(f));const sub='Kontaktanfrage'+(d.order?' · Bestellung '+d.order:'');const body='Name: '+d.name+'\\nE-Mail: '+d.email+(d.order?'\\nBestell-ID: '+d.order:'')+'\\n\\n'+d.msg;location.href='mailto:support@dein-push.de?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)});document.querySelectorAll('.kc.chat .kbtn').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))})();</script>'''
+html = page('Kontakt | DeinPush – Vorschau', kontakt_main).replace('</body>', FORM_JS + '</body>')
 open(R + 'kontakt.html', 'w').write(html)
 open(R + 'themes/dp-sub.css', 'w').write('/* Unterseiten Preise und Kontakt, erzeugt von tools/unterseiten.py */\n' + CSS)
 print('ok preise.html kontakt.html')

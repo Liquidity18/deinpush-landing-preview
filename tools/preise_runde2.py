@@ -58,7 +58,7 @@ def p1(mod=''):
     cards = ''
     for p in PL:
         feats = ''.join(f'<li><i>{ficon(x)}</i><span>{fnum(x)}</span></li>' for x in SHORT[p['k']])
-        cards += f'''<article class="p1c{' dk' if p.get('top') else ''}"><div class="top"><div class="nm"><b>{p['n']}</b>{'<span class="tag">Am beliebtesten</span>' if p.get('top') else ''}</div><p>{p['d']}</p></div>
+        cards += f'''<article class="p1c{' dk' if p.get('top') else ''}"><div class="top"><div class="nm"><span class="pi">{p['ic']}</span><b>{p['n']}</b>{'<span class="tag">Am beliebtesten</span>' if p.get('top') else ''}</div><p>{p['d']}</p></div>
 <div class="body"><div class="pr">{price(p)}<span class="per">/Monat</span><s>{p['old']} €</s></div><p class="sub">{day(p)} · {bill(p)}</p>
 <a class="b" href="{LP}">Jetzt starten</a><hr><p class="mono">{p['inc'].rstrip(':').upper()}:</p><ul>{feats}</ul></div></article>'''
     return f'''<div class="p1 {mod}"><h2 class="vt">Wähle den Plan, <span>der zu dir passt</span></h2><p class="vl">30 Tage Geld-zurück-Garantie · jederzeit kündbar</p>{seg('p1s')}<div class="p1g">{cards}</div></div>'''
@@ -274,3 +274,20 @@ html = head + U.body_tag + f'''<div class="vhead"><h1>Preise und Kontakt · Rund
 <nav><a href="preise.html">Preise</a><a href="kontakt.html">Kontakt</a><a href="unterseiten-varianten.html">Runde 1</a><a href="index.html">Startseite</a></nav></div>{body}<div style="height:80px"></div>{JS}</body></html>'''
 open(R + 'preise-kontakt-runde-2.html', 'w').write(html)
 print('ok runde 2')
+
+# ---- Gewählt: P1·c mit Icon -> auf preise.html übernehmen ----
+LIVE_JS = "<script>(function(){const sw=document.querySelector('.pl-live .sw2');if(!sw)return;sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pl-live [data-m][data-y]').forEach(el=>{el.textContent=el.dataset[k]})})})();</script>"
+def p1_cards():
+    h = p1('c-c')
+    return h[h.find('<div class="sw2'):h.rfind('</div>')]
+pr = open(R + 'preise.html').read()
+a = pr.find('<div class="bill-sw"'); b = pr.find('<div class="guar">')
+pr = pr[:a] + '<div class="p1 c-c pl-live">' + p1_cards() + '</div>\n' + pr[b:]
+pr = re.sub(r"<script>\(function\(\)\{const sw=document\.querySelector\('\.bill-sw'\).*?</script>", '', pr, flags=re.S)
+pr = pr.replace('</body>', LIVE_JS + '</body>')
+pr = pr.replace('<link rel="stylesheet" href="themes/dp-sub.css">', '<link rel="stylesheet" href="themes/dp-sub.css"><link rel="stylesheet" href="themes/dp-p1.css">', 1)
+open(R + 'preise.html', 'w').write(pr)
+_css = open(os.path.join(os.path.dirname(__file__), 'preise_runde2.css')).read()
+_keep = [l for l in _css.split('\n') if l.startswith(('.sw2', '.p1', '.ico')) and not l.startswith('.p1g,')]
+open(R + 'themes/dp-p1.css', 'w').write('/* Tarif-Karten P1·c, erzeugt von tools/preise_runde2.py */\n' + '\n'.join(_keep) + '\n.pl-live ul{margin:0;padding:0;list-style:none}.pl-live *{box-sizing:border-box}.pl-live{margin-top:30px}.pl-live .p1g{max-width:1260px;text-align:left}\n@media(max-width:900px){.pl-live .p1g{grid-template-columns:1fr;max-width:480px}}\n')
+print('ok preise.html mit P1·c')
