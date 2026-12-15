@@ -62,10 +62,10 @@ SHORT = {'starter': ['Aktivierung innerhalb von 24 Stunden', 'Auswertung in Echt
 def p1(mod=''):
     cards = ''
     for p in PL:
-        feats = ''.join(f'<li><i>{ficon(x)}</i><span>{fnum(x)}</span></li>' for x in SHORT[p['k']])
+        feats = ''.join(f'<li><i>{ficon(x)}</i><span>{fnum(x)}</span></li>' for x in p['f'])
         cards += f'''<article class="p1c{' dk' if p.get('top') else ''}"><div class="top"><div class="nm"><span class="pi">{p['ic']}</span><b>{p['n']}</b>{'<span class="tag">'+FIRE+'Am beliebtesten</span>' if p.get('top') else ''}</div><p>{p['d']}</p></div>
 <div class="body"><div class="pr">{price(p)}<span class="per">/Monat</span><s>{p['old']} €</s></div><p class="sub">{day(p)} · {bill(p)}</p>
-<a class="b" href="{LP}">Jetzt starten</a><hr><p class="mono">{p['inc'].rstrip(':').upper()}:</p><ul>{feats}</ul></div></article>'''
+<a class="b" href="{LP}">Jetzt starten</a><p class="hil"><i>{SP}</i>{p['hi']}</p><hr><p class="mono">{p['inc'].rstrip(':').upper()}:</p><ul>{feats}</ul></div></article>'''
     return f'''<div class="p1 {mod}"><h2 class="vt">Wähle den Plan, <span>der zu dir passt</span></h2><p class="vl">30 Tage Geld-zurück-Garantie · jederzeit kündbar</p>{seg('p1s')}<div class="p1g">{cards}</div></div>'''
 
 # ---------- P2 · Leuchtender Rahmen ----------

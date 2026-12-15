@@ -226,3 +226,9 @@ CSS += """
 CSS += """
 .vt2 .vh+.vgh{border-top:0}
 """
+CSS += """
+@media(max-width:900px){.vt2 .vr .vc{padding:12px 3px}.vt2 .ok i,.vt2 .vtx{font-size:11px;line-height:1.3;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}.vt2 .vr .f span{hyphens:auto;-webkit-hyphens:auto}}
+"""
+CSS += """
+@media(max-width:900px){.wp .vgh{background:linear-gradient(90deg,transparent calc(2.2/4.2*100%),rgba(1,119,252,.05) 0,rgba(1,119,252,.05) calc(3.2/4.2*100%),transparent 0)}}
+"""
