@@ -313,11 +313,11 @@ ${b.nav.map(([t, h]) => `   <a href="${h}">${t}</a>`).join('\n')}
 </header>
 ${b.sections.map((k) => sections[k]()).join('\n')}
 
-<div class="ftv" id="fl-fuss"><div class="wrap">
+${b.footer.html ? `<div class="ftv ftx" id="fl-fuss"><div class="wrap">${b.footer.html.replace('{{LOC}}', footLoc(b.footer, false))}</div></div>` : `<div class="ftv" id="fl-fuss"><div class="wrap">
 ${b.footer.liveLegal ? footerF0(b, u) : ''}
 ${b.footer.only === 'f1' ? '' : footerF6(b, u)}
 ${footerF1(b, u)}
-</div></div>
+</div></div>`}
 ${b.footer.only ? '' : `<div class="ftsw" id="ftsw" aria-label="Footer-Variante wählen"><span>Footer</span>${b.footer.liveLegal ? '<button type="button" data-f="f0">Live</button>' : ''}<button type="button" data-f="f6" class="on">F6</button><button type="button" data-f="f1">F1</button></div>`}
 
 <script>

@@ -27,7 +27,7 @@ def trust(cls=''): return f'<span class="trs {cls}">' + ''.join(f'<span>{SH}{t}<
 COPY = '<span class="cp">© 2026 DeinPush. Alle Rechte vorbehalten.</span>'
 LOGO = '<a href="index.html#start" style="display:inline-block;line-height:0"><img class="lg" src="deinpush-logo.svg" alt="DeinPush"></a>'
 ICONS = ''.join(f'<img src="{f}-a.svg" alt="">' for f, _ in PLATS)
-BTN = f'<a class="fbtn" href="https://deinpush.de/start#fl-plattform">Konto erstellen {ARROW}</a>'
+BTN = f'<a class="fbtn" href="https://deinpush.de/start#fl-plattform">Jetzt starten {ARROW}</a>'
 
 V = []
 # 1 CTA-Leiste oben im Footer
@@ -191,3 +191,16 @@ def page8():
 <div class="vhead"><h1>Footer · Runde 8</h1><p>F1 (grau) ist die Basis. F6, F7 und F9 haben die Vertrauens-Punkte als eigene Spalte wie Produkt, Hilfe und Rechtliches.</p><nav><a href="index.html">Zur Seite</a><a href="footer-runde-7.html">Runde 7</a></nav></div>{body}<div style="height:80px"></div></body></html>'''
 open(R + 'footer-runde-8.html', 'w').write(page8())
 print('f8 ok')
+
+# ---- F9 für die Seite ----
+def f9_page():
+    h = [x for x in V8 if x[0] == 'F9'][0][2]
+    h = h.replace('index.html#', '#').replace(LOC, '{{LOC}}')
+    h = h.replace('<a href="#start" style=', '<a href="#top" style=')
+    return h + f'<p class="legal-out">{LEGAL}</p>'
+open(R + 'build/brands/dp-footer.html', 'w').write(f9_page())
+import re as _re
+page_css = CSS.split('.fx{--n:', 1)[1]
+page_css = '.fx{--n:' + page_css
+open(R + 'themes/dp-footer.css', 'w').write('/* Footer F9, erzeugt von tools/footer7.py */\n' + page_css + CSS8 + '\n.ftx .fx{overflow:visible}.ftx .wrap{padding-top:0}.ftx .legal-out{margin:14px 4px 0}\n.ftv.ftx footer.fx.v9{padding:120px 56px 0}\n@media(max-width:1000px){.ftv.ftx footer.fx.v9{padding:36px 24px 0}}\n')
+print('f9 page ok')

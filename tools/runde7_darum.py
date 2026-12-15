@@ -52,30 +52,32 @@ BASE = '''
 
 # ---------- A · Planung ohne Chaos ----------
 A_CSS = '''
-.a1{left:56px;top:52px;width:688px;height:560px;padding:34px 36px}
+.a1{left:56px;top:26px;width:688px;padding:28px 34px 28px}
 .a1 .seg{display:flex;gap:4px;padding:6px;border-radius:18px;background:#F1F4F9}
 .a1 .seg span{width:58px;height:46px;display:grid;place-items:center;border-radius:13px;font-weight:700;font-size:21px;color:#8A92A8}
 .a1 .seg .on{background:#fff;color:#0177FC;box-shadow:0 3px 8px rgba(10,40,110,.12)}
-.a1 .hr{margin:26px 0 22px}
+.a1 .hr{margin:20px 0 18px}
 .a1 .dy{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px}
 .a1 .dl small{display:block;font-weight:800;font-size:20px;letter-spacing:.06em;color:#0177FC}
 .a1 .dl b{display:block;margin-top:4px;font-weight:800;font-size:44px;line-height:1}
 .a1 .dy.fd .dl small,.a1 .dy.fd .dl b{color:#9AA2B6}
-.a1 .ev{position:relative;display:flex;align-items:center;gap:18px;padding:18px 22px 18px 30px;border-radius:22px;background:#F6F8FC}
+.a1 .ev{position:relative;display:flex;align-items:center;gap:16px;padding:13px 18px 13px 28px;border-radius:22px;background:#F6F8FC}
 .a1 .ev+.ev,.a1 .nw+.ev{margin-top:12px}
-.a1 .ev::before{content:"";position:absolute;left:12px;top:18px;bottom:18px;width:6px;border-radius:4px;background:#C9D3E5}
-.a1 .ev .ic{flex:none;width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #EAEEF5}
+.a1 .ev::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:6px;border-radius:4px;background:#C9D3E5}
+.a1 .ev .ic{flex:none;width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #EAEEF5}
 .a1 .ev .ic img{width:32px;height:32px}
+.a1 .ev .ic img[src*="tiktok"]{width:40px;height:40px}
+.a1 .ev .ic img[src*="youtube"]{width:42px;height:42px}
 .a1 .ev .tx{flex:1;min-width:0}
-.a1 .ev b{display:block;font-weight:800;font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a1 .ev b{display:block;font-weight:800;font-size:25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .a1 .ev em{display:block;margin-top:6px;font-style:normal;font-weight:600;font-size:21px;color:#7D849B}
 .a1 .ev.dn b{color:#7D849B}.a1 .ev.dn::before{background:#9FD9B6}
 .a1 .ev.on{background:#EAF2FE;box-shadow:inset 0 0 0 2px #C6DCFD}.a1 .ev.on::before{background:#0177FC}.a1 .ev.on b{color:#0B4FB8}
-.a1 .nw{display:flex;align-items:center;gap:0;margin:14px 0 2px}
+.a1 .nw{display:flex;align-items:center;gap:0;margin:10px 0 0}
 .a1 .nw i{width:20px;height:20px;border-radius:50%;background:#0177FC;box-shadow:0 0 0 7px rgba(1,119,252,.18)}
 .a1 .nw u{flex:1;height:4px;background:#0177FC;border-radius:3px}
 .a1 .nw span{padding:7px 12px;border-radius:10px;background:#0177FC;color:#fff;font-weight:800;font-size:19px}
-.a1 .dy.fd{margin-top:20px;padding-top:20px;border-top:2px solid #EEF1F6;opacity:.75}
+.a1 .dy.fd{margin-top:16px;padding-top:16px;border-top:2px solid #EEF1F6;opacity:.8}
 '''
 A_HTML = f'''<div class="p a1"><div class="hd"><span class="t">Diese Woche</span><div class="seg"><span>Mi</span><span class="on">Do</span><span>Fr</span><span>Sa</span></div></div><div class="hr"></div>
 <div class="dy"><div class="dl"><small>DO</small><b>14</b></div><div>
@@ -139,7 +141,7 @@ C_CSS = '''
 .c1{left:44px;top:28px;width:712px;height:560px;padding:0 18px 18px;border-radius:30px}
 .c1 .bar{display:grid;grid-template-columns:90px 1fr 90px;align-items:center;height:70px}
 .c1 .bar .dt{display:flex;gap:10px}.c1 .bar .dt i{width:16px;height:16px;border-radius:50%;background:#E1E6EF}
-.c1 .url{justify-self:center;display:flex;align-items:center;gap:12px;height:48px;padding:0 18px;border-radius:14px;background:#F3F5F9;font-weight:700;font-size:21px}
+.c1 .url{justify-self:center;display:flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:12px;background:#F3F5F9;font-weight:700;font-size:21px}
 .c1 .url .lk{width:20px;height:20px;color:#16A34A}.c1 .url .rl{width:20px;height:20px;color:#9AA2B6;margin-left:6px}
 .c1 .in{height:480px;border-radius:20px;background:linear-gradient(180deg,#EDF3FD,#E4ECFA);display:flex;justify-content:center;padding-top:24px}
 .c1 .md{width:480px;height:max-content;padding:28px 34px 24px;border-radius:26px;background:#fff;box-shadow:0 0 0 2px #E1E8F4,0 26px 50px -26px rgba(10,40,110,.35);text-align:center}
@@ -402,7 +404,7 @@ R8_CSS = '''
 .d6 .ki{width:max-content;margin:16px auto 0;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:99px;background:#00053D;color:#fff;font-weight:700;font-size:20px;white-space:nowrap;box-shadow:0 16px 30px -14px rgba(0,5,61,.6)}.d6 .ki svg{width:22px;height:22px;color:#5EA2FF}
 
 /* E4 · Editor mit Hook, Text, Hashtags */
-.e4{left:44px;top:40px;width:712px;height:560px;padding:28px 30px}
+.e4{left:44px;top:28px;width:712px;height:560px;padding:28px 30px}
 .e4 .bd{display:flex;gap:24px;margin-top:20px}
 .e4 .im{position:relative;flex:none;width:200px;height:290px;border-radius:20px;overflow:hidden}.e4 .im img{width:100%;height:100%;object-fit:cover}
 .e4 .im u{position:absolute;left:10px;bottom:10px;padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.94);color:#00053D;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.04em}
@@ -414,7 +416,7 @@ R8_CSS = '''
 .e4 .fd.on{box-shadow:inset 0 0 0 2.5px #0177FC,0 0 0 6px rgba(1,119,252,.12)}
 .e4 .fd.on p i{display:inline-block;width:3px;height:24px;margin-left:3px;vertical-align:-4px;background:#0177FC;border-radius:2px}
 .e4 .hs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.e4 .hs span{padding:8px 12px;border-radius:10px;background:#EAF2FE;color:#0B4FB8;font-weight:700;font-size:18px}
-.e4 .bts{display:flex;gap:12px;margin-top:18px}.e4 .bts .btn{flex:1;height:64px;font-size:23px}.e4 .bts .btn.gh{background:#F1F4F9;color:#00053D;box-shadow:none}
+.e4 .bts{display:flex;gap:12px;margin-top:14px}.e4 .bts .btn{flex:1;height:54px;font-size:25px;border-radius:16px}.e4 .bts .btn svg{width:28px;height:28px}.e4 .bts .btn.gh{background:#F1F4F9;color:#00053D;box-shadow:none}
 
 /* E5 · Beitragsvorschau mit Ton-Auswahl */
 .e5{left:56px;top:34px;width:430px;height:600px;padding:0;overflow:hidden}
@@ -577,7 +579,7 @@ VARIANTS8 = [
 KIX = open(os.path.join(os.path.dirname(__file__), '..', 'ki-spark.svg')).read()
 KIX = re.sub(r'<svg[^>]*>', '<svg viewBox="0 0 24 26" fill="currentColor">', KIX, 1).replace('fill="#0176FB"', '').strip()
 CHR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>'
-RLD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg>'
+RLD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/></svg>'
 CLK2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
 KIP = f'<span class="pl b kx">{KIX}KI</span>'
 R9_CSS = '''
@@ -604,7 +606,7 @@ R9_CSS = '''
 .e4 .gl{position:relative;flex:none;width:200px;height:290px;padding:4px;border-radius:22px;background:linear-gradient(135deg,#0177FC,#8B5CF6,#EC4899)}
 .e4 .gl .im{width:100%;height:100%;border-radius:18px}
 .e4 .gl .kb2{position:absolute;left:14px;top:14px;z-index:1;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.94);color:#7C3AED;font-weight:800;font-size:16px}.e4 .gl .kb2 svg{width:18px;height:20px}
-.e4 .gl .rg{position:absolute;right:14px;bottom:14px;z-index:1;width:44px;height:44px;border-radius:50%;background:#fff;color:#00053D;display:grid;place-items:center;box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}.e4 .gl .rg svg{width:22px;height:22px}
+.e4 .gl .rg{position:absolute;right:14px;bottom:14px;z-index:1;width:44px;height:44px;border-radius:50%;background:#fff;color:#00053D;display:grid;place-items:center;box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}.e4 .gl .rg svg{width:24px;height:24px}
 /* H · Montag + Agentur */
 .h1{left:64px;top:36px;width:672px;height:560px;padding:28px 32px}
 .h1 .sl{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center}
@@ -618,9 +620,9 @@ R9_CSS = '''
 .h1 .ev em{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-weight:800;font-size:17px;color:#0177FC}.h1 .ev em svg{width:18px;height:20px}
 .h1 .fr{justify-content:center;gap:12px;height:96px;background:repeating-linear-gradient(135deg,#E9F8EF 0 14px,#F2FBF5 14px 28px);box-shadow:inset 0 0 0 2.5px #BFE8CF;color:#127A3D}
 .h1 .fr b{font-size:28px}.h1 .fr span{font-weight:600;font-size:19px;color:#3E8B5D}
-.h1 .ft{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 18px;border-radius:18px;background:#00053D}
-.h1 .ft img{height:30px;width:auto;filter:brightness(0) invert(1)}.h1 .ft span{flex:1;font-weight:700;font-size:19px;color:#C9D2EA}
-.h1 .ft i{width:34px;height:34px;border-radius:50%;background:#16A34A;display:grid;place-items:center;color:#fff}.h1 .ft i svg{width:17px;height:17px}
+.h1 .ft{display:flex;align-items:center;gap:16px;margin-top:12px;padding:15px 18px;border-radius:18px;background:#00053D}
+.h1 .ft img{height:38px;width:auto;filter:brightness(0) invert(1)}.h1 .ft span{flex:1;font-weight:700;font-size:23px;color:#DCE3F5}
+.h1 .ft i{width:42px;height:42px;border-radius:50%;background:#16A34A;display:grid;place-items:center;color:#fff}.h1 .ft i svg{width:21px;height:21px}
 .h2{left:40px;top:40px;width:720px;padding:28px 30px 30px}
 .h2 .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
 .h2 .lb{font-weight:800;font-size:17px;letter-spacing:.08em;color:#9AA2B6;margin-bottom:12px}
@@ -701,6 +703,7 @@ PV = {
     'a': lambda dur: f'<i class="pv2">{PLAY}{dur}</i>',
     'b': lambda dur: f'<i class="pv3">{REELS}</i>',
     'c': lambda dur: '<u class="fmt">REEL</u>',
+    'd': lambda dur: '',
 }
 def d10(kind):
     def row(img, h, fmt, plat, val, tr, dur, top=False):
@@ -729,4 +732,4 @@ VARIANTS10 = [
     ('Content per KI', [('E7.5', 'mit deinem Foto, Text passend zum Outfit', E10_HTML)]),
     ('Spart Zeit und Geld', [('H2€', 'H2, oben rechts €-Stufen (1 grün, 3 grau)', H2E_HTML), ('H2✓', 'H2, oben rechts Abzeichen wie in H1', H2B_HTML)]),
 ]
-PAGE = [A_HTML, b1('pill'), C_HTML, d10('c'), E10_HTML, H2B_HTML]
+PAGE = [A_HTML, b1('pill'), C_HTML, d10('d'), E10_HTML, H2B_HTML]

@@ -292,4 +292,7 @@
 /* Footer: gleiche Rundung wie der Abschluss-Banner (18px) */
 .ftv footer.f1{border-radius:18px}
 .ftv a.lgl{display:inline-block;line-height:0}
-#fl-ablauf .mock .art:has(.z-r3x),#fl-ablauf .mock .art:has(.z-r5x){min-height:clamp(320px,36vw,510px)}
+#fl-ablauf .mock .art:has(.z-r3x),#fl-ablauf .mock .art:has(.z-r5x){min-height:clamp(320px,36vw,510px);aspect-ratio:auto!important;width:100%;max-width:100%;box-sizing:border-box}
+/* FAQ → Banner genauso weit wie Banner → Footer */
+@media(min-width:768px){#fl-fragen{padding-bottom:80px!important}.final2{padding-top:40px!important}}
+@media(max-width:767px){#fl-fragen{padding-bottom:48px!important}.final2{padding-top:24px!important}}
