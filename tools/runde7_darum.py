@@ -352,3 +352,223 @@ VARIANTS = [
         ('F3', 'Vier Apps fließen in ein Konto', F3_HTML),
     ]),
 ]
+
+# =================== Runde 8 ===================
+CMT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4Z"/></svg>'
+TRD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg>'
+CAL2 = I_CAL
+R8_CSS = '''
+/* D4 · Liste mit Beitragsbildern */
+.d4{left:64px;top:22px;width:672px;height:560px;padding:30px 32px}
+.d4 .tb{display:flex;gap:6px;margin-top:18px;padding:6px;border-radius:16px;background:#F1F4F9}
+.d4 .tb span{flex:1;display:grid;place-items:center;height:44px;border-radius:12px;font-weight:700;font-size:21px;color:#7D849B}
+.d4 .tb .on{background:#fff;color:#00053D;box-shadow:0 3px 8px rgba(10,40,110,.12)}
+.d4 .rw{display:flex;align-items:center;gap:18px;margin-top:10px;padding:10px 18px 10px 10px;border-radius:20px;box-shadow:inset 0 0 0 2px #EDF0F6}
+.d4 .rw.top{background:#F3F8FF;box-shadow:inset 0 0 0 2.5px #0177FC}
+.d4 .th{position:relative;flex:none;width:68px;height:82px;border-radius:13px;overflow:hidden}.d4 .th img{width:100%;height:100%;object-fit:cover}
+.d4 .th i{position:absolute;left:6px;top:6px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:#00053D}.d4 .th i svg{width:12px;height:12px;margin-left:2px}
+.d4 .tx{flex:1;min-width:0}.d4 .tx b{display:block;font-weight:800;font-size:26px}
+.d4 .tx small{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:600;font-size:20px;color:#7D849B}.d4 .tx small .pi{width:24px;height:24px}
+.d4 .st2{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.d4 .st2 b{display:flex;align-items:center;gap:7px;font-weight:800;font-size:25px}.d4 .st2 b svg{width:22px;height:22px;color:#F2456B}
+.d4 .rw:not(.top) .st2 b svg{color:#C9CFDB}
+.d4 .ki{display:flex;align-items:center;gap:14px;margin-top:14px;padding:13px 16px;border-radius:18px;background:#00053D;color:#fff;font-weight:700;font-size:21px}
+.d4 .ki i{flex:none;width:40px;height:40px;border-radius:12px;background:#0177FC;display:grid;place-items:center}.d4 .ki i svg{width:22px;height:22px}
+
+/* D5 · Ranking mit Balken + KI-Sprechblase */
+.d5{left:64px;top:40px;width:672px;height:560px;padding:30px 32px}
+.d5 .hr{margin:22px 0 8px}
+.d5 .rw{display:grid;grid-template-columns:40px 64px 1fr auto;align-items:center;gap:16px;padding:14px 0}
+.d5 .rw+.rw{border-top:2px solid #F1F3F8}
+.d5 .rw>i{font-style:normal;font-weight:800;font-size:26px;color:#B3BACB;text-align:center}.d5 .rw.top>i{color:#0177FC}
+.d5 .rw img{width:64px;height:64px;border-radius:16px;object-fit:cover}
+.d5 .rw b{display:block;font-weight:800;font-size:25px}
+.d5 .bar{display:block;height:12px;margin-top:10px;border-radius:8px;background:#EEF2F8;overflow:hidden}.d5 .bar u{display:block;height:100%;border-radius:8px;background:#B9D3FB}
+.d5 .rw.top .bar u{background:linear-gradient(90deg,#0177FC,#5EA2FF)}
+.d5 .rw em{font-style:normal;font-weight:800;font-size:24px}.d5 .rw:not(.top) em{color:#7D849B}
+.d5 .bub{position:relative;margin:6px 0 0 120px;padding:16px 20px;border-radius:6px 20px 20px 20px;background:#EAF2FE;color:#0B3F95;font-weight:700;font-size:21px;line-height:1.35;display:flex;gap:12px}.d5 .bub svg{flex:none;width:24px;height:24px;color:#0177FC;margin-top:2px}
+
+/* D6 · Zwei Top-Beiträge als Karten */
+.d6{left:48px;top:40px;width:704px;height:560px;padding:28px 30px}
+.d6 .gd{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.d6 .cd{border-radius:22px;padding:10px;box-shadow:inset 0 0 0 2px #EDF0F6}
+.d6 .cd.top{box-shadow:inset 0 0 0 3px #0177FC;background:#F7FAFF}
+.d6 .im{position:relative;height:200px;border-radius:15px;overflow:hidden}.d6 .im img{width:100%;height:100%;object-fit:cover}
+.d6 .im em{position:absolute;left:10px;top:10px;padding:7px 11px;border-radius:10px;background:#0177FC;color:#fff;font-style:normal;font-weight:800;font-size:18px}
+.d6 .im span{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center}.d6 .im span img{width:24px;height:24px}
+.d6 .cd b{display:block;margin:12px 6px 0;font-weight:800;font-size:23px}
+.d6 .ms{display:flex;gap:16px;margin:8px 6px 4px;font-weight:700;font-size:19px;color:#7D849B}.d6 .ms span{display:inline-flex;align-items:center;gap:5px}.d6 .ms svg{width:18px;height:18px}
+.d6 .cd.top .ms .h svg{color:#F2456B}.d6 .cd.top .ms .h{color:#00053D}
+.d6 .ki{width:max-content;margin:16px auto 0;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:99px;background:#00053D;color:#fff;font-weight:700;font-size:20px;white-space:nowrap;box-shadow:0 16px 30px -14px rgba(0,5,61,.6)}.d6 .ki svg{width:22px;height:22px;color:#5EA2FF}
+
+/* E4 · Editor mit Hook, Text, Hashtags */
+.e4{left:44px;top:40px;width:712px;height:560px;padding:28px 30px}
+.e4 .bd{display:flex;gap:24px;margin-top:20px}
+.e4 .im{position:relative;flex:none;width:200px;height:290px;border-radius:20px;overflow:hidden}.e4 .im img{width:100%;height:100%;object-fit:cover}
+.e4 .im u{position:absolute;left:10px;bottom:10px;padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.94);color:#00053D;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.04em}
+.e4 .rt{flex:1;min-width:0}
+.e4 .fd{padding:13px 16px;border-radius:16px;box-shadow:inset 0 0 0 2px #E8ECF3}
+.e4 .fd+.fd{margin-top:12px}
+.e4 .fd small{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px;letter-spacing:.06em;color:#9AA2B6}.e4 .fd small svg{width:16px;height:16px;color:#0177FC}
+.e4 .fd p{margin-top:6px;font-weight:700;font-size:22px;line-height:1.35;color:#00053D}
+.e4 .fd.on{box-shadow:inset 0 0 0 2.5px #0177FC,0 0 0 6px rgba(1,119,252,.12)}
+.e4 .fd.on p i{display:inline-block;width:3px;height:24px;margin-left:3px;vertical-align:-4px;background:#0177FC;border-radius:2px}
+.e4 .hs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.e4 .hs span{padding:8px 12px;border-radius:10px;background:#EAF2FE;color:#0B4FB8;font-weight:700;font-size:18px}
+.e4 .bts{display:flex;gap:12px;margin-top:18px}.e4 .bts .btn{flex:1;height:64px;font-size:23px}.e4 .bts .btn.gh{background:#F1F4F9;color:#00053D;box-shadow:none}
+
+/* E5 · Beitragsvorschau mit Ton-Auswahl */
+.e5{left:56px;top:34px;width:430px;height:600px;padding:0;overflow:hidden}
+.e5 .ph{display:flex;align-items:center;gap:12px;padding:18px 20px}
+.e5 .ph img{width:44px;height:44px;border-radius:50%;object-fit:cover}.e5 .ph b{flex:1;font-weight:800;font-size:21px}.e5 .ph .pi{width:28px;height:28px}
+.e5 .im{height:300px}.e5 .im img{width:100%;height:100%;object-fit:cover}
+.e5 .cp{padding:16px 20px;font-weight:500;font-size:20px;line-height:1.45;color:#2A3150}.e5 .cp mark{background:#DCEAFE;color:#0B3F95;border-radius:5px;padding:1px 4px;font-weight:700}
+.e5b{left:440px;top:120px;width:310px;padding:22px}
+.e5b .lb{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px}.e5b .lb svg{width:22px;height:22px;color:#0177FC}
+.e5b .tn{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.e5b .tn span{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;background:#F5F7FB;font-weight:700;font-size:21px;color:#5D6680}
+.e5b .tn span.on{background:#EAF2FE;color:#0B4FB8;box-shadow:inset 0 0 0 2.5px #0177FC}.e5b .tn span.on svg{width:20px;height:20px;color:#0177FC}
+.e5b .btn{margin-top:16px;height:60px;font-size:22px}
+
+/* E6 · Format oben, Diashow-Bilder, Fortschritt */
+.e6{left:48px;top:40px;width:704px;height:560px;padding:28px 30px}
+.e6 .sg{display:flex;gap:6px;margin-top:20px;padding:6px;border-radius:16px;background:#F1F4F9}
+.e6 .sg span{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:12px;font-weight:700;font-size:21px;color:#7D849B}
+.e6 .sg .on{background:#fff;color:#0177FC;box-shadow:0 3px 8px rgba(10,40,110,.12)}
+.e6 .sl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.e6 .sl span{position:relative;height:170px;border-radius:16px;overflow:hidden;background:#F1F4F9}
+.e6 .sl img{width:100%;height:100%;object-fit:cover}
+.e6 .sl i{position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:#fff;color:#00053D;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px}
+.e6 .sl span.gen{background:linear-gradient(120deg,#E3EEFE,#F6F9FF 50%,#E3EEFE);display:grid;place-items:center;color:#0177FC;box-shadow:inset 0 0 0 2.5px #BFD7FC}.e6 .sl span.gen svg{width:36px;height:36px}
+.e6 .sl span.em{background:#fff;box-shadow:inset 0 0 0 2px #E1E6EF}
+.e6 .pr{display:flex;align-items:center;gap:16px;margin-top:20px}
+.e6 .pr .bar{flex:1;height:12px;border-radius:8px;background:#EEF2F8;overflow:hidden}.e6 .pr .bar u{display:block;width:60%;height:100%;background:#0177FC;border-radius:8px}
+.e6 .pr b{font-weight:800;font-size:21px;color:#0177FC;white-space:nowrap}
+.e6 .cap{margin-top:16px;padding:14px 18px;border-radius:16px;background:#F5F7FB;font-weight:600;font-size:21px;color:#2A3150}
+
+/* G1 · Wochen-Aufwand vorher/nachher */
+.g1{left:64px;top:56px;width:672px;padding:30px 32px 32px}
+.g1 .rw+.rw{margin-top:26px}
+.g1 .rw>b{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px}.g1 .rw>b img{height:30px;width:auto}
+.g1 .rw>b.mu{color:#7D849B}
+.g1 .br{display:flex;gap:5px;height:58px;margin-top:12px}
+.g1 .br span{display:flex;align-items:center;padding:0 14px;border-radius:12px;font-weight:700;font-size:19px;white-space:nowrap;overflow:hidden}
+.g1 .old span{background:#EEF1F6;color:#6E7890}
+.g1 .new span{background:#0177FC;color:#fff;justify-content:center}.g1 .new span svg{width:24px;height:24px;flex:none}.g1 .new span.fr{flex:1;background:#E6F6EC;color:#16A34A;box-shadow:inset 0 0 0 2px #BFE8CF;justify-content:center;gap:8px}.g1 .new span.fr svg{width:22px;height:22px}
+.g1 .lg2{display:flex;gap:20px;margin-top:24px;padding-top:20px;border-top:2px solid #F0F2F7;font-weight:600;font-size:19px;color:#7D849B}.g1 .lg2 span{display:flex;align-items:center;gap:8px}.g1 .lg2 i{width:16px;height:16px;border-radius:5px}
+
+/* G2 · Kostenvergleich ohne Zahlen */
+.g2{left:72px;top:48px;width:656px;padding:30px 32px 30px}
+.g2 .hr{margin:22px 0 8px}
+.g2 .rw{display:flex;align-items:center;gap:18px;padding:16px 4px}
+.g2 .rw+.rw{border-top:2px solid #F1F3F8}
+.g2 .rw .ic{flex:none;width:56px;height:56px;border-radius:16px;background:#F1F4F9;color:#9AA2B6;display:grid;place-items:center}.g2 .rw .ic svg{width:28px;height:28px}
+.g2 .rw .tx{flex:1}.g2 .rw .tx b{display:block;font-weight:800;font-size:24px;color:#5D6680}.g2 .rw .tx small{display:block;margin-top:5px;font-weight:600;font-size:19px;color:#9AA2B6}
+.g2 .eu{display:flex;gap:4px;font-weight:800;font-size:26px}.g2 .eu i{font-style:normal;color:#D5DAE4}.g2 .eu i.on{color:#F2456B}
+.g2 .rw.me{margin-top:10px;padding:18px 20px;border-radius:20px;background:#F3F8FF;box-shadow:inset 0 0 0 3px #0177FC;border:0}
+.g2 .rw.me .wm{height:36px;width:auto}.g2 .rw.me .ic img{width:30px;height:auto}.g2 .rw.me .tx b{color:#00053D}.g2 .rw.me .eu i.on{color:#16A34A}
+
+/* G3 · Dein Tag: KI erledigt, Zeit frei */
+.g3{left:64px;top:44px;width:672px;height:560px;padding:30px 32px}
+.g3 .tl{position:relative;margin-top:22px}
+.g3 .sl{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:stretch}
+.g3 .sl+.sl{margin-top:12px}
+.g3 .sl>small{padding-top:18px;font-weight:700;font-size:20px;color:#9AA2B6}
+.g3 .ev{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:#F5F7FB}
+.g3 .ev .ok{flex:none;width:38px;height:38px;border-radius:50%;background:#0177FC;color:#fff;display:grid;place-items:center}.g3 .ev .ok svg{width:18px;height:18px}
+.g3 .ev b{flex:1;font-weight:700;font-size:23px;color:#5D6680;text-decoration:line-through;text-decoration-color:#C3C9D6;text-decoration-thickness:2.5px}
+.g3 .ev em{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-weight:800;font-size:18px;color:#0177FC}.g3 .ev em svg{width:18px;height:18px}
+.g3 .free{height:150px;flex-direction:column;justify-content:center;gap:10px;background:repeating-linear-gradient(135deg,#E9F8EF 0 14px,#F2FBF5 14px 28px);box-shadow:inset 0 0 0 2.5px #BFE8CF}
+.g3 .free b{text-decoration:none;color:#127A3D;font-weight:800;font-size:28px;flex:none}.g3 .free span{font-weight:600;font-size:20px;color:#3E8B5D}
+
+/* G4 · Deine kleine Agentur */
+.g4{left:56px;top:44px;width:688px;padding:30px 32px 30px}
+.g4 .gd{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.g4 .rl{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:#F5F7FB}
+.g4 .rl .av{position:relative;flex:none;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#0177FC;box-shadow:0 0 0 2px #E3EAF5}.g4 .rl .av svg{width:28px;height:28px}
+.g4 .rl .av u{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;border-radius:50%;background:#0177FC;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #F5F7FB}.g4 .rl .av u svg{width:14px;height:14px}
+.g4 .rl b{display:block;font-weight:800;font-size:23px}.g4 .rl small{display:block;margin-top:5px;font-weight:600;font-size:18px;color:#7D849B}
+.g4 .ft{display:flex;align-items:center;gap:16px;margin-top:18px;padding:18px 22px;border-radius:20px;background:#00053D;color:#fff}
+.g4 .ft img{height:36px;width:auto;filter:brightness(0) invert(1)}.g4 .ft span{flex:1;font-weight:700;font-size:21px;color:#C9D2EA}
+.g4 .ft i{width:40px;height:40px;border-radius:50%;background:#16A34A;display:grid;place-items:center}.g4 .ft i svg{width:20px;height:20px;color:#fff}
+'''
+CSS = em(BASE + scope(A_CSS + B_CSS + C_CSS + D_CSS + E_CSS + F_CSS + R8_CSS))
+
+# --- D4
+def d4row(img, h, fmt, plat, val, tr, top=False):
+    return f'<div class="rw{" top" if top else ""}"><span class="th">{ph(img)}<i>{PLAY}</i></span><span class="tx"><b>{h}</b><small>{pi(plat)}{fmt}</small></span><span class="st2"><b>{HEART}{val}</b><span class="pl {"g" if top else "gr"}">{TRD}{tr}</span></span></div>'
+D4_HTML = f'''<div class="p d4"><div class="hd"><div><span class="t">Top in deiner Nische</span><span class="st">Fitness · letzte 30 Tage</span></div><span class="pl b">{SP}KI</span></div>
+<div class="tb"><span class="on">Reels</span><span>Karussell</span><span>Stories</span></div>
+{d4row("lena","@fitlab.berlin","Morgenroutine · 28 Sek.","instagram","12,4 Tsd.","3,2×",True)}{d4row("jonas","@studio.mira","3 Übungen · 41 Sek.","tiktok","8.200","1,9×")}
+<div class="ki"><i>{SP}</i>Kurze Reels mit Frage am Anfang laufen am besten</div></div>'''
+# --- D5
+def d5row(n, img, h, w, v, top=False):
+    return f'<div class="rw{" top" if top else ""}"><i>{n}</i>{ph(img)}<span><b>{h}</b><span class="bar"><u style="width:{w}%"></u></span></span><em>{v}</em></div>'
+D5_HTML = f'''<div class="p d5"><div class="hd"><div><span class="t">Wer gerade gewinnt</span><span class="st">Interaktionen pro Beitrag · Fitness</span></div><span class="pl b">{SP}KI-Analyse</span></div><div class="hr"></div>
+{d5row(1,"lena","@fitlab.berlin",92,"6,8 %",True)}
+<div class="bub">{SP}<span>Ihr Trick: die ersten 2 Sekunden stellen eine Frage.</span></div>
+{d5row(2,"jonas","@studio.mira",56,"4,1 %")}{d5row(3,"mia","@laufzeit",38,"2,9 %")}</div>'''
+# --- D6
+D6_HTML = f'''<div class="p d6"><div class="hd"><div><span class="t">Läuft gerade gut</span><span class="st">2 von 48 Beiträgen deiner Nische</span></div><span class="pl b">{SP}KI</span></div>
+<div class="gd"><div class="cd top"><div class="im">{ph("lena")}<em>Top 1</em><span><img src="instagram-a.svg" alt=""></span></div><b>@fitlab.berlin</b><div class="ms"><span class="h">{HEART}12,4 Tsd.</span><span>{CMT}890</span></div></div>
+<div class="cd"><div class="im">{ph("jonas")}<span><img src="tiktok-a.svg" alt=""></span></div><b>@studio.mira</b><div class="ms"><span class="h">{HEART}8.200</span><span>{CMT}420</span></div></div></div>
+<div class="ki">{SP}Muster erkannt: Hook in 2 Sek.</div></div>'''
+# --- E4
+E4_HTML = f'''<div class="p e4"><div class="hd"><div><span class="t">Entwurf · Café-Test</span><span class="st">von der KI vorbereitet</span></div><span class="pl b">{SP}KI</span></div>
+<div class="bd"><div class="im">{ph("luca")}<u>DIASHOW</u></div><div class="rt">
+<div class="fd"><small>{SP}HOOK</small><p>Bester Flat White der Stadt?</p></div>
+<div class="fd on"><small>{SP}TEXT</small><p>3 Cafés, 1 Nachmittag. Mein Ranking im Video<i></i></p></div>
+<div class="hs"><span>#café</span><span>#flatwhite</span><span>#berlin</span></div></div></div>
+<div class="bts"><div class="btn gh">Speichern</div><div class="btn">{CAL2}Einplanen</div></div></div>'''
+# --- E5
+E5_HTML = f'''<div class="p e5"><div class="ph">{ph("luca")}<b>dein.profil</b>{pi("instagram")}</div><div class="im">{ph("mia")}</div>
+<div class="cp"><mark>3 Cafés, 1 Nachmittag:</mark> Wo gibt’s den besten Flat White? ☕</div></div>
+<div class="p e5b"><div class="lb">{SP}Text umschreiben</div><div class="tn"><span>Sachlich</span><span class="on">Locker{CK}</span><span>Mit Humor</span></div><div class="btn">{SP}Übernehmen</div></div>'''
+# --- E6
+E6_HTML = f'''<div class="p e6"><div class="hd"><div><span class="t">Neuer Beitrag</span><span class="st">aus deiner Idee „Café-Test“</span></div><span class="pl b">{SP}KI</span></div>
+<div class="sg"><span>Reel</span><span class="on">Diashow</span><span>Story</span></div>
+<div class="sl"><span>{ph("luca")}<i>1</i></span><span>{ph("mia")}<i>2</i></span><span class="gen">{SP}</span><span class="em"></span></div>
+<div class="pr"><span class="bar"><u></u></span><b>Bild 3 von 5</b></div>
+<div class="cap">Text fertig · Musik folgt</div></div>'''
+# --- G1
+G1_HTML = f'''<div class="p g1"><div class="hd"><div><span class="t">Deine Woche</span><span class="st">Aufwand für Social Media</span></div></div>
+<div class="rw" style="margin-top:26px"><b class="mu">Vorher</b><div class="br old"><span style="flex:3">Recherche</span><span style="flex:3">Texte</span><span style="flex:2.4">Bilder</span><span style="flex:2">Planen</span></div></div>
+<div class="rw"><b><img src="deinpush-logo.svg" alt=""></b><div class="br new"><span style="flex:.7">{SP}</span><span style="flex:.7">{SP}</span><span style="flex:.7">{SP}</span><span class="fr" style="flex:2">{CK}Zeit für dich</span></div></div>
+<div class="lg2"><span><i style="background:#EEF1F6"></i>machst du selbst</span><span><i style="background:#0177FC"></i>übernimmt die KI</span></div></div>'''
+# --- G2
+def g2(icon, t, s, n):
+    return f'<div class="rw"><span class="ic">{icon}</span><span class="tx"><b>{t}</b><small>{s}</small></span><span class="eu">{"".join(f"<i class={chr(34)}on{chr(34)}>€</i>" if k < n else "<i>€</i>" for k in range(4))}</span></div>'
+G2_HTML = f'''<div class="p g2"><div class="hd"><div><span class="t">Was kostet Social Media?</span><span class="st">pro Monat, im Vergleich</span></div></div><div class="hr"></div>
+{g2(I_USR,"Teilzeitkraft","Social Media Manager",4)}{g2(I_PEN,"Mehrere Tools","Planung, Design, Analyse",3)}
+<div class="rw me"><span class="tx"><img class="wm" src="deinpush-logo.svg" alt=""><small>Analyse, KI-Content und Planung in einem Konto</small></span><span class="eu"><i class="on">€</i><i>€</i><i>€</i><i>€</i></span></div></div>'''
+# --- G3
+def g3(t, b): return f'<div class="sl"><small>{t}</small><div class="ev"><span class="ok">{CK}</span><b>{b}</b><em>{SP}KI</em></div></div>'
+G3_HTML = f'''<div class="p g3"><div class="hd"><div><span class="t">Dein Montag</span><span class="st">Social-Media-Aufgaben</span></div><span class="pl g">{CK}3 erledigt</span></div>
+<div class="tl">{g3("09:00","Trends recherchieren")}{g3("10:00","Texte schreiben")}
+<div class="sl"><small>11:00</small><div class="ev free"><b>Frei</b><span>Zeit für Kunden, Training oder Feierabend</span></div></div></div></div>'''
+# --- G4
+def g4(icon, t, s): return f'<div class="rl"><span class="av">{icon}<u>{SP}</u></span><span><b>{t}</b><small>{s}</small></span></div>'
+G4_HTML = f'''<div class="p g4"><div class="hd"><div><span class="t">Deine kleine Agentur</span><span class="st">jede Rolle übernimmt die KI</span></div></div>
+<div class="gd">{g4(I_BAR,"Analyse","Konkurrenz & Trends")}{g4(I_TXT,"Texte","Hooks & Captions")}{g4(I_PEN,"Design","Bilder & Diashows")}{g4(I_CAL,"Planung","Posten nach Plan")}</div>
+<div class="ft"><img src="deinpush-logo.svg" alt=""><span>ein Konto statt eines Teams</span><i>{CK}</i></div></div>'''
+
+VARIANTS8 = [
+    ('Klare Auswertungen', [('B1', 'gewählt: Auswahlfeld mit Symbol und Name (steht auf der Seite)', b1('pill'))]),
+    ('Konkurrenz im Blick', [
+        ('D1', 'bisher (steht auf der Seite)', D1_HTML),
+        ('D4', 'Beitragsbilder statt Avatare, Format-Tabs, Faktor „3,2×“, KI-Hinweis als dunkle Leiste', D4_HTML),
+        ('D5', 'Ranking mit Balken, KI erklärt den Trick direkt am Gewinner', D5_HTML),
+        ('D6', 'Zwei Top-Beiträge als Karten, KI-Muster als Pille', D6_HTML),
+    ]),
+    ('Content per KI', [
+        ('E1', 'bisher (steht auf der Seite)', E1_HTML),
+        ('E4', 'Editor: Hook, Text, Hashtags, Speichern / Einplanen', E4_HTML),
+        ('E5', 'Beitragsvorschau, daneben Ton wählen (sachlich, locker, Humor)', E5_HTML),
+        ('E6', 'Format oben, Diashow-Bilder entstehen, Fortschritt', E6_HTML),
+    ]),
+    ('Spart Zeit und Geld · neue Ideen', [
+        ('G1', 'Wochen-Aufwand: vorher alles selbst, jetzt KI-Teile und freie Zeit', G1_HTML),
+        ('G2', 'Kostenvergleich mit €-Stufen statt Preisen', G2_HTML),
+        ('G3', 'Dein Montag: KI hat erledigt, ab 11 Uhr frei', G3_HTML),
+        ('G4', 'Deine kleine Agentur: vier Rollen, ein Konto', G4_HTML),
+    ]),
+]

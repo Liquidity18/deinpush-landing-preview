@@ -74,3 +74,14 @@ w('schritte-runde-7.html', HEAD('DeinPush – Schritte, Runde 7') + f'''
 <div class="vhead"><h1>Schritte 02, 03, 05, 06 · Runde 7</h1><p>Je Schritt links die aktuelle Fassung (grau), daneben drei neue Varianten. Texte der Schritte bleiben gleich.</p>
 <nav><a href="index.html">Zur Seite</a><a href="darum-runde-7.html">Darum · Runde 7</a></nav></div>{body}<div style="height:80px"></div></body></html>''')
 print('ok', len(cur))
+
+# ---- Runde 8 ----
+body = ''
+for title, vs in D.VARIANTS8:
+    cl = ' four' if len(vs) == 4 else ''
+    body += f'<section class="vsec"><h2>{title}</h2><div id="fl-warum" class="why vw"><div class="vg{cl}">' + ''.join(
+        f'<div>{card(title.split(" · ")[0], h)}<p class="cap{" now" if "bisher" in t or "gewählt" in t else ""}"><b>{k}</b>{t}</p></div>' for k, t, h in vs) + '</div></div></section>'
+w('darum-runde-8.html', HEAD('DeinPush – Darum, Runde 8').replace('.vg.four{grid-template-columns:repeat(4,1fr)}', '.vg.four{grid-template-columns:repeat(2,minmax(0,1fr))}') + f"""
+<div class="vhead"><h1>Darum DeinPush · Runde 8</h1><p>B1 ist gesetzt. Konkurrenz und Content: links die bisherige Fassung (grau), daneben drei überarbeitete. Spart Zeit und Geld: vier neue Ideen.</p>
+<nav><a href="index.html">Zur Seite</a><a href="darum-runde-7.html">Runde 7</a></nav></div>{body}<div style="height:80px"></div></body></html>""")
+print('r8 ok')
