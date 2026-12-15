@@ -392,17 +392,17 @@ def r3row(img, t, plats, sub, right): return f'<div class="rw">{th8(img,False)}<
 OKR = f'<span class="ok">{CK}</span>'
 STEP = f'<div class="stp"><span class="d"><i>{CK}</i>Text</span><u class="d"></u><span class="a"><i><span class="sp"></span></i>Bilder</span><u></u><span><i></i>Musik</span></div>'
 S3E = f'''<div class="v7 r3x"><div class="hd3"><span class="rg">{ring(47.1)}<b>2/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>noch etwa 1 Minute</small></span></div><div class="hr"></div>
-{r3row("anna","Reel · Morgenroutine",("instagram","tiktok"),"Fertig",OKR)}
-<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bild 3 von 5",'<span class="pc">60 %</span>')}{STEP}</div>
-{r3row("luca","Story · Fragerunde",("instagram",),"Wartet",'<span class="wt"></span>')}</div>'''
+{r3row("sophie","Reel · Morgenroutine",("instagram","tiktok"),"Fertig",OKR)}
+<div class="ex">{r3row("sophie","Karussell · Café-Test",("instagram",),"Bild 3 von 5",'<span class="pc">60 %</span>')}{STEP}</div>
+{r3row("sophie","Story · Fragerunde",("instagram",),"Wartet",'<span class="wt"></span>')}</div>'''
 S3F = f'''<div class="v7 r3x"><div class="hd3"><span class="rg">{ring(47.1)}<b>2/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>noch etwa 1 Minute</small></span><span class="tg g">{CK}1 fertig</span></div><div class="hr"></div>
-{r3row("anna","Reel · Morgenroutine",("instagram","tiktok"),"Text, Bilder, Musik",OKR)}
-<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">3/5</span>')}<div class="mini"><span>{ph("mia")}</span><span>{ph("luca")}</span><span class="g">{SP}</span><span></span><span></span></div></div>
-{r3row("luca","Story · Fragerunde",("instagram",),"startet gleich",'<span class="wt"></span>')}</div>'''
+{r3row("sophie","Reel · Morgenroutine",("instagram","tiktok"),"Text, Bilder, Musik",OKR)}
+<div class="ex">{r3row("sophie","Karussell · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">3/5</span>')}<div class="mini"><span>{ph("mia")}</span><span>{ph("luca")}</span><span class="g">{SP}</span><span></span><span></span></div></div>
+{r3row("sophie","Story · Fragerunde",("instagram",),"startet gleich",'<span class="wt"></span>')}</div>'''
 S3G = f'''<div class="v7 r3x"><div class="nv"><div class="hd3"><span class="rg">{ring(47.1,"#5EA2FF","rgba(255,255,255,.15)")}<b>2/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>noch etwa 1 Minute</small></span></div><div class="seg3"><i><u style="width:100%"></u></i><i><u style="width:60%"></u></i><i></i></div></div>
-{r3row("anna","Reel · Morgenroutine",("instagram","tiktok"),"Fertig",OKR)}
-<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bild 3 von 5",'<span class="pc">60 %</span>')}<div class="lb"><u></u></div></div>
-{r3row("luca","Story · Fragerunde",("instagram",),"Wartet",'<span class="wt"></span>')}</div>'''
+{r3row("sophie","Reel · Morgenroutine",("instagram","tiktok"),"Fertig",OKR)}
+<div class="ex">{r3row("sophie","Karussell · Café-Test",("instagram",),"Bild 3 von 5",'<span class="pc">60 %</span>')}<div class="lb"><u></u></div></div>
+{r3row("sophie","Story · Fragerunde",("instagram",),"Wartet",'<span class="wt"></span>')}</div>'''
 
 # 5E–5F (aus 5B)
 DAYS = ['Mo','Di','Mi','Do','Fr','Sa','So']
@@ -423,7 +423,7 @@ S5E = f'''<div class="v7 r5x">{H("Interaktionen","diese Woche vs. Vorwoche",DD)}
 S5F = f'''<div class="v7 r5x">{H("Interaktionen","letzte 7 Tage",DD)}
 <div class="kp"><b>4.820</b><span class="tg g">{UP}24 %</span></div>
 {bars([34,46,40,58,92,70,62],None,4,"1.240",48,True)}
-<div class="best">{ph("anna")}<span class="tx"><b>Reel · Café-Test</b><small>Fr, 18:00 · stärkster Beitrag</small></span><span class="tg b">{TRD}2,1×</span></div>
+<div class="best">{ph("sophie")}<span class="tx"><b>Karussell · Café-Test</b><small>Fr, 18:00 · stärkster Beitrag</small></span><span class="tg b">{TRD}2,1×</span></div>
 <div class="note">Beispielhafte Darstellung.</div></div>'''
 # 5G–5H (aus 5D)
 def area(p, c='#0177FC', w=150, h=32):
@@ -446,7 +446,7 @@ S6E = f'''<div class="v7 r6x">{H("KI-Vorschlag","aus deinen Auswertungen",f'<spa
 <div class="ls">{r6e("luca","Neue Cafés in deiner Stadt","Fr, 18:00 · Reel",True)}{r6e("mia","Flat-White-Ranking","Di, 12:30 · Karussell")}{r6e("anna","Fragen zum Café-Test","Do, 19:00 · Story")}</div>
 <div class="bt">{CAL} Alle 3 einplanen</div></div>'''
 def r6f(t, on=False): return f'<div class="rw{" on" if on else ""}"><span class="rd">{CK if on else ""}</span><span class="tx"><b>{t}</b></span></div>'
-WK = ''.join(f'<span class="{c}">{d}<i>{im}</i></span>' for d, c, im in [('Mo','has',ph("anna")),('Di','',''),('Mi','has',ph("lena")),('Do','',''),('Fr','on',ph("luca")),('Sa','',''),('So','','')])
+WK = ''.join(f'<span class="{c}">{d}<i>{im}</i></span>' for d, c, im in [('Mo','has',ph("sophie")),('Di','',''),('Mi','has',ph("sophie")),('Do','',''),('Fr','on',''),('Sa','',''),('So','','')])
 S6F = f'''<div class="v7 r6x">{H("KI-Vorschlag","aus deinen Auswertungen",KI)}
 <div class="ms"><span class="ai">{SP}</span><p>Dein <b>Café-Test</b> lief gut. Soll ich daraus eine Serie machen?</p></div>
 <div class="ls">{r6f("Neue Cafés in deiner Stadt",True)}{r6f("Flat-White-Ranking")}{r6f("Café-Tour am Freitag")}</div>
@@ -520,16 +520,18 @@ S2F9 = f'''<div class="v7 r2x">{H("Ideen-Remix","Wähle Beiträge als Vorlage",K
 <div class="bt kx">{KIX} 2 Beiträge remixen</div></div>'''
 # 3F-Varianten
 HD3 = f'<div class="hd3"><span class="rg">{ring(47.1)}<b>2/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>noch etwa 1 Minute</small></span><span class="tg g">{CK}1 Beitrag fertig</span></div><div class="hr"></div>'
-DONE = r3row("anna","Reel · Morgenroutine",("instagram","tiktok"),"Text, Bilder, Musik",OKR)
-WAIT = r3row("luca","Story · Fragerunde",("instagram",),"startet gleich",'<span class="wt"></span>')
-STRIP = lambda nums=False: '<div class="strip">' + f'<span>{ph("mia")}<b>{CK}</b></span><span>{ph("luca")}<b>{CK}</b></span><span class="g">{KIX}</span>' + ''.join(f'<span>{"<em>"+str(n)+"</em>" if nums else ""}</span>' for n in (4,5)) + '</div>'
+DONE = r3row("sophie","Reel · Morgenroutine",("instagram","tiktok"),"Text, Bilder, Musik",OKR)
+WAIT = r3row("sophie","Story · Fragerunde",("instagram",),"startet gleich",'<span class="wt"></span>')
+CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:38%;height:38%"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1 1 2M12 3.5c0 1 1 1 1 2"/></svg>'
+CAF = lambda g: f'<span style="display:grid;place-items:center;background:{g}">{CUP}<b>{CK}</b></span>'
+STRIP = lambda nums=False: '<div class="strip">' + CAF('linear-gradient(135deg,#D6A877,#8A5A36)') + CAF('linear-gradient(135deg,#B98A62,#5E3B24)') + f'<span class="g">{KIX}</span>' + ''.join(f'<span>{"<em>"+str(n)+"</em>" if nums else ""}</span>' for n in (4,5)) + '</div>'
 S3F1 = f'''<div class="v7 r3x">{HD3}{DONE}
-<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">60 %</span>')}{STRIP(True)}<div class="sub2"><span>Bilder: 2 von 5 fertig</span><b>Bild 3 entsteht</b></div></div>{WAIT}</div>'''
+<div class="ex">{r3row("sophie","Karussell · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">60 %</span>')}{STRIP(True)}<div class="sub2"><span>Bilder: 2 von 5 fertig</span><b>Bild 3 entsteht</b></div></div>{WAIT}</div>'''
 S3F2 = f'''<div class="v7 r3x">{HD3}{DONE}
-<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bild 3 von 5",'<span class="pc">60 %</span>')}<div class="big2"><span class="pv">{KIX}<small>Bild 3</small></span><span class="sm"><span>{ph("mia")}</span><span>{ph("luca")}</span><span></span><span></span></span></div>
+<div class="ex">{r3row("sophie","Karussell · Café-Test",("instagram",),"Bild 3 von 5",'<span class="pc">60 %</span>')}<div class="big2"><span class="pv">{KIX}<small>Bild 3</small></span><span class="sm"><span>{ph("mia")}</span><span>{ph("luca")}</span><span></span><span></span></span></div>
 <div class="chs"><span class="d">{CK}Text</span><span class="a"><i class="sp"></i>Bilder</span><span class="w">Musik</span></div></div>{WAIT}</div>'''
 S3F3 = f'''<div class="v7 r3x"><div class="nv"><div class="hd3"><span class="rg">{ring(47.1,"#5EA2FF","rgba(255,255,255,.15)")}<b>2/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>noch etwa 1 Minute</small></span></div><div class="seg3"><i><u style="width:100%"></u></i><i><u style="width:60%"></u></i><i></i></div></div>
-{DONE}<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bild 3 von 5",'<span class="pc">60 %</span>')}{STRIP()}</div>{WAIT}</div>'''
+{DONE}<div class="ex">{r3row("sophie","Karussell · Café-Test",("instagram",),"Bild 3 von 5",'<span class="pc">60 %</span>')}{STRIP()}</div>{WAIT}</div>'''
 # 5F-Varianten
 def bars2(cur, on=4, tip=None, avg=None, cls='solo', vals=None):
     out = ''
@@ -544,15 +546,15 @@ B7 = [34,46,40,58,92,70,62]
 S5F1 = f'''<div class="v7 r5x">{H("Interaktionen","letzte 7 Tage",DD)}
 <div class="kp"><b>4.820</b><span class="tg g">{UP}24 %</span></div>
 {bars2(B7,4,"1.240",48,"solo rd")}
-<div class="best hl">{ph("anna")}<span class="tx"><b>Reel · Café-Test</b><small>Fr, 18:00 · 2,1× dein Schnitt</small></span><span class="go">Ansehen</span></div></div>'''
+<div class="best hl">{ph("sophie")}<span class="tx"><b>Karussell · Café-Test</b><small>Fr, 18:00 · 2,1× dein Schnitt</small></span><span class="go">Ansehen</span></div></div>'''
 S5F2 = f'''<div class="v7 r5x">{H("Interaktionen","letzte 7 Tage",DD)}
 <div class="kp"><b>4.820</b><span class="tg g">{UP}24 %</span></div>
 {bars2(B7,4,None,48,"solo rd",["","","","","1.240","",""])}
-<div class="best">{ph("anna")}<span class="tx"><b>Reel · Café-Test</b><span class="ms">{mets("1.240","89",True)}</span></span><span class="tg b">{TRD}2,1×</span></div></div>'''
+<div class="best">{ph("sophie")}<span class="tx"><b>Karussell · Café-Test</b><span class="ms">{mets("1.240","89",True)}</span></span><span class="tg b">{TRD}2,1×</span></div></div>'''
 S5F3 = f'''<div class="v7 r5x">{H("Interaktionen","letzte 7 Tage",DD)}
 {bars2(B7,4,"1.240",48,"solo rd")}
 <div class="pls"><span><small>Ø pro Tag</small><b>520</b></span><span><small>Bester Tag</small><b>Freitag<em>+138 %</em></b></span></div>
-<div class="best">{ph("anna")}<span class="tx"><b>Reel · Café-Test</b><small>dein stärkster Beitrag</small></span><span class="go">Ansehen</span></div></div>'''
+<div class="best">{ph("sophie")}<span class="tx"><b>Karussell · Café-Test</b><small>dein stärkster Beitrag</small></span><span class="go">Ansehen</span></div></div>'''
 # 5D/5H-Varianten
 AR = [(0,46),(50,40),(100,43),(150,30),(200,12),(250,20),(300,8)]
 AR2 = [(0,48),(50,46),(100,40),(150,42),(200,34),(250,36),(300,30)]
@@ -585,7 +587,7 @@ VARIANTS9 = [
 # =================== Runde 11 · auf der Seite ===================
 HD3P = f'<div class="hd3"><span class="rg">{ring(31.4)}<b>1/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>1 von 3 fertig · noch etwa 1 Minute</small></span></div><div class="hr" style="margin:10px 0 6px"></div>'
 S3F1P = f'''<div class="v7 r3x">{HD3P}{DONE}
-<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">60 %</span>')}{STRIP(True)}<div class="sub2"><span>Bilder: 2 von 5 fertig</span><b>Bild 3 entsteht</b></div></div>{WAIT}</div>'''
+<div class="ex">{r3row("sophie","Karussell · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">60 %</span>')}{STRIP(True)}<div class="sub2"><span>Bilder: 2 von 5 fertig</span><b>Bild 3 entsteht</b></div></div>{WAIT}</div>'''
 
 # =================== Runde 12 · Feinschliff ===================
 CKB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>'

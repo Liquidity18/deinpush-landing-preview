@@ -83,7 +83,7 @@ A_HTML = f'''<div class="p a1"><div class="hd"><span class="t">Diese Woche</span
 <div class="dy"><div class="dl"><small>DO</small><b>14</b></div><div>
 <div class="ev dn"><span class="ic"><img src="instagram-a.svg" alt=""></span><span class="tx"><b>Reel · Workout</b><em>16:00</em></span><span class="pl g">{CK}Gepostet</span></div>
 <div class="nw"><i></i><u></u><span>17:42</span></div>
-<div class="ev on"><span class="ic"><img src="tiktok-a.svg" alt=""></span><span class="tx"><b>Karussell · Café-Test</b><em>19:30</em></span><span class="pl bf">Geplant</span></div>
+<div class="ev on"><span class="ic"><img src="instagram-a.svg" alt=""></span><span class="tx"><b>Karussell · Café-Test</b><em>19:30</em></span><span class="pl bf">Geplant</span></div>
 </div></div>
 <div class="dy fd"><div class="dl"><small>FR</small><b>15</b></div><div><div class="ev"><span class="ic"><img src="youtube-a.svg" alt=""></span><span class="tx"><b>Short · 3 Tipps</b><em>12:00</em></span><span class="pl gr">Entwurf</span></div></div></div>
 </div>'''
@@ -133,7 +133,7 @@ def b1(sel='pill', title=True):
     menu = (f'<div class="mn"><span class="on">{pi("instagram")}Instagram{CK}</span><span>{pi("tiktok")}TikTok</span><span>{pi("youtube")}YouTube</span><span>{pi("facebook")}Facebook</span></div>' if sel == 'open' else '')
     return f'''<div class="p b1">{head}{menu}
 <div class="kp"><b>4.820</b><span class="pl g">{UP}24 %</span></div>
-<div class="ch">{CHART}<div class="tip">{ph("anna")}<div><b>Reel · Café-Test</b><small>dein stärkster Beitrag</small></div></div></div>
+<div class="ch">{CHART}<div class="tip">{ph("sophie")}<div><b>Karussell · Café-Test</b><small>dein stärkster Beitrag</small></div></div></div>
 <div class="ax"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span class="on">Fr</span><span>Sa</span><span>So</span></div></div>'''
 
 # ---------- C · Sichere Anbindung ----------
@@ -156,7 +156,7 @@ C_CSS = '''
 '''
 IGW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>'
 TTW = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3.2c-1.5.1-2.8-.3-4-1.1v6.3c0 3.6-2.8 5.7-5.8 5.7-3.3 0-5.6-2.6-5.6-5.6 0-3.4 3-6 6.6-5.5v3.3c-1.6-.4-3.3.6-3.3 2.3 0 1.3 1 2.3 2.3 2.3 1.4 0 2.4-1 2.4-2.6V3Z"/></svg>'
-C_HTML = f'''<div class="p c1"><div class="bar"><span class="dt"><i></i><i></i><i></i></span><span class="url"><span class="lk">{LOCK}</span>dein-push.de<span class="rl">{RELOAD}</span></span><span></span></div>
+C_HTML = f'''<div class="p c1"><div class="bar"><span class="dt"><i></i><i></i><i></i></span><span class="url"><span class="lk">{LOCK}</span>deinpush.de<span class="rl">{RELOAD}</span></span><span></span></div>
 <div class="in"><div class="md"><img class="lg" src="deinpush-logo.svg" alt=""><p>Mit deinem Konto verbinden</p>
 <div class="ob ig">{IGW}Mit Instagram fortfahren</div><div class="ob tt">{TTW}Mit TikTok fortfahren</div>
 <div class="sc">{LOCK}Anmeldung direkt bei der Plattform</div></div></div></div>'''
@@ -500,7 +500,7 @@ def d4row(img, h, fmt, plat, val, tr, top=False):
     return f'<div class="rw{" top" if top else ""}"><span class="th">{ph(img)}<i>{PLAY}</i></span><span class="tx"><b>{h}</b><small>{pi(plat)}{fmt}</small></span><span class="st2"><b>{HEART}{val}</b><span class="pl {"g" if top else "gr"}">{TRD}{tr}</span></span></div>'
 D4_HTML = f'''<div class="p d4"><div class="hd"><div><span class="t">Top in deiner Nische</span><span class="st">Fitness · letzte 30 Tage</span></div><span class="pl b">{SP}KI</span></div>
 <div class="tb"><span class="on">Reels</span><span>Karussell</span><span>Stories</span></div>
-{d4row("lena","@fitlab.berlin","Morgenroutine · 28 Sek.","instagram","12,4 Tsd.","3,2×",True)}{d4row("jonas","@studio.mira","3 Übungen · 41 Sek.","tiktok","8.200","1,9×")}
+{d4row("lena","@fitlab.berlin","Morgenroutine · 28 Sek.","instagram","12,4 Tsd.","3,2×",True)}{d4row("mia","@studio.mira","3 Übungen · 41 Sek.","instagram","8.200","1,9×")}
 <div class="ki"><i>{SP}</i>Kurze Reels mit Frage am Anfang laufen am besten</div></div>'''
 # --- D5
 def d5row(n, img, h, w, v, top=False):
@@ -508,7 +508,7 @@ def d5row(n, img, h, w, v, top=False):
 D5_HTML = f'''<div class="p d5"><div class="hd"><div><span class="t">Wer gerade gewinnt</span><span class="st">Interaktionen pro Beitrag · Fitness</span></div><span class="pl b">{SP}KI-Analyse</span></div><div class="hr"></div>
 {d5row(1,"lena","@fitlab.berlin",92,"6,8 %",True)}
 <div class="bub">{SP}<span>Ihr Trick: die ersten 2 Sekunden stellen eine Frage.</span></div>
-{d5row(2,"jonas","@studio.mira",56,"4,1 %")}{d5row(3,"mia","@laufzeit",38,"2,9 %")}</div>'''
+{d5row(2,"mia","@studio.mira",56,"4,1 %")}{d5row(3,"jonas","@laufzeit",38,"2,9 %")}</div>'''
 # --- D6
 D6_HTML = f'''<div class="p d6"><div class="hd"><div><span class="t">Läuft gerade gut</span><span class="st">2 von 48 Beiträgen deiner Nische</span></div><span class="pl b">{SP}KI</span></div>
 <div class="gd"><div class="cd top"><div class="im">{ph("lena")}<em>Top 1</em><span><img src="instagram-a.svg" alt=""></span></div><b>@fitlab.berlin</b><div class="ms"><span class="h">{HEART}12,4 Tsd.</span><span>{CMT}890</span></div></div>
@@ -642,7 +642,7 @@ def d7row(img, h, fmt, plat, val, tr, dur, top=False):
     return f'<div class="rw{" top" if top else ""}"><span class="th">{ph(img)}<i class="pb">{PLAY}</i></span><span class="tx"><b>{h}</b><small>{pi(plat)}{fmt} · {dur}</small></span><span class="st2"><b>{HEART}{val}</b><span class="pl {"g" if top else "gr"}">{TRD}{tr}</span></span></div>'
 D7_HTML = f'''<div class="p d4"><div class="hd"><div><span class="t">Top in deiner Nische</span><span class="st">Fitness · letzte 30 Tage</span></div>{KIP}</div>
 <div class="tb"><span class="on">Reels</span><span>Karussell</span><span>Stories</span></div>
-{d7row("lena","@fitlab.berlin","Morgenroutine","instagram","12,4 Tsd.","3,2×","0:28",True)}{d7row("jonas","@studio.mira","3 Übungen","tiktok","8.200","1,9×","0:41")}
+{d7row("lena","@fitlab.berlin","Morgenroutine","instagram","12,4 Tsd.","3,2×","0:28",True)}{d7row("mia","@studio.mira","3 Übungen","instagram","8.200","1,9×","0:41")}
 <div class="kb"><span class="ic">{KIX}</span><span class="tx2"><small>KI-HINWEIS</small><b>Kurze Reels mit Frage am Anfang</b></span><span class="go">{CHR}</span></div></div>'''
 
 # E7 = E4 mit KI-Symbol, Foto-Varianten
@@ -711,7 +711,7 @@ def d10(kind):
         return f'<div class="rw{" top" if top else ""}"><span class="th">{ph(img)}{PV[kind](dur)}</span><span class="tx"><b>{h}</b><small>{pi(plat)}{sub}</small></span><span class="st2"><b>{HEART}{val}</b><span class="pl {"g" if top else "gr"}">{TRD}{tr}</span></span></div>'
     return f'''<div class="p d4"><div class="hd"><div><span class="t">Top in deiner Nische</span><span class="st">Fitness · letzte 30 Tage</span></div>{KIP}</div>
 <div class="tb"><span class="on">Reels</span><span>Karussell</span><span>Stories</span></div>
-{row("lena","@fitlab.berlin","Morgenroutine","instagram","12,4 Tsd.","3,2×","0:28",True)}{row("jonas","@studio.mira","3 Übungen","tiktok","8.200","1,9×","0:41")}
+{row("lena","@fitlab.berlin","Morgenroutine","instagram","12,4 Tsd.","3,2×","0:28",True)}{row("mia","@studio.mira","3 Übungen","instagram","8.200","1,9×","0:41")}
 <div class="kb"><span class="ic">{KIX}</span><span class="tx2"><small>KI-HINWEIS</small><b>Kurze Reels mit Frage am Anfang</b></span><span class="go">{CHR}</span></div></div>'''
 # E10 = E7.5 mit echtem Story-Foto
 E10_HTML = f'''<div class="p e4"><div class="hd"><div><span class="t">Entwurf · Outfit des Tages</span><span class="st">von der KI vorbereitet</span></div>{KIP}</div>
