@@ -244,7 +244,7 @@ ${S.map((s, k) => `   <div class="step reveal">
   <span class="pill">${ic.q}FAQ</span>
   <h2>${b.faq.h2}</h2>
   <div class="cols" id="faqCols" style="text-align:left"></div>
-  <p class="faqmore">${b.faq.more}</p>
+  ${b.faq.more ? `<p class="faqmore">${b.faq.more}</p>` : ""}
  </div>
 </section>`,
     final: () => b.final.frame ? `
