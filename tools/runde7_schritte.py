@@ -523,8 +523,8 @@ HD3 = f'<div class="hd3"><span class="rg">{ring(47.1)}<b>2/3</b></span><span cla
 DONE = r3row("sophie","Reel · Morgenroutine",("instagram","tiktok"),"Text, Bilder, Musik",OKR)
 WAIT = r3row("sophie","Story · Fragerunde",("instagram",),"startet gleich",'<span class="wt"></span>')
 CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:38%;height:38%"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1 1 2M12 3.5c0 1 1 1 1 2"/></svg>'
-CAF = lambda g: f'<span style="display:grid;place-items:center;background:{g}">{CUP}<b>{CK}</b></span>'
-STRIP = lambda nums=False: '<div class="strip">' + CAF('linear-gradient(135deg,#D6A877,#8A5A36)') + CAF('linear-gradient(135deg,#B98A62,#5E3B24)') + f'<span class="g">{KIX}</span>' + ''.join(f'<span>{"<em>"+str(n)+"</em>" if nums else ""}</span>' for n in (4,5)) + '</div>'
+CAF = lambda src: f'<span><img src="{src}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><b>{CK}</b></span>'
+STRIP = lambda nums=False: '<div class="strip">' + CAF('cafe-1.svg') + CAF('cafe-2.svg') + f'<span class="g">{KIX}</span>' + ''.join(f'<span>{"<em>"+str(n)+"</em>" if nums else ""}</span>' for n in (4,5)) + '</div>'
 S3F1 = f'''<div class="v7 r3x">{HD3}{DONE}
 <div class="ex">{r3row("sophie","Karussell · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">60 %</span>')}{STRIP(True)}<div class="sub2"><span>Bilder: 2 von 5 fertig</span><b>Bild 3 entsteht</b></div></div>{WAIT}</div>'''
 S3F2 = f'''<div class="v7 r3x">{HD3}{DONE}
