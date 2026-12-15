@@ -39,13 +39,13 @@ I_ROCKET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 LIVE_PRICING = 'https://deinpush.de/pricing'
 
 PLANS = [
-    dict(k='starter', n='Starter', ic=I_UP, d='Stetiges Wachstum für Konten, die gerade starten.', old='199',
+    dict(k='starter', n='Starter', ic=I_UP, d='Für den Einstieg: dein Konto wächst gleichmäßig.', old='199',
          m=('49', '1,60'), y=('29', '0,90', '239'), hi='KI-gestützte Zielgruppensuche', inc='Das ist enthalten:',
          f=['Aktivierung innerhalb von 24 Stunden', 'Auswertung in Echtzeit', 'Jederzeit kündbar']),
-    dict(k='plus', n='Plus', ic=SP, d='Stärkeres Wachstum mit KI-gestützter Ausrichtung.', old='399',
+    dict(k='plus', n='Plus', ic=SP, d='Mehr Reichweite durch gezielte KI-Ausrichtung.', old='399',
          m=('89', '2,90'), y=('59', '1,90', '339'), hi='Gezielte Sichtbarkeits-Automatik', inc='Alles aus Starter, dazu:',
          f=['DeinPush AI', 'Ausrichtung auf Mitbewerber', 'Passende Nische', 'Profil-Optimierer', '15 KI-Beiträge/Monat', 'Auswertung in Echtzeit', 'Jederzeit kündbar'], top=True),
-    dict(k='pro', n='Pro', ic=I_ROCKET, d='Schnelleres Wachstum mit persönlicher Betreuung.', old='699',
+    dict(k='pro', n='Pro', ic=I_ROCKET, d='Mehr Tempo und ein persönlicher Ansprechpartner.', old='699',
          m=('299', '9,90'), y=('189', '6,30', '1.289'), hi='Erweiterte Sichtbarkeits-Automatik', inc='Alles aus Plus, dazu:',
          f=['DeinPush AI', 'Boost Post', 'Persönlicher Ansprechpartner', 'Inhalts-Vorlagen', '30 KI-Beiträge/Monat', 'Wöchentliche PDF-Berichte', 'Bevorzugter Support', 'Jederzeit kündbar']),
 ]
@@ -82,13 +82,34 @@ def cmp_table():
     return f'<div class="cmp">{head}{rows}</div>'
 
 FAQ_PRICING = [
-    ['Ist DeinPush sicher für mein Social-Media-Konto?', 'Ja. DeinPush verbindet sich über sichere, offizielle Methoden. Du behältst die volle Kontrolle über dein Konto. Über 25.000 Konten vertrauen uns.'],
-    ['Welche Tools sind bei DeinPush enthalten?', 'Wettbewerbsanalyse, KI-gestützte Content-Erstellung (Viral-Bibliothek, KI-Diashows und Remix), intelligente Planung und Performance-Analysen – alles auf einer Plattform.'],
-    ['Wie funktioniert die Wettbewerbsanalyse?', 'DeinPush analysiert Konten von Wettbewerbern in deiner Nische und zeigt Muster bei Inhalten und Trends bei der Performance. Mit KI-Remix machst du aus erfolgreichen Ideen eigene Beiträge.'],
-    ['Was unterscheidet DeinPush von anderen Social-Media-Tools?', 'Wir verbinden Wettbewerbsanalyse und KI-gestützte Content-Workflows auf einer Plattform. Deine Ergebnisse hängen von deiner Nische ab und davon, wie regelmäßig du veröffentlichst.'],
-    ['Funktioniert das für jede Art von Konto?', 'Ja. Ob Fitness, Mode, Food oder ein anderes Thema – DeinPush passt die Tools an deine Nische an.'],
-    ['Ist DeinPush eine Software für Social-Media-Management?', 'Ja. DeinPush ist eine Software für Wettbewerbsanalyse, KI-gestützte Content-Erstellung, Beitragsplanung und Workflow-Automatisierung. Es ist kein Marktplatz für Interaktionen, kein Bot-Dienst und kein Anbieter von Kennzahlen ohne Aussagekraft.'],
-    ['Wie lauten eure Rückerstattungsbedingungen?', 'Du kannst innerhalb von 30 Tagen nach dem Kauf eine Rückerstattung beantragen. Unser Support-Team prüft den Antrag und entscheidet darüber. Rückerstattungen gelten nicht für Gratisguthaben oder Aktionsleistungen. DeinPush garantiert keine bestimmten Ergebnisse auf den Plattformen. Die vollständigen Bedingungen findest du in unseren Rückerstattungs- und Abrechnungsrichtlinien.'],
+ [
+  "Ist mein Konto bei DeinPush sicher?",
+  "Ja. Die Verbindung läuft über sichere, offizielle Wege der Plattformen, und du behältst jederzeit die volle Kontrolle über dein Konto."
+ ],
+ [
+  "Welche Funktionen bekomme ich mit DeinPush?",
+  "Konkurrenzanalyse, KI-Content mit Viral-Bibliothek, KI-Diashows und Remix, dazu Beitragsplanung und Auswertungen – alles in einer Plattform."
+ ],
+ [
+  "Wie läuft die Konkurrenzanalyse ab?",
+  "DeinPush schaut sich Konten aus deiner Nische an und macht sichtbar, welche Inhalte und Trends dort gut laufen. Per KI-Remix entstehen daraus eigene Beiträge."
+ ],
+ [
+  "Worin unterscheidet sich DeinPush von anderen Tools?",
+  "Bei uns sind Konkurrenzanalyse und KI-Content in einer Plattform vereint. Wie gut es für dich läuft, hängt von deiner Nische ab und davon, wie regelmäßig du postest."
+ ],
+ [
+  "Passt DeinPush zu meinem Thema?",
+  "Ja. Ob Fitness, Mode, Food oder etwas ganz anderes – die Tools richten sich nach deiner Nische."
+ ],
+ [
+  "Ist DeinPush eine Social-Media-Software?",
+  "Ja. DeinPush ist eine Software für Konkurrenzanalyse, KI-Content, Beitragsplanung und automatisierte Abläufe. Wir verkaufen keine Interaktionen, setzen keine Bots ein und liefern keine leeren Kennzahlen."
+ ],
+ [
+  "Kann ich mein Geld zurückbekommen?",
+  "Ja. Innerhalb von 30 Tagen nach dem Kauf kannst du eine Erstattung beantragen. Unser Support prüft den Antrag und entscheidet darüber. Gratisguthaben und Aktionsleistungen sind ausgenommen, und bestimmte Ergebnisse auf den Plattformen sagen wir nicht zu. Alle Details stehen in den AGB."
+ ]
 ]
 
 CSS = '''
@@ -246,12 +267,12 @@ faq_js = f'<script>typeof D !== "undefined" && (D.faq = {json.dumps(FAQ_PRICING,
 preise_main = f'''
 <section class="sub-hero" id="preise"><div class="wrap">
 {PILL('Preise')}
-<h1>In 30 Tagen zufrieden –<br><span class="hl">oder Geld zurück.<sup>*</sup></span></h1>
-<p class="lead">Überzeugt dich der Service in den ersten 30 Tagen nicht, kannst du eine volle Erstattung anfragen (siehe <a href="agb.html">AGB</a>).</p>
+<h1>30 Tage ausprobieren –<br><span class="hl">mit Geld-zurück-Garantie.<sup>*</sup></span></h1>
+<p class="lead">Wenn dich DeinPush in den ersten 30 Tagen nicht überzeugt, kannst du die volle Erstattung beantragen. Die Bedingungen findest du in den <a href="agb.html">AGB</a>.</p>
 <div class="bill-sw" role="tablist"><button type="button" class="on" data-k="m">Monatlich</button><button type="button" data-k="y">Jährlich<em>41 % sparen</em></button></div>
 <div class="plans">{''.join(plan(p) for p in PLANS)}</div>
 <div class="guar"><span>{SHIELD}30 Tage Geld-zurück</span><span>{SHIELD}Jederzeit kündbar</span><span>{SHIELD}Aktivierung innerhalb von 24 Stunden</span></div>
-<p class="fnote"><sup>*</sup>Followerzahlen und Interaktionen lassen sich nicht zusagen. Ergebnisse hängen von Inhalt, Nische und weiteren Faktoren ab. Pläne ab 1,60 € pro Tag. Jederzeit kündbar.</p>
+<p class="fnote"><sup>*</sup>Wie sich Followerzahlen und Interaktionen entwickeln, können wir nicht versprechen – das hängt unter anderem von deinen Inhalten und deiner Nische ab. Pläne gibt es ab 1,60 € pro Tag, kündigen kannst du jederzeit.</p>
 </div></section>
 <section class="cmp-sec"><div class="wrap"><div class="head">{PILL('Vergleich')}<h2>Pläne <span class="hl">vergleichen</span></h2></div>{cmp_table()}</div></section>
 {faq_pr}'''
