@@ -12,7 +12,7 @@ DE = 'https://dein-push.de/'
 COLS = {
     'Produkt': [('Funktionen', 'index.html#fl-warum'), ('Preise', 'preise.html'), ('So funktioniert’s', 'index.html#fl-ablauf'), ('Erfahrungen', 'index.html#fl-stimmen')],
     'Hilfe': [('FAQ', 'index.html#fl-fragen'), ('Kontakt', 'kontakt.html')],
-    'Rechtliches': [('Impressum', 'https://deinpush.de/impressum'), ('Datenschutz', 'https://deinpush.de/privacy'), ('AGB', 'https://deinpush.de/terms-of-service'), ('Widerrufsbelehrung', 'https://deinpush.de/refund-policy'), ('Vertrag widerrufen', DE + 'vertrag-widerrufen')],
+    'Rechtliches': [('Impressum', 'https://deinpush.de/impressum'), ('Datenschutz', 'https://deinpush.de/privacy'), ('AGB', 'https://deinpush.de/terms-of-service'), ('Widerrufsbelehrung', 'https://deinpush.de/refund-policy'), ('Vertrag widerrufen', 'https://deinpush.de/vertrag-widerrufen')],
 }
 TRUST = ['DSGVO-konform', 'SOC 2 Typ II', 'Zahlungen nach PCI DSS', '256-Bit-Verschlüsselung']
 TAG = 'DeinPush ist dein KI-Arbeitsplatz für Social Media: Konkurrenzanalyse, KI-Content, Planung und Auswertung an einem Ort.'

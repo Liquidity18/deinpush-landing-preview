@@ -137,7 +137,7 @@ CSS = '''
 .cr>span{padding:14px 18px;font:500 14.5px/1.35 var(--font);color:var(--brand-text,#3D4566)}
 .cr>span:not(:first-child){text-align:center;font-weight:700;color:var(--brand-navy)}
 .cr>span.top{background:#F7FAFF}
-.cr.ch{position:sticky;top:64px;z-index:2;border-top:0;background:#fff;box-shadow:0 1px 0 #EEF1F6}
+.cr.ch{border-top:0;background:#fff;box-shadow:0 1px 0 #EEF1F6}
 .cr.ch>span{padding:20px 14px}
 .cr.ch b{display:block;font:800 17px/1 var(--font);color:var(--brand-navy)}
 .cr.ch em{display:inline-block;margin-top:8px;font:900 24px/1 var(--font);font-style:normal;color:var(--brand-navy)}
@@ -166,7 +166,7 @@ CSS = '''
 .kt-topics p{margin:6px 0 0;font:500 13.5px/1.5 var(--font);color:var(--muted)}
 .kt-self{margin-top:26px;font:500 15px/1.5 var(--font);color:var(--muted)}.kt-self a{font-weight:800;color:var(--brand-navy)}
 @media(max-width:960px){.plans{grid-template-columns:1fr;max-width:480px;gap:30px}.cr{grid-template-columns:1.2fr repeat(3,1fr)}.cr>span{padding:12px 8px;font-size:13px}.cr.ch em{font-size:18px}.cr.ch a{font-size:11.5px;height:34px}}
-@media(max-width:640px){.sub-hero{padding:48px 0 24px}.kt-topics{grid-template-columns:1fr}.cmp{margin-left:-6px;margin-right:-6px}.cr{grid-template-columns:1.1fr repeat(3,.9fr)}.cr.ch a{display:none}.cr.ch{top:56px}}
+@media(max-width:640px){.sub-hero{padding:48px 0 24px}.kt-topics{grid-template-columns:1fr}.cmp{margin-left:-6px;margin-right:-6px}.cr{grid-template-columns:1.1fr repeat(3,.9fr)}.cr.ch a{display:none}}
 '''
 
 PILL = lambda t: f'<span class="pill">{SP}{t}</span>'
