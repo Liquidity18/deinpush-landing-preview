@@ -223,3 +223,6 @@ CSS += """
 .vt2 .vh>*,.vt2 .vr>*{min-width:0}
 @media(max-width:900px){.vt2 .sw2.mini,.vt2 .hk5 .dy{display:none}.vt2 .vh .h{padding:14px 4px!important}.vt2 .h b{font-size:14px}.vt2 .h .pr{font-size:10.5px}.vt2 .h .pr em{display:block;margin:0 0 2px;font-size:16px}.vt2 .vr .f{padding-left:12px!important;gap:6px}.vt2 .fi{display:none}.vt2 .vr .f span{font-size:13px}.vt2 .h0{padding-left:12px!important}}
 """
+CSS += """
+.vt2 .vh+.vgh{border-top:0}
+"""
