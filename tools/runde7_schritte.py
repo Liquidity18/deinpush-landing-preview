@@ -475,7 +475,7 @@ CSS += '''
 #fl-ablauf .ui .r2x .rw.sel{box-shadow:inset 0 0 0 1.5px #BFD7FC}
 /* 3F-Varianten */
 #fl-ablauf .ui .r3x .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 10px 0}
-#fl-ablauf .ui .r3x .strip span{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #D5DCE8}
+#fl-ablauf .ui .r3x .strip span{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #D5DCE8}
 #fl-ablauf .ui .r3x .strip img{width:100%;height:100%;object-fit:cover}
 #fl-ablauf .ui .r3x .strip span.g{background:linear-gradient(120deg,#DCE9FD,#F6F9FF 50%,#DCE9FD);display:grid;place-items:center;color:#0177FC;box-shadow:inset 0 0 0 2px #0177FC}#fl-ablauf .ui .r3x .strip span.g svg{width:14px;height:15px}
 #fl-ablauf .ui .r3x .strip span b{position:absolute;left:4px;top:4px;width:14px;height:14px;border-radius:50%;background:#16A34A;color:#fff;display:grid;place-items:center}#fl-ablauf .ui .r3x .strip span b svg{width:8px;height:8px}
@@ -519,12 +519,12 @@ S2F9 = f'''<div class="v7 r2x">{H("Ideen-Remix","Wähle Beiträge als Vorlage",K
 {r2f("lena","@fitlab.berlin","Morgenroutine in 5 Schritten","instagram","12.400","89",True)}{r2f("jonas","@brandhaus","Der Workflow, der alles ändert","tiktok","24.100","312",True)}{r2f("mia","@studio.mira","Warum dieses Reel viral ging","instagram","8.200","42",False)}
 <div class="bt kx">{KIX} 2 Beiträge remixen</div></div>'''
 # 3F-Varianten
-HD3 = f'<div class="hd3"><span class="rg">{ring(47.1)}<b>2/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>noch etwa 1 Minute</small></span><span class="tg g">{CK}1 fertig</span></div><div class="hr"></div>'
+HD3 = f'<div class="hd3"><span class="rg">{ring(47.1)}<b>2/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>noch etwa 1 Minute</small></span><span class="tg g">{CK}1 Beitrag fertig</span></div><div class="hr"></div>'
 DONE = r3row("anna","Reel · Morgenroutine",("instagram","tiktok"),"Text, Bilder, Musik",OKR)
 WAIT = r3row("luca","Story · Fragerunde",("instagram",),"startet gleich",'<span class="wt"></span>')
 STRIP = lambda nums=False: '<div class="strip">' + f'<span>{ph("mia")}<b>{CK}</b></span><span>{ph("luca")}<b>{CK}</b></span><span class="g">{KIX}</span>' + ''.join(f'<span>{"<em>"+str(n)+"</em>" if nums else ""}</span>' for n in (4,5)) + '</div>'
 S3F1 = f'''<div class="v7 r3x">{HD3}{DONE}
-<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">60 %</span>')}{STRIP(True)}<div class="sub2"><span>2 fertig · Bild 3 entsteht</span><b>3 / 5</b></div></div>{WAIT}</div>'''
+<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">60 %</span>')}{STRIP(True)}<div class="sub2"><span>Bilder: 2 von 5 fertig</span><b>Bild 3 entsteht</b></div></div>{WAIT}</div>'''
 S3F2 = f'''<div class="v7 r3x">{HD3}{DONE}
 <div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bild 3 von 5",'<span class="pc">60 %</span>')}<div class="big2"><span class="pv">{KIX}<small>Bild 3</small></span><span class="sm"><span>{ph("mia")}</span><span>{ph("luca")}</span><span></span><span></span></span></div>
 <div class="chs"><span class="d">{CK}Text</span><span class="a"><i class="sp"></i>Bilder</span><span class="w">Musik</span></div></div>{WAIT}</div>'''
@@ -581,3 +581,8 @@ VARIANTS9 = [
     ('05', 'Ergebnisse auswerten · Kennzahlen verbessert', [('5H', 'Runde 8', S5H), ('5H1', 'Hauptzahl mit Vorwoche gestrichelt, drei Kacheln mit Symbolen', S5H1), ('5G1', 'Vier Kacheln mit Mini-Balken pro Tag, bester Tag als Leiste', S5H2)]),
     ('06', 'auf der Seite: 6F mit KI-Symbol, Auswahl volle Breite', [('6F', 'steht auf der Seite: Auswahl als Knöpfe über die volle Breite', S6F_FULL), ('6F2', 'Alternative: Auswahl zwischen zwei Trennlinien', S6F_DIV)]),
 ]
+
+# =================== Runde 11 · auf der Seite ===================
+HD3P = f'<div class="hd3"><span class="rg">{ring(31.4)}<b>1/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>1 von 3 fertig · noch etwa 1 Minute</small></span></div><div class="hr" style="margin:10px 0 6px"></div>'
+S3F1P = f'''<div class="v7 r3x">{HD3P}{DONE}
+<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">60 %</span>')}{STRIP(True)}<div class="sub2"><span>Bilder: 2 von 5 fertig</span><b>Bild 3 entsteht</b></div></div>{WAIT}</div>'''

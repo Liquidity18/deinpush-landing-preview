@@ -729,4 +729,4 @@ VARIANTS10 = [
     ('Content per KI', [('E7.5', 'mit deinem Foto, Text passend zum Outfit', E10_HTML)]),
     ('Spart Zeit und Geld', [('H2€', 'H2, oben rechts €-Stufen (1 grün, 3 grau)', H2E_HTML), ('H2✓', 'H2, oben rechts Abzeichen wie in H1', H2B_HTML)]),
 ]
-PAGE = [A_HTML, b1('pill'), C_HTML, d10('a'), E10_HTML, H2E_HTML]
+PAGE = [A_HTML, b1('pill'), C_HTML, d10('c'), E10_HTML, H2B_HTML]

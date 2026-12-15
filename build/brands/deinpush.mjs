@@ -17,6 +17,7 @@ steps.items[3].m = { html: readFileSync(new URL('./dp-step4.html', import.meta.u
   rows: [['Reel · Mo 18:00', 'people/mia.webp'], ['Karussell · Mi 12:30', 'people/lena.webp'], ['Story · Do 19:00', 'people/sophie.webp'], ['Short · Sa 10:00', 'people/jonas.webp']] };
 steps.items[4].m = { ...steps.items[4].m, title: 'Deine Beiträge', tag: 'Auswertung', sub: 'Letzte 7 Tage', rowSub: 'Auswertung bereit', when: 'Diese Woche', note: 'Beispielhafte Darstellung.' };
 steps.items[4].m.rows = [['Reel · Morgenroutine', 'people/anna.webp'], ['Karussell · Café-Test', 'people/luca.webp'], ['Story · Q&A', 'people/lena.webp'], ['Short · 3 Tipps', 'people/mia.webp']];
+steps.items[4].m = { ...steps.items[4].m, html: readFileSync(new URL('./dp-step5.html', import.meta.url), 'utf8') };
 steps.items[5] = { h3: 'Erkenntnisse nutzen', p: 'Die KI fasst zusammen, was in deinen Auswertungen auffällt, und schlägt dir passende Ideen für die nächsten Beiträge vor.',
   m: { ...steps.items[5].m, pics: ['people/sophie.webp', 'people/luca.webp'], tag: 'KI-Vorschlag', when: 'Entwurf',
     text: 'Dein Reel zum Café-Test lief überdurchschnittlich gut. Vorschlag: eine Serie „Neue Cafés in deiner Stadt“, jeden Freitag um 18 Uhr.', follower: 'Als Entwurf speichern', follow: 'Übernehmen' } };
