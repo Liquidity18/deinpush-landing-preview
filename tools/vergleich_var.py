@@ -217,7 +217,7 @@ CSS += """
 .w8 .vh .h{padding-left:14px!important;padding-right:14px!important;text-align:center}.vt2.w8 .vh .h a{margin:12px auto 0!important;width:100%;max-width:180px}
 """
 CSS += """
-.wp .vh{padding-top:0;padding-bottom:0}.wp .vh .h{padding-top:24px;padding-bottom:22px}.wp .vh .h0{align-self:center}
+.wp .vh{padding-top:10px;padding-bottom:0}.wp .vh .h{padding-top:24px;padding-bottom:22px}.wp .vh .h0{align-self:center}
 """
 CSS += """
 .vt2 .vh>*,.vt2 .vr>*{min-width:0}
