@@ -42,7 +42,7 @@ def fnum(t):  # Zahlen fett, wie im Vorbild
     return re.sub(r'(\d+)', r'<b>\1</b>', t, count=1)
 
 STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.1 6.4 20l1.1-6.2L2.9 9.4l6.3-.9z"/></svg>'
-FIRE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2.2c.4 3-1 4.8-2.6 6.6C8.4 10.6 6.5 12.6 6.5 15.8A5.5 5.5 0 0 0 12 21.5a5.5 5.5 0 0 0 5.5-5.6c0-2.3-1-4-2.1-5.3-.2 1.4-.9 2.5-2 3 .5-3.3-.1-7.4-.8-11.4z"/></svg>'
+FIRE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.0625 2.06484C11.7729 1.93785 11.4876 2.02669 11.3041 2.21358C11.1259 2.39512 11.0367 2.67219 11.0992 2.95154C11.1979 3.39249 11.25 3.85124 11.25 4.32246C11.25 5.3983 10.9789 6.15181 10.5123 6.77645C10.038 7.41143 9.35149 7.92839 8.48466 8.51168C8.47103 8.52084 8.45834 8.53133 8.44678 8.54299L8.34179 8.64879C6.48195 9.85034 5.25 11.9424 5.25 14.3225C5.25 18.0504 8.27208 21.0725 12 21.0725C15.7279 21.0725 18.75 18.0504 18.75 14.3225C18.75 13.2279 18.4893 12.1935 18.0264 11.2787C17.9887 11.2043 17.9164 11.1535 17.8336 11.1434C17.7508 11.1333 17.6684 11.1651 17.614 11.2283C17.5435 11.3101 17.4744 11.3907 17.4064 11.4702C16.5281 12.4964 15.8193 13.3246 14.3662 13.6945C14.3044 13.7102 14.266 13.6985 14.2387 13.6815C14.2067 13.6615 14.1716 13.6215 14.1476 13.5576C14.0975 13.4245 14.119 13.2547 14.2216 13.1434C14.9988 12.3008 15.5509 11.157 15.7482 9.52993C16.1177 6.48203 14.7325 3.23543 12.0625 2.06484Z"/></svg>'
 YP = {'starter': '−41 %', 'plus': '−34 %', 'pro': '−37 %'}
 def price(p, cls='amt'):
     return f'<b class="{cls}" data-m="{p["m"][0]} €" data-y="{p["y"][0]} €">{p["m"][0]} €</b>'
@@ -62,7 +62,7 @@ def p1(mod=''):
     cards = ''
     for p in PL:
         feats = ''.join(f'<li><i>{ficon(x)}</i><span>{fnum(x)}</span></li>' for x in SHORT[p['k']])
-        cards += f'''<article class="p1c{' dk' if p.get('top') else ''}"><div class="top"><div class="nm"><span class="pi">{p['ic']}</span><b>{p['n']}</b>{'<span class="tag">'+STAR+'Am beliebtesten</span>' if p.get('top') else ''}</div><p>{p['d']}</p></div>
+        cards += f'''<article class="p1c{' dk' if p.get('top') else ''}"><div class="top"><div class="nm"><span class="pi">{p['ic']}</span><b>{p['n']}</b>{'<span class="tag">'+FIRE+'Am beliebtesten</span>' if p.get('top') else ''}</div><p>{p['d']}</p></div>
 <div class="body"><div class="pr">{price(p)}<span class="per">/Monat</span><s>{p['old']} €</s></div><p class="sub">{day(p)} · {bill(p)}</p>
 <a class="b" href="{LP}">Jetzt starten</a><hr><p class="mono">{p['inc'].rstrip(':').upper()}:</p><ul>{feats}</ul></div></article>'''
     return f'''<div class="p1 {mod}"><h2 class="vt">Wähle den Plan, <span>der zu dir passt</span></h2><p class="vl">30 Tage Geld-zurück-Garantie · jederzeit kündbar</p>{seg('p1s')}<div class="p1g">{cards}</div></div>'''
@@ -257,7 +257,7 @@ def tv(m):
 _c = p1('c-c'); P1C = '<div class="p1 c-c">' + _c[_c.find('<div class="sw2'):_c.rfind('</div>')] + '</div>'
 def badge_row():
     out=''
-    for k,t,ic,cls in (('B1','Stern, gefüllt (jetzt auf der Seite)',STAR,''),('B2','Flamme, gefüllt',FIRE,''),('B3','Stern, weißes Abzeichen mit blauem Stern',STAR,'w'),('B4','Flamme, oranges Abzeichen',FIRE,'or')):
+    for k,t,ic,cls in (('B1','Stern, gefüllt',STAR,''),('B2','Flamme, gefüllt (jetzt auf der Seite)',FIRE,''),('B3','Stern, weißes Abzeichen mit blauem Stern',STAR,'w'),('B4','Flamme, oranges Abzeichen',FIRE,'or')):
         out+=f'<div class="bd"><div class="p1c dk"><div class="top"><div class="nm"><span class="pi">{SP}</span><b>Plus</b><span class="tag {cls}">{ic}Am beliebtesten</span></div><p>Stärkeres Wachstum mit KI-gestützter Ausrichtung.</p></div></div><p><b>{k}</b>{t}</p></div>'
     return f'<div class="bd-g">{out}</div>'
 CMPV = [('V1','Wie jetzt, aber auf voller Rasterbreite',''),('V2','Plus-Spalte blau umrandet und hinterlegt, Kopf von Plus dunkel','cv2'),('V3','Kopfzeile dunkel, Zeilen abwechselnd hell/weiß','cv3'),('V4','Ohne Kartenrahmen, Gruppen als blaue Etiketten, nur feine Linien','cv4'),('V5','Jede Gruppe als eigene Karte mit Abstand','cv5'),('V6','Häkchen als blaue Punkte, Striche als graue Kreise, etwas kompakter','cv6')]
