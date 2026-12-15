@@ -43,7 +43,12 @@ export default {
   logo: { src: 'deinpush-logo.svg', w: 175, h: 40 },
   tileIcons: { instagram: 'instagram-a.svg', tiktok: 'tiktok-a.svg', facebook: 'facebook-a.svg', youtube: 'youtube-a.svg', twitch: 'twitch-a.svg' },
   nav: [['Funktionen', '#fl-warum'], ['So funktioniert’s', '#fl-ablauf'], ['Erfahrungen', '#fl-stimmen'], ['FAQ', '#fl-fragen']],
-  header: { contact: 'Kontakt', cta: 'Konto erstellen' },
+  header: { contact: 'Kontakt', cta: 'Konto erstellen', contactHref: 'https://deinpush.de/contact' },
+  // Wie auf deinpush.de/start: Plattform-Kacheln und „Konto erstellen" führen in die Bestellstrecke.
+  // Die Strecke startet nur über deinpush.de/start (direkte /setup-Links leiten zur Startseite um),
+  // daher hier auf die Plattform-Auswahl der Live-Seite. Beim Einbau in Next: data-destination → landingNavigate.
+  ctaHref: 'https://deinpush.de/start#fl-plattform',
+  tileHref: 'https://deinpush.de/start#fl-plattform',
   hero: { ...base.hero, h1a: 'Dein KI-Arbeitsplatz für', h1b: 'Content, Planung und Analyse', checks: FEATURES, trustHtml: '<span class="tbar"><span class="ti"><i class="ldot"></i>Aktiv in 50+ Ländern</span><i class="tdv"></i><span class="ti"><span class="tav s"><img src="people/lena.webp" alt=""><img src="people/jonas.webp" alt=""><img src="people/sophie.webp" alt=""></span>25.000+ Creator</span></span>',
     tilesSub: '👉 Wähle dein Netzwerk, verbinde dein Profil und die KI analysiert deine Nische.', tileCta: 'Verbinden' },
   rating: { ...base.rating, score: '', label: '', people: 'Für Creator, Coaches und kleine Marken' },
@@ -73,9 +78,9 @@ export default {
   footer: { ...base.footer, liveLegal: '', payImg: '', only: 'f1', ctaTitle: '', social: [], trust: ['DSGVO-konform', 'SOC 2 Typ II', 'Zahlungen nach PCI DSS', '256-Bit-Verschlüsselung'], locale2: [['lang', '🇩🇪 Deutsch'], ['cur', '€ EUR']], localeInBrand: true, legalOutside: true,
     tagline: `${N} ist dein KI-Arbeitsplatz für Social Media: Konkurrenzanalyse, KI-Content, Planung und Auswertung an einem Ort.`,
     cols: {
-      Produkt: [{ t: 'Funktionen', href: '#fl-warum' }, { t: 'So funktioniert’s', href: '#fl-ablauf' }, { t: 'Erfahrungen', href: '#fl-stimmen' }],
-      Hilfe: [{ t: 'FAQ', href: '#fl-fragen' }, { t: 'Kontakt', href: 'https://dein-push.de/kontakt' }],
-      Rechtliches: [{ t: 'Impressum', href: 'https://dein-push.de/impressum' }, { t: 'Datenschutz', href: 'https://dein-push.de/datenschutzerklarung' }, { t: 'AGB', href: 'https://dein-push.de/agb' }, { t: 'Widerrufsbelehrung', href: 'https://dein-push.de/widerrufsbelehrung' }, { t: 'Vertrag widerrufen', href: 'https://dein-push.de/vertrag-widerrufen' }],
+      Produkt: [{ t: 'Funktionen', href: '#fl-warum' }, { t: 'Preise', href: 'https://deinpush.de/pricing' }, { t: 'So funktioniert’s', href: '#fl-ablauf' }, { t: 'Erfahrungen', href: '#fl-stimmen' }],
+      Hilfe: [{ t: 'FAQ', href: '#fl-fragen' }, { t: 'Kontakt', href: 'https://deinpush.de/contact' }],
+      Rechtliches: [{ t: 'Impressum', href: 'https://deinpush.de/impressum' }, { t: 'Datenschutz', href: 'https://deinpush.de/privacy' }, { t: 'AGB', href: 'https://deinpush.de/terms-of-service' }, { t: 'Widerrufsbelehrung', href: 'https://deinpush.de/refund-policy' }, { t: 'Vertrag widerrufen', href: 'https://dein-push.de/vertrag-widerrufen' }],
     },
     legal: `${N} ist eine Software für Social-Media-Analyse, KI-gestützte Content-Erstellung und Beitragsplanung. Meta, Google, Facebook, Instagram, TikTok, YouTube, Twitch und deren Tochterunternehmen sind weder mit ${N} verbunden noch unterstützen oder sponsern sie ${N}. Alle Logos, Marken und Markennamen gehören ihren jeweiligen Inhabern.` },
   rawS1: readFileSync(new URL('./dp-steps-s1.html', import.meta.url), 'utf8'),

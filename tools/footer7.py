@@ -10,9 +10,9 @@ Q = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.
 PLATS = [('instagram', 'Instagram'), ('tiktok', 'TikTok'), ('youtube', 'YouTube'), ('facebook', 'Facebook'), ('twitch', 'Twitch')]
 DE = 'https://dein-push.de/'
 COLS = {
-    'Produkt': [('Funktionen', 'index.html#fl-warum'), ('So funktioniert’s', 'index.html#fl-ablauf'), ('Erfahrungen', 'index.html#fl-stimmen')],
-    'Hilfe': [('FAQ', 'index.html#fl-fragen'), ('Kontakt', DE + 'kontakt')],
-    'Rechtliches': [('Impressum', DE + 'impressum'), ('Datenschutz', DE + 'datenschutzerklarung'), ('AGB', DE + 'agb'), ('Widerrufsbelehrung', DE + 'widerrufsbelehrung'), ('Vertrag widerrufen', DE + 'vertrag-widerrufen')],
+    'Produkt': [('Funktionen', 'index.html#fl-warum'), ('Preise', 'https://deinpush.de/pricing'), ('So funktioniert’s', 'index.html#fl-ablauf'), ('Erfahrungen', 'index.html#fl-stimmen')],
+    'Hilfe': [('FAQ', 'index.html#fl-fragen'), ('Kontakt', 'https://deinpush.de/contact')],
+    'Rechtliches': [('Impressum', 'https://deinpush.de/impressum'), ('Datenschutz', 'https://deinpush.de/privacy'), ('AGB', 'https://deinpush.de/terms-of-service'), ('Widerrufsbelehrung', 'https://deinpush.de/refund-policy'), ('Vertrag widerrufen', DE + 'vertrag-widerrufen')],
 }
 TRUST = ['DSGVO-konform', 'SOC 2 Typ II', 'Zahlungen nach PCI DSS', '256-Bit-Verschlüsselung']
 TAG = 'DeinPush ist dein KI-Arbeitsplatz für Social Media: Konkurrenzanalyse, KI-Content, Planung und Auswertung an einem Ort.'
@@ -27,7 +27,7 @@ def trust(cls=''): return f'<span class="trs {cls}">' + ''.join(f'<span>{SH}{t}<
 COPY = '<span class="cp">© 2026 DeinPush. Alle Rechte vorbehalten.</span>'
 LOGO = '<a href="index.html#start" style="display:inline-block;line-height:0"><img class="lg" src="deinpush-logo.svg" alt="DeinPush"></a>'
 ICONS = ''.join(f'<img src="{f}-a.svg" alt="">' for f, _ in PLATS)
-BTN = f'<a class="fbtn" href="index.html#start">Konto erstellen {ARROW}</a>'
+BTN = f'<a class="fbtn" href="https://deinpush.de/start#fl-plattform">Konto erstellen {ARROW}</a>'
 
 V = []
 # 1 CTA-Leiste oben im Footer
@@ -36,7 +36,7 @@ V.append(('F1', 'Abschluss-Leiste oben, darunter wie bisher', f'''<footer class=
 <div class="bot">{COPY}{trust()}</div></footer>'''))
 # 2 Plattformen-Spalte + Hilfe-Karte
 V.append(('F2', 'Vier volle Spalten: Plattformen dazu, Hilfe als Karte', f'''<footer class="fx v2"><div class="main"><div class="brand">{LOGO}<p>{TAG}</p>{LOC}</div>{col("Produkt")}{platcol()}{col("Rechtliches")}
-<div class="help"><span class="hi">{Q}</span><b>Fragen?</b><p>Antworten auf die häufigsten Fragen findest du im FAQ. Sonst schreib uns.</p><a class="fbtn sm" href="{DE}kontakt">{MAIL}Kontakt</a><a class="lk" href="index.html#fl-fragen">Zum FAQ {ARROW}</a></div></div>
+<div class="help"><span class="hi">{Q}</span><b>Fragen?</b><p>Antworten auf die häufigsten Fragen findest du im FAQ. Sonst schreib uns.</p><a class="fbtn sm" href="https://deinpush.de/contact">{MAIL}Kontakt</a><a class="lk" href="index.html#fl-fragen">Zum FAQ {ARROW}</a></div></div>
 <div class="bot">{COPY}{trust()}</div></footer>'''))
 # 3 Navy mit großer Wortmarke
 V.append(('F3', 'Dunkel wie der Abschluss-Block, große Wortmarke unten', f'''<footer class="fx v3"><div class="main"><div class="brand"><b class="cl">Mach aus Ideen fertige Posts.</b><p>{TAG}</p>{BTN}</div>{col("Produkt")}{col("Hilfe")}{col("Rechtliches")}</div>

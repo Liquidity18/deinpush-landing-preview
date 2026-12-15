@@ -49,13 +49,13 @@ export function footTrust(f) {
 }
 function footerF1(b, u) {
   const f = b.footer;
-  return `<footer class="f1" data-ft="f1">${f.ctaTitle ? `<div class="ctab"><div><b>${f.ctaTitle}</b><span>${f.ctaSub}</span></div><a class="btn white" href="#start">${f.btn1} ${ARR}</a></div>` : ''}
+  return `<footer class="f1" data-ft="f1">${f.ctaTitle ? `<div class="ctab"><div><b>${f.ctaTitle}</b><span>${f.ctaSub}</span></div><a class="btn white" href="${b.ctaHref || '#start'}">${f.btn1} ${ARR}</a></div>` : ''}
 <div class="main"><div class="brand"><a class="lgl" href="#top" aria-label="${b.name} – nach oben"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"></a><p>${f.tagline}</p>${f.localeInBrand ? footLoc(f, true) : ''}${soc(b, u)}</div>${fcols(b, u, Object.keys(f.cols))}</div>
 <div class="bot"><span>${f.copy}</span>${footTrust(f)}${f.payImg ? `<img class="pay" src="${f.payImg}" alt="${f.payAlt}">` : ''}</div>${f.legalOutside ? '' : `<p class="legal">${f.legal}</p>`}</footer>${f.legalOutside ? `<p class="legal-out">${f.legal}</p>` : ''}`;
 }
 function footerF6(b, u) {
   const f = b.footer;
-  return `<footer class="f6" data-ft="f6"><div class="main"><div class="l"><h3>${f.f6Title}</h3><p>${f.f6Text}</p><div class="btns"><a class="btn" href="#start">${f.btn1}</a><a class="btn ghost" href="#fl-stimmen">${f.btn2}</a></div>${b.rating.score ? `<span class="ts"><img class="s" src="${u('stars-5.svg')}" alt="">${b.rating.score} · ${b.rating.label.replace(/^aus /, '')}</span>` : ''}</div><div class="r">${fcols(b, u, Object.keys(f.cols))}</div></div>
+  return `<footer class="f6" data-ft="f6"><div class="main"><div class="l"><h3>${f.f6Title}</h3><p>${f.f6Text}</p><div class="btns"><a class="btn" href="${b.ctaHref || '#start'}">${f.btn1}</a><a class="btn ghost" href="#fl-stimmen">${f.btn2}</a></div>${b.rating.score ? `<span class="ts"><img class="s" src="${u('stars-5.svg')}" alt="">${b.rating.score} · ${b.rating.label.replace(/^aus /, '')}</span>` : ''}</div><div class="r">${fcols(b, u, Object.keys(f.cols))}</div></div>
 <div class="bot"><a class="lgl" href="#top" aria-label="${b.name} – nach oben"><img class="lg" src="${u(b.logo.src)}" alt="${b.name}"></a><span>${f.copy}</span>${soc(b, u)}</div><p class="legal">${f.legal}</p></footer>`;
 }
 
@@ -83,7 +83,7 @@ export function cfDots(list, cls = '', W = 170, H = 110, icons = []) {
   return list.map(([a, bb, c, hot], i) => { const [x, y] = CF_DOTS[i]; const up = i < 2 || i === 3; const c0 = x - W / 2; const fx = Math.max(116, Math.min(c0, 1340 - W)); const al = fx > c0 ? ' l' : fx < c0 ? ' r' : '';
     return `<foreignObject class="cf-an" x="${fx}" y="${up ? y - H - 18 : y + 18}" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" class="an ${up ? 'up' : 'dn'}${al}"><div class="mil ${cls}${hot ? ' hot' : ''}" style="--p:${(i + 1) * 25}%">${icons[i] ? `<em class="mi">${icons[i]}</em>` : ''}<i class="mn">${i + 1}</i><div class="mt"><small>${a}</small><b>${bb}</b><span>${c}</span></div><u class="mp"><s></s></u></div></div></foreignObject>`; }).join('');
 }
-export function cfFrame(f, annot = '') {
+export function cfFrame(f, annot = '', b = {}) {
   const lines = CF_DOTS.map(([x]) => `<line x1="${x}" y1="44" x2="${x}" y2="520" stroke="url(#cfg)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6" opacity=".2"/>`).join('');
   const dots = CF_DOTS.map(([x, y], i) => f.dotStyle === 'rings' ? (i === CF_DOTS.length - 1
     ? `<circle cx="${x}" cy="${y}" r="18" fill="#0176FB" fill-opacity=".18"/><circle cx="${x}" cy="${y}" r="9" fill="#0176FB" stroke="#fff" stroke-width="3"/>`
@@ -91,7 +91,7 @@ export function cfFrame(f, annot = '') {
     : `<circle class="dg" cx="${x}" cy="${y}" r="12"/><circle class="dt" cx="${x}" cy="${y}" r="6"/>`).join('');
   const ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
   return `<div class="cf"><svg class="cf-bg" viewBox="68 44 1320 476" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cfg" x1="0" y1="44" x2="0" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="cfa" x1="0" y1="97" x2="0" y2="526" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${lines}<path d="${CF_AREA}" fill="url(#cfa)" fill-opacity=".1" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/>${dots}${annot}</svg>
-<div class="cf-in">${f.noIcon ? '' : '<span class="cf-ic"><i></i><i></i><i></i><img src="cta-icon.svg" alt=""></span>'}<h2>${f.h2}</h2><p>${f.sub}</p><div class="cf-act"><a class="cf-btn" href="#start">${f.cta} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><ul class="cf-ck${f.plain ? ' plain' : ' chk'}">${(f.checks||[]).map(c => `<li>${f.plain ? '' : ck}${c}</li>`).join('')}</ul></div></div></div>`;
+<div class="cf-in">${f.noIcon ? '' : '<span class="cf-ic"><i></i><i></i><i></i><img src="cta-icon.svg" alt=""></span>'}<h2>${f.h2}</h2><p>${f.sub}</p><div class="cf-act"><a class="cf-btn" href="${b.ctaHref || '#start'}">${f.cta} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><ul class="cf-ck${f.plain ? ' plain' : ' chk'}">${(f.checks||[]).map(c => `<li>${f.plain ? '' : ck}${c}</li>`).join('')}</ul></div></div></div>`;
 }
 
 export function render(b) {
@@ -143,7 +143,7 @@ export function render(b) {
   <h1>${b.hero.h1a} <span class="rot" id="rot"><span>${b.platforms.rotate[0]}</span></span><br>${b.hero.h1b}</h1>
   <p class="hsub">${b.hero.tilesSub}</p>
   <div class="ptiles" id="plattform">
-${b.platforms.tabs.map((p) => `   <a class="ptile" data-p="${b.platforms.files[p]}" href="#fl-ablauf"><img src="${b.tileIcons?.[b.platforms.files[p]] || `https://dein-push.de/img/adhero/tab-${b.platforms.files[p]}.svg`}" alt="" width="52" height="52"><b>${p}</b><span>${b.hero.tileCta} ${ic.arrow}</span></a>`).join('\n')}
+${b.platforms.tabs.map((p) => `   <a class="ptile" data-p="${b.platforms.files[p]}" data-destination="${b.platforms.files[p]}" href="${b.tileHref ? b.tileHref.replace('{p}', b.platforms.files[p]) : '#fl-ablauf'}"><img src="${b.tileIcons?.[b.platforms.files[p]] || `https://dein-push.de/img/adhero/tab-${b.platforms.files[p]}.svg`}" alt="" width="52" height="52"><b>${p}</b><span>${b.hero.tileCta} ${ic.arrow}</span></a>`).join('\n')}
   </div>
   <div class="checks">${b.hero.checks.map((c) => `<span>${ic.check}${c}</span>`).join('')}</div>
   ${b.hero.trustHtml ? `<div class="ptrust2">${b.hero.trustHtml}</div>` : `  <div class="ptrust">
@@ -201,10 +201,10 @@ ${S.map((s, k) => `   <div class="step reveal">
    <span class="pill">${ic.medal}${b.why.pill}</span>
    <h2>${b.why.h2}</h2>
    <p class="lead">${b.why.lead}</p>
-   ${b.why.topBtn ? `<a class="cf-btn why-btn" href="#start">${b.why.topBtn} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>` : ''}
+   ${b.why.topBtn ? `<a class="cf-btn why-btn" href="${b.ctaHref || '#start'}">${b.why.topBtn} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>` : ''}
   </div>
   <div class="grid" id="whyGrid"></div>
-  ${b.why.topBtn ? '' : `<div class="cta-line"><a class="btn" href="#start">${b.why.cta}</a><small>${b.why.small}</small></div>`}
+  ${b.why.topBtn ? '' : `<div class="cta-line"><a class="btn" href="${b.ctaHref || '#start'}">${b.why.cta}</a><small>${b.why.small}</small></div>`}
  </div>
 </section>`,
     reviews: () => `
@@ -249,13 +249,13 @@ ${S.map((s, k) => `   <div class="step reveal">
 </section>`,
     final: () => b.final.frame ? `
 <!-- CTA -->
-<section class="final2" id="jetzt"><div class="wrap">${cfFrame(b.final, cfDots(b.final.dots, b.final.dotCls || '', b.final.dotW || 170, b.final.dotH || 110, b.final.dotIcons || []))}</div></section>` : `
+<section class="final2" id="jetzt"><div class="wrap">${cfFrame(b.final, cfDots(b.final.dots, b.final.dotCls || '', b.final.dotW || 170, b.final.dotH || 110, b.final.dotIcons || []), b)}</div></section>` : `
 <!-- CTA -->
 <section class="final">
  <div class="wrap"><div class="box">
   <div class="bgimg"></div>${b.final.decor || ''}
   <h2>${b.final.h2}</h2>
-  <a class="btn white" href="#start">${b.final.cta} ${ic.arrowR}</a>
+  <a class="btn white" href="${b.ctaHref || '#start'}">${b.final.cta} ${ic.arrowR}</a>
   <small>${b.final.small}</small>
  </div></div>
 </section>`,
@@ -306,8 +306,8 @@ ${b.announce ? b.announce.html : ''}
 ${b.nav.map(([t, h]) => `   <a href="${h}">${t}</a>`).join('\n')}
   </nav>
   <div class="right">
-   <a class="kt" href="#fl-fuss">${ic.mail}${b.header.contact}</a>
-   <span class="dv"></span><a class="btn sm" href="#start">${b.header.cta}</a>
+   <a class="kt" href="${b.header.contactHref || '#fl-fuss'}">${ic.mail}${b.header.contact}</a>
+   <span class="dv"></span><a class="btn sm" href="${b.ctaHref || '#start'}">${b.header.cta}</a>
   </div>
  </div>
 </header>
