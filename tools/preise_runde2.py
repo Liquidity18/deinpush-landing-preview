@@ -243,6 +243,7 @@ P1V = [
     ('P1·d', 'Milchglas: halbtransparentes Weiß, Verlauf scheint durch', 'c-d'),
     ('P1·e', 'Weiß, obere Karte mit zartem Blau-Verlauf', 'c-e'),
     ('P1·f', 'Weiß mit blauer Linie oben, obere Karte weiß mit Rahmen', 'c-f'),
+    ('P1·g', 'Starter und Pro wie Umschalter T1: Dunkelblau 5 % mit feiner Linie, obere Karte weiß', 'c-g'),
 ]
 TV = [
     ('T1', 'Dunkelblau 5 % Deckkraft, feine dunkelblaue Linie', 'tg1'),
@@ -265,11 +266,12 @@ def cmpv(cls):
     t = U.cmp_table().replace('<div class="cmp">', f'<div class="cmp {cls}">', 1)
     return f'<div class="cmpw">{t}</div>'
 SECTIONS = [
+    ('Preise · Karten wie Umschalter T1', 'Starter und Pro in Dunkelblau 5 % mit feiner Linie, die obere Karte weiß. Umschalter schon T1.', [('P1·g', 'neu', p1('c-g'), 'g')]),
     ('Kontakt · Karte und Formular', 'Andere Anordnungen für den Bereich unter „Kontaktiere uns!“. Hintergrund wie auf der Seite.', [(k, t, h, 'kvf') for k, t, h in KV.variants()]),
     ('Preise · Abzeichen „Am beliebtesten“', 'Mit gefülltem Icon, in unserer Schrift.', [('B', 'Vier Möglichkeiten', badge_row(), 'g')]),
     ('Preise · Pläne vergleichen', 'Alle auf voller Breite des Rasters (wie Kopfzeile und Footer).', [(k, t, cmpv(c), 'g wide') for k, t, c in CMPV]),
     ('Preise · Hinweis-Text', 'Wo und wie der Satz „Followerzahlen … nicht zusagen …“ steht. Überschrift jetzt mit „oder“ in neuer Zeile.', [(k, t, h, 'g') for k, t, h in X.build(P1C)]),
-    ('Preise · Icon für Pro', 'Statt der jetzigen Rakete – je links auf heller, rechts auf dunkler Karte.', [('R', 'Acht Möglichkeiten', X.rocket_row(), 'g')]),
+    ('Preise · Icon für Pro', 'Statt der jetzigen Rakete – je links auf heller, rechts auf dunkler Karte.', [('R', 'Zwanzig Möglichkeiten', X.rocket_row(), 'g')]),
     ('Preise · Umschalter Monatlich/Jährlich', 'Nur der Hintergrund des Umschalters ist anders. Die Umschalter funktionieren.', [(k, t, tv(m), 'g tvf') for k, t, m in TV]),
     ('Preise · P1 in anderen Farben', 'Nur die Farbe der Karten ist anders, alles andere wie P1. Plus bleibt dunkel.', [(k, t, p1(m), 'g') for k, t, m in P1V]),
     ('Preise · Tarif-Karten', 'Alle Umschalter funktionieren – Jährlich zeigt die Jahrespreise. Kopf und Vergleichstabelle bleiben wie gewählt.', [
@@ -308,7 +310,7 @@ print('ok runde 2')
 # ---- Gewählt: P1·c mit Icon -> auf preise.html übernehmen ----
 LIVE_JS = "<script>(function(){const sw=document.querySelector('.pl-live .sw2');if(!sw)return;sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pl-live [data-m][data-y]').forEach(el=>{el.textContent=el.dataset[k]})})})();</script>"
 def p1_cards():
-    h = p1('c-c')
+    h = p1('c-c').replace('<div class="sw2 p1s"', '<div class="sw2 p1s tg1"')
     return h[h.find('<div class="sw2'):h.rfind('</div>')]
 pr = open(R + 'preise.html').read()
 a = pr.find('<div class="bill-sw"'); b = pr.find('<div class="guar">')

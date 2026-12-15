@@ -30,6 +30,18 @@ ROCKETS = [
     ('R5', 'Pfeil nach oben mit Schweif (Wachstum, abstrakt)', '<path d="M12 3v13"/><path d="m6.5 8.5 5.5-5.5 5.5 5.5"/><path d="M8 21c1-1.6 2.4-2.5 4-2.5s3 .9 4 2.5"/>', 'o'),
     ('R6', 'Blitz (Tempo statt Rakete)', '<path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z"/>', 'o'),
     ('R7', 'Krone (Premium statt Rakete)', '<path d="M3.5 8.5 7.5 12l4.5-6.5 4.5 6.5 4-3.5-1.8 10H5.3z"/><path d="M5.5 21h13"/>', 'o'),
+    ('R8', 'Diamant', '<path d="M6.5 4h11l3.5 5-9 11L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/>', 'o'),
+    ('R9', 'Pokal', '<path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/>', 'o'),
+    ('R10', 'Medaille mit Stern', '<path d="M8 3h8l-2 6h-4z"/><circle cx="12" cy="15" r="5.5"/><path d="m12 12.3.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/>', 'o'),
+    ('R11', 'Stern-Funken (zwei Sterne)', '<path d="M10 3.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/><path d="M17.5 14c.3 1.7 1.2 2.6 3 3-1.8.4-2.7 1.3-3 3-.3-1.7-1.2-2.6-3-3 1.8-.4 2.7-1.3 3-3z"/>', 'o'),
+    ('R12', 'Diagramm mit Pfeil nach oben', '<path d="M4 20h16"/><path d="M7 16v-3M11 16v-6M15 16V8"/><path d="m14 4 4-0.5L18.5 7.5M18 3.5 12.5 9"/>', 'o'),
+    ('R13', 'Fahne auf Berg (Ziel erreicht)', '<path d="m3 20 6.5-10 3.5 5 2.5-3.5L21 20z"/><path d="M12 10V3.5l5 2-5 2"/>', 'o'),
+    ('R14', 'Schild mit Stern', '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m12 8.5 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/>', 'o'),
+    ('R15', 'Ebenen (Stapel, „alles drin“)', '<path d="m12 3.5 9 4.5-9 4.5L3 8z"/><path d="m3 12 9 4.5 9-4.5M3 16l9 4.5 9-4.5"/>', 'o'),
+    ('R16', 'Ziel mit Pfeil', '<circle cx="11" cy="13" r="7.5"/><circle cx="11" cy="13" r="3.5"/><path d="M11 13 19.5 4.5M16 4.5h3.5V8"/>', 'o'),
+    ('R17', 'Rakete, Umriss dicker, mit Fenster und Flosse', '<path d="M14.5 4c2.5-1 5-1 5.5-.5s.5 3-.5 5.5c-1.3 3.4-4.4 6.3-8.3 8L7 12.8c1.7-3.9 4.6-7 7.5-8.8z"/><circle cx="15" cy="9" r="1.8"/><path d="M7 12.8 4 12l3-3.5h3.5M11.2 17l.8 3 3.5-3v-3.5M5.5 18.5l-1.5 1.5"/>', 'o'),
+    ('R18', 'Gefüllte Rakete im blauen Kreis (Abzeichen)', '<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M15.8 7.2c-2.9-.2-4.9 1.2-6 3.3l2.6 2.6c2.1-1.1 3.5-3.1 3.4-5.9z" fill="#fff" stroke="none"/><path d="M9.7 14.4c-.8.3-1.3 1.1-1.4 2.2 1.1-.1 1.9-.6 2.2-1.4" stroke="#fff"/>', 'o'),
+    ('R19', 'Krone mit Funken', '<path d="M4 9 8 12.5l4-6 4 6L20 9l-1.6 9H5.6z"/><path d="M5.5 21h13"/><path d="M19.5 3v3M18 4.5h3"/>', 'o'),
 ]
 def rocket_row():
     out = ''
