@@ -125,3 +125,14 @@ w('schritte-runde-9.html', HEAD('DeinPush – Schritte, Runde 9') + f"""
 <div class="vhead"><h1>Schritte · Runde 9</h1><p>2F und 6F stehen auf der Seite. Grau: Fassung aus Runde 8, daneben die Verbesserungen.</p>
 <nav><a href="index.html">Zur Seite</a><a href="schritte-runde-8.html">Runde 8</a><a href="darum-runde-9.html">Darum · Runde 9</a></nav></div>{body}<div style="height:80px"></div></body></html>""")
 print('s9 ok')
+
+# ---- Darum Runde 10 ----
+body = ''
+for title, vs in D.VARIANTS10:
+    cl = ' four' if len(vs) != 3 else ''
+    body += f'<section class="vsec"><h2>{title}</h2><div id="fl-warum" class="why vw"><div class="vg{cl}">' + ''.join(
+        f'<div>{card(title.split(" · ")[0], h)}<p class="cap{" now" if t == "vorher" else ""}"><b>{k}</b>{t}</p></div>' for k, t, h in vs) + '</div></div></section>'
+w('darum-runde-10.html', HEAD('DeinPush – Darum, Runde 10').replace('.vg.four{grid-template-columns:repeat(4,1fr)}', '.vg.four{grid-template-columns:repeat(2,minmax(0,1fr))}') + f"""
+<div class="vhead"><h1>Darum DeinPush · Runde 10</h1><p>Auf der Seite: D7a, E7.5 mit deinem Foto, H2 mit €-Stufen.</p>
+<nav><a href="index.html">Zur Seite</a><a href="darum-runde-9.html">Runde 9</a></nav></div>{body}<div style="height:80px"></div></body></html>""")
+print('r10 ok')

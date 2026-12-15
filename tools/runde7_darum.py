@@ -685,3 +685,48 @@ VARIANTS9 = [
     ]),
 ]
 PAGE = [A_HTML, b1('pill'), C_HTML, D7_HTML, e7(P1), H1_HTML]
+
+# =================== Runde 10 ===================
+REELS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5"/><path d="M10 12v5l4.5-2.5Z" fill="currentColor"/></svg>'
+R10_CSS = '''
+.d4 .th i.pv2{left:0;right:0;bottom:0;top:auto;width:auto;height:30px;margin:0;border-radius:0;background:linear-gradient(180deg,transparent,rgba(0,5,40,.7));color:#fff;display:flex;align-items:center;justify-content:flex-start;gap:4px;padding:0 6px;font-style:normal;font-weight:800;font-size:15px;box-shadow:none}
+.d4 .th i.pv2 svg{width:12px;height:12px;margin:0}
+.d4 .th i.pv3{left:auto;right:5px;top:5px;bottom:auto;width:26px;height:26px;margin:0;border-radius:8px;background:rgba(255,255,255,.95);color:#00053D;box-shadow:0 3px 8px -2px rgba(0,5,61,.35)}
+.d4 .th i.pv3 svg{width:17px;height:17px;margin:0}
+.d4 .th u.fmt{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);padding:3px 7px;border-radius:7px 7px 0 0;background:#fff;color:#0177FC;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.05em}
+.h1 .eu2{display:flex;gap:5px;font-weight:800;font-size:30px;padding:8px 14px;border-radius:14px;background:#F5F7FB}.h1 .eu2 i{font-style:normal;color:#D5DAE4}.h1 .eu2 i.on{color:#16A34A}
+'''
+CSS = em(BASE + scope(A_CSS + B_CSS + C_CSS + D_CSS + E_CSS + F_CSS + R8_CSS + R9_CSS + R10_CSS))
+PV = {
+    'a': lambda dur: f'<i class="pv2">{PLAY}{dur}</i>',
+    'b': lambda dur: f'<i class="pv3">{REELS}</i>',
+    'c': lambda dur: '<u class="fmt">REEL</u>',
+}
+def d10(kind):
+    def row(img, h, fmt, plat, val, tr, dur, top=False):
+        sub = f'{fmt}' if kind == 'a' else f'{fmt} · {dur}'
+        return f'<div class="rw{" top" if top else ""}"><span class="th">{ph(img)}{PV[kind](dur)}</span><span class="tx"><b>{h}</b><small>{pi(plat)}{sub}</small></span><span class="st2"><b>{HEART}{val}</b><span class="pl {"g" if top else "gr"}">{TRD}{tr}</span></span></div>'
+    return f'''<div class="p d4"><div class="hd"><div><span class="t">Top in deiner Nische</span><span class="st">Fitness · letzte 30 Tage</span></div>{KIP}</div>
+<div class="tb"><span class="on">Reels</span><span>Karussell</span><span>Stories</span></div>
+{row("lena","@fitlab.berlin","Morgenroutine","instagram","12,4 Tsd.","3,2×","0:28",True)}{row("jonas","@studio.mira","3 Übungen","tiktok","8.200","1,9×","0:41")}
+<div class="kb"><span class="ic">{KIX}</span><span class="tx2"><small>KI-HINWEIS</small><b>Kurze Reels mit Frage am Anfang</b></span><span class="go">{CHR}</span></div></div>'''
+# E10 = E7.5 mit echtem Story-Foto
+E10_HTML = f'''<div class="p e4"><div class="hd"><div><span class="t">Entwurf · Outfit des Tages</span><span class="st">von der KI vorbereitet</span></div>{KIP}</div>
+<div class="bd"><div class="gl"><div class="im">{ph("outfit")}</div><span class="kb2">{KIX}KI-Bild</span><span class="rg">{RLD}</span></div><div class="rt">
+<div class="fd"><small>{KIX}HOOK</small><p>Pink von Kopf bis Fuß? 💗</p></div>
+<div class="fd on"><small>{KIX}TEXT</small><p>Leinenhose, Baby-Tee, Sneaker. Mein Sommerlook für jeden Tag<i></i></p></div>
+<div class="hs"><span>#ootd</span><span>#sommerlook</span><span>#pink</span></div></div></div>
+<div class="bts"><div class="btn gh">Speichern</div><div class="btn">{CAL2}Einplanen</div></div></div>'''
+def h2x(right):
+    return f'''<div class="p h1"><div class="hd"><div><span class="t">Deine kleine Agentur</span><span class="st">Montag, erledigt bis 11 Uhr</span></div>{right}</div>
+<div class="tl">{hrow("09:00",I_BAR,"Analyse","Trends der Nische geprüft")}{hrow("10:00",I_TXT,"Texte & Design","Captions und Bilder fertig")}
+<div class="sl"><small>11:00</small><div class="ev fr"><b>Frei</b><span>Zeit für Kunden oder Feierabend</span></div></div></div>
+<div class="ft"><img src="deinpush-logo.svg" alt=""><span>ein Konto statt eines Teams</span><i>{CK}</i></div></div>'''
+H2E_HTML = h2x('<span class="eu2"><i class="on">€</i><i>€</i><i>€</i><i>€</i></span>')
+H2B_HTML = h2x(f'<span class="pl g">{CK}2 erledigt</span>')
+VARIANTS10 = [
+    ('Konkurrenz im Blick · Play-Symbol', [('D7', 'vorher', D7_HTML), ('D7a', 'Leiste unten im Bild: ▶ 0:28 (wie Reels-Vorschau)', d10('a')), ('D7b', 'Reels-Symbol oben rechts im Bild', d10('b')), ('D7c', 'Kein Play, kleines Etikett „REEL“ am unteren Rand', d10('c'))]),
+    ('Content per KI', [('E7.5', 'mit deinem Foto, Text passend zum Outfit', E10_HTML)]),
+    ('Spart Zeit und Geld', [('H2€', 'H2, oben rechts €-Stufen (1 grün, 3 grau)', H2E_HTML), ('H2✓', 'H2, oben rechts Abzeichen wie in H1', H2B_HTML)]),
+]
+PAGE = [A_HTML, b1('pill'), C_HTML, d10('a'), E10_HTML, H2E_HTML]

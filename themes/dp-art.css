@@ -467,3 +467,11 @@
 .wa .z-s .z-h2 .z-fb .z-ck svg{width:2em;height:2em}
 .wa .z-s .z-h2 .z-fb b{font-weight:800;font-size:1.875em;color:#127A3D;line-height:1.1}
 .wa .z-s .z-h2 .z-fb span{font-weight:600;font-size:1.188em;color:#3E8B5D}
+.wa .z-s .z-d4 .z-th i.z-pv2{left:0;right:0;bottom:0;top:auto;width:auto;height:1.875em;margin:0;border-radius:0;background:linear-gradient(180deg,transparent,rgba(0,5,40,.7));color:#fff;display:flex;align-items:center;justify-content:flex-start;gap:0.25em;padding:0 0.375em;font-style:normal;font-weight:800;font-size:0.9375em;box-shadow:none}
+.wa .z-s .z-d4 .z-th i.z-pv2 svg{width:0.75em;height:0.75em;margin:0}
+.wa .z-s .z-d4 .z-th i.z-pv3{left:auto;right:0.3125em;top:0.3125em;bottom:auto;width:1.625em;height:1.625em;margin:0;border-radius:0.5em;background:rgba(255,255,255,.95);color:#00053D;box-shadow:0 0.1875em 0.5em -0.125em rgba(0,5,61,.35)}
+.wa .z-s .z-d4 .z-th i.z-pv3 svg{width:1.062em;height:1.062em;margin:0}
+.wa .z-s .z-d4 .z-th u.z-fmt{position:absolute;left:50%;bottom:-0.0625em;transform:translateX(-50%);padding:0.1875em 0.4375em;border-radius:0.4375em 0.4375em 0 0;background:#fff;color:#0177FC;text-decoration:none;font-weight:800;font-size:0.8125em;letter-spacing:.05em}
+.wa .z-s .z-h1 .z-eu2{display:flex;gap:0.3125em;font-weight:800;font-size:1.875em;padding:0.5em 0.875em;border-radius:0.875em;background:#F5F7FB}
+.wa .z-s .z-h1 .z-eu2 i{font-style:normal;color:#D5DAE4}
+.wa .z-s .z-h1 .z-eu2 i.z-on{color:#16A34A}
