@@ -184,7 +184,7 @@ preise_main = f'''
 <section class="sub-hero" id="preise"><div class="wrap">
 {PILL('Preise')}
 <h1>In 30 Tagen zufrieden – <span class="hl">oder Geld zurück.</span></h1>
-<p class="lead">Überzeugt dich der Service in den ersten 30 Tagen nicht, kannst du eine volle Erstattung anfragen (siehe <a href="https://deinpush.de/terms-of-service">AGB</a>).</p>
+<p class="lead">Überzeugt dich der Service in den ersten 30 Tagen nicht, kannst du eine volle Erstattung anfragen (siehe <a href="agb.html">AGB</a>).</p>
 <p class="fine">Followerzahlen und Interaktionen lassen sich nicht zusagen. Ergebnisse hängen von Inhalt, Nische und weiteren Faktoren ab. Pläne ab 1,60 € pro Tag. Jederzeit kündbar.</p>
 <div class="bill-sw" role="tablist"><button type="button" class="on" data-k="m">Monatlich</button><button type="button" data-k="y">Jährlich<em>41 % sparen</em></button></div>
 <div class="plans">{''.join(plan(p) for p in PLANS)}</div>
