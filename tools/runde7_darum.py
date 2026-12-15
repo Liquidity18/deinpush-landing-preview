@@ -46,13 +46,13 @@ BASE = '''
 .wa .g{background:#E6F6EC;color:#16A34A}.wa .b{background:#EAF2FE;color:#0177FC}.wa .gr{background:#F1F3F7;color:#6E7890}.wa .bf{background:#0177FC;color:#fff}
 .wa .pi{width:30px;height:30px;border-radius:8px}
 .wa .hr{height:2px;background:#EEF1F6}
-.wa .btn{display:flex;align-items:center;justify-content:center;gap:12px;height:76px;border-radius:20px;background:#0177FC;color:#fff;font-weight:800;font-size:27px;box-shadow:0 16px 30px -14px rgba(1,119,252,.75)}
+.wa .btn{display:flex;align-items:center;justify-content:center;gap:12px;height:76px;border-radius:20px;background:#0177FC;color:#fff;font-weight:800;font-size:27px;box-shadow:none}
 .wa .btn svg{width:26px;height:26px}
 '''
 
 # ---------- A · Planung ohne Chaos ----------
 A_CSS = '''
-.a1{left:56px;top:26px;width:688px;padding:28px 34px 28px}
+.a1{left:56px;top:50%;transform:translateY(-50%) scale(.9);transform-origin:50% 50%;width:688px;padding:28px 34px 28px}
 .a1 .seg{display:flex;gap:4px;padding:6px;border-radius:18px;background:#F1F4F9}
 .a1 .seg span{width:58px;height:46px;display:grid;place-items:center;border-radius:13px;font-weight:700;font-size:21px;color:#8A92A8}
 .a1 .seg .on{background:#fff;color:#0177FC;box-shadow:0 3px 8px rgba(10,40,110,.12)}
@@ -588,7 +588,7 @@ R9_CSS = '''
 .d4 .th i.pb{left:auto;right:6px;top:auto;bottom:6px;width:28px;height:28px;margin:0;background:#fff;color:#0177FC;box-shadow:0 4px 10px -3px rgba(0,5,61,.45)}
 .d4 .th i.pb svg{width:12px;height:12px;margin-left:2px}
 .d4 .th em{position:absolute;left:6px;bottom:6px;padding:3px 6px;border-radius:6px;background:rgba(0,5,61,.6);color:#fff;font-style:normal;font-weight:800;font-size:14px}
-.d4 .kb{display:flex;align-items:center;gap:14px;margin-top:14px;padding:10px 12px 10px 10px;border-radius:18px;background:#00053D;color:#fff;box-shadow:0 18px 32px -18px rgba(0,5,61,.7)}
+.d4 .kb{display:flex;align-items:center;gap:14px;margin-top:14px;padding:10px 12px 10px 10px;border-radius:18px;background:#00053D;color:#fff;box-shadow:none}
 .d4 .kb .ic{flex:none;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#2B8CFF,#0160D6);display:grid;place-items:center;color:#fff}.d4 .kb .ic svg{width:26px;height:28px}
 .d4 .kb .tx2{flex:1;min-width:0}.d4 .kb small{display:block;font-weight:700;font-size:16px;color:#8FB8FF;letter-spacing:.04em}.d4 .kb b{display:block;margin-top:3px;font-weight:700;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .d4 .kb .go{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center}.d4 .kb .go svg{width:20px;height:20px}

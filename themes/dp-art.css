@@ -16,9 +16,9 @@
 .wa .z-g{background:#E6F6EC;color:#16A34A}.wa .z-b{background:#EAF2FE;color:#0177FC}.wa .z-gr{background:#F1F3F7;color:#6E7890}.wa .z-bf{background:#0177FC;color:#fff}
 .wa .z-pi{width:1.875em;height:1.875em;border-radius:0.5em}
 .wa .z-hr{height:0.125em;background:#EEF1F6}
-.wa .z-btn{display:flex;align-items:center;justify-content:center;gap:0.75em;height:4.75em;border-radius:1.25em;background:#0177FC;color:#fff;font-weight:800;font-size:1.688em;box-shadow:0 1em 1.875em -0.875em rgba(1,119,252,.75)}
+.wa .z-btn{display:flex;align-items:center;justify-content:center;gap:0.75em;height:4.75em;border-radius:1.25em;background:#0177FC;color:#fff;font-weight:800;font-size:1.688em;box-shadow:none}
 .wa .z-btn svg{width:1.625em;height:1.625em}
-.wa .z-s .z-a1{left:3.5em;top:1.625em;width:43em;padding:1.75em 2.125em 1.75em}
+.wa .z-s .z-a1{left:3.5em;top:50%;transform:translateY(-50%) scale(.9);transform-origin:50% 50%;width:43em;padding:1.75em 2.125em 1.75em}
 .wa .z-s .z-a1 .z-seg{display:flex;gap:0.25em;padding:0.375em;border-radius:1.125em;background:#F1F4F9}
 .wa .z-s .z-a1 .z-seg span{width:3.625em;height:2.875em;display:grid;place-items:center;border-radius:0.8125em;font-weight:700;font-size:1.312em;color:#8A92A8}
 .wa .z-s .z-a1 .z-seg .z-on{background:#fff;color:#0177FC;box-shadow:0 0.1875em 0.5em rgba(10,40,110,.12)}
@@ -401,7 +401,7 @@
 .z-d4 .z-th i.z-pb{left:auto;right:0.375em;top:auto;bottom:0.375em;width:1.75em;height:1.75em;margin:0;background:#fff;color:#0177FC;box-shadow:0 0.25em 0.625em -0.1875em rgba(0,5,61,.45)}
 .wa .z-s .z-d4 .z-th i.z-pb svg{width:0.75em;height:0.75em;margin-left:0.125em}
 .wa .z-s .z-d4 .z-th em{position:absolute;left:0.375em;bottom:0.375em;padding:0.1875em 0.375em;border-radius:0.375em;background:rgba(0,5,61,.6);color:#fff;font-style:normal;font-weight:800;font-size:0.875em}
-.wa .z-s .z-d4 .z-kb{display:flex;align-items:center;gap:0.875em;margin-top:0.875em;padding:0.625em 0.75em 0.625em 0.625em;border-radius:1.125em;background:#00053D;color:#fff;box-shadow:0 1.125em 2em -1.125em rgba(0,5,61,.7)}
+.wa .z-s .z-d4 .z-kb{display:flex;align-items:center;gap:0.875em;margin-top:0.875em;padding:0.625em 0.75em 0.625em 0.625em;border-radius:1.125em;background:#00053D;color:#fff;box-shadow:none}
 .wa .z-s .z-d4 .z-kb .z-ic{flex:none;width:2.875em;height:2.875em;border-radius:0.8125em;background:linear-gradient(135deg,#2B8CFF,#0160D6);display:grid;place-items:center;color:#fff}
 .wa .z-s .z-d4 .z-kb .z-ic svg{width:1.625em;height:1.75em}
 .wa .z-s .z-d4 .z-kb .z-tx2{flex:1;min-width:0}
