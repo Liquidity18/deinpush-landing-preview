@@ -21,7 +21,8 @@ footer = idx[ft_i:sc_i]
 scripts = idx[sc_i:]
 
 def local(h):
-    return re.sub(r'href="#(fl-[a-z]+)"', r'href="index.html#\1"', h)
+    h = re.sub(r'href="#(fl-[a-z]+)"', r'href="index.html#\1"', h)
+    return h.replace('href="#top"', 'href="index.html"')
 header, footer, final = local(header), local(footer), local(final)
 
 SP = '<svg viewBox="0 0 24 26" fill="currentColor">' + re.sub(r'^<svg[^>]*>|</svg>\s*$', '', open(R + 'ki-spark.svg').read().strip()).replace('fill="#0176FB"', '') + '</svg>'
