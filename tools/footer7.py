@@ -158,8 +158,8 @@ V8.append(('F8', 'Leiste mit Creator-Avataren und zwei Knöpfen, Vertrauen als C
 <div class="main"><div class="brand">{LOGO}<p>{TAG}</p>{trust("chip2")}</div>{col("Produkt")}{col("Hilfe")}{col("Rechtliches")}</div>
 <div class="bot">{COPY}{LOC}</div></footer>'''))
 V8.append(('F9', 'Leiste als Karte über dem Rand, fünf Spalten inkl. Sicherheit', f'''<div class="lift fx0"><div class="top fl"><div><b>Bereit für deinen nächsten Post?</b><span>Konto erstellen, Profil verbinden, die KI legt los.</span></div><div class="pls">{ICONS}</div>{BTN}</div>
-<footer class="fx v9"><div class="main m5"><div class="brand">{LOGO}<p>{TAG}</p>{LOC}</div>{col("Produkt")}{col("Hilfe")}{col("Rechtliches")}{seccol("Sicher & geprüft")}</div>
-<div class="bot">{COPY}<span class="mu">DeinPush · KI-Arbeitsplatz für Creator</span></div></footer></div>'''))
+<footer class="fx v9"><div class="main m5"><div class="brand">{LOGO}<p>{TAG}</p></div>{col("Produkt")}{col("Hilfe")}{col("Rechtliches")}{seccol("Sicher & geprüft")}</div>
+<div class="bot">{COPY}{LOC}</div></footer></div>'''))
 
 CSS8 = '''
 .fx .main.m5{grid-template-columns:1.45fr 1fr .9fr 1.05fr 1.2fr;gap:32px}

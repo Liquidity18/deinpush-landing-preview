@@ -465,3 +465,119 @@ VARIANTS8 = [
     ('06', 'Erkenntnisse nutzen · 6C + 6D vereint', [('6E', 'KI-Nachricht, darunter Ideen mit Termin, einzeln oder alle einplanen', S6E), ('6F', 'Idee wählen und sehen, wo sie in der Woche landet', S6F), ('6G', 'Idee gewählt, Bestätigung „Eingeplant“ mit Rückgängig', S6G)]),
 ]
 REF8 = {'5B': S5B, '5D': S5D}
+
+# =================== Runde 9 · Schritte ===================
+from runde7_darum import KIX
+CSS += '''
+#fl-ablauf .ui .v7 .tg.kx svg{width:11px;height:12px}
+#fl-ablauf .ui .v7 .bt.kx svg{width:15px;height:16px}
+/* 2F auf der Seite */
+#fl-ablauf .ui .r2x .rw.sel{box-shadow:inset 0 0 0 1.5px #BFD7FC}
+/* 3F-Varianten */
+#fl-ablauf .ui .r3x .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 10px 0}
+#fl-ablauf .ui .r3x .strip span{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #D5DCE8}
+#fl-ablauf .ui .r3x .strip img{width:100%;height:100%;object-fit:cover}
+#fl-ablauf .ui .r3x .strip span.g{background:linear-gradient(120deg,#DCE9FD,#F6F9FF 50%,#DCE9FD);display:grid;place-items:center;color:#0177FC;box-shadow:inset 0 0 0 2px #0177FC}#fl-ablauf .ui .r3x .strip span.g svg{width:14px;height:15px}
+#fl-ablauf .ui .r3x .strip span b{position:absolute;left:4px;top:4px;width:14px;height:14px;border-radius:50%;background:#16A34A;color:#fff;display:grid;place-items:center}#fl-ablauf .ui .r3x .strip span b svg{width:8px;height:8px}
+#fl-ablauf .ui .r3x .strip span em{position:absolute;inset:0;display:grid;place-items:center;font:800 11px/1 var(--font);font-style:normal;color:#B3BACB}
+#fl-ablauf .ui .r3x .sub2{display:flex;align-items:center;justify-content:space-between;margin:8px 12px 0;font:600 10.5px/1 var(--font);color:#5D6680}#fl-ablauf .ui .r3x .sub2 b{color:#0177FC;font-weight:800}
+#fl-ablauf .ui .r3x .big2{display:flex;gap:8px;margin:10px 10px 0}
+#fl-ablauf .ui .r3x .big2 .pv{position:relative;flex:none;width:96px;aspect-ratio:4/5;border-radius:10px;background:linear-gradient(120deg,#DCE9FD,#F6F9FF 50%,#DCE9FD);box-shadow:inset 0 0 0 2px #0177FC;display:grid;place-items:center;color:#0177FC}#fl-ablauf .ui .r3x .big2 .pv svg{width:22px;height:24px}
+#fl-ablauf .ui .r3x .big2 .pv small{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:800 9.5px/1 var(--font)}
+#fl-ablauf .ui .r3x .big2 .sm{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;height:120px}#fl-ablauf .ui .r3x .big2 .sm span{min-height:0}
+#fl-ablauf .ui .r3x .big2 .sm span{border-radius:8px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #D5DCE8}#fl-ablauf .ui .r3x .big2 .sm img{width:100%;height:100%;object-fit:cover}
+#fl-ablauf .ui .r3x .chs{display:flex;gap:5px;margin:10px 10px 0}
+#fl-ablauf .ui .r3x .chs span{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:26px;border-radius:8px;font:700 10.5px/1 var(--font)}
+#fl-ablauf .ui .r3x .chs svg{width:10px;height:10px}
+#fl-ablauf .ui .r3x .chs .d{background:#E6F6EC;color:#16A34A}#fl-ablauf .ui .r3x .chs .a{background:#0177FC;color:#fff}#fl-ablauf .ui .r3x .chs .w{background:#fff;color:#9AA2B6;box-shadow:inset 0 0 0 1px #E1E6EF}
+/* 5F-Varianten */
+#fl-ablauf .ui .r5x .avg.l em{left:0;right:auto}
+#fl-ablauf .ui .r5x .bs.rd>span u{border-radius:7px}
+#fl-ablauf .ui .r5x .best .go{flex:none;height:28px;padding:0 10px;border-radius:8px;background:#0177FC;color:#fff;display:flex;align-items:center;font:800 11px/1 var(--font)}
+#fl-ablauf .ui .r5x .best.hl{background:#fff;box-shadow:inset 0 0 0 1.5px #0177FC}
+#fl-ablauf .ui .r5x .best .ms{display:flex;gap:6px;margin-top:5px}
+#fl-ablauf .ui .r5x .pls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+#fl-ablauf .ui .r5x .pls span{padding:9px 10px;border-radius:11px;background:#F6F8FC}#fl-ablauf .ui .r5x .pls small{display:block;font:600 10px/1 var(--font);color:#7D849B}#fl-ablauf .ui .r5x .pls b{display:block;margin-top:5px;font:800 15px/1 var(--font)}#fl-ablauf .ui .r5x .pls b em{font-style:normal;color:#16A34A;font-size:11px;margin-left:4px}
+#fl-ablauf .ui .r5x .bs>span u i.v{position:absolute;left:50%;top:-16px;transform:translateX(-50%);font:800 9.5px/1 var(--font);font-style:normal;color:#5D6680;background:none;box-shadow:none;right:auto;bottom:auto}
+/* 5D/5H-Varianten */
+#fl-ablauf .ui .r5x .big .lg2{display:flex;gap:12px;margin-top:6px;font:600 10px/1 var(--font);color:#7D849B}#fl-ablauf .ui .r5x .big .lg2 span{display:inline-flex;align-items:center;gap:5px}#fl-ablauf .ui .r5x .big .lg2 i{width:12px;height:3px;border-radius:2px}
+#fl-ablauf .ui .r5x .g3.ic span{display:flex;flex-direction:column}#fl-ablauf .ui .r5x .g3.ic span i{width:22px;height:22px;border-radius:7px;background:#fff;color:#0177FC;display:grid;place-items:center;margin-bottom:7px;box-shadow:0 0 0 1px #E3EAF5}#fl-ablauf .ui .r5x .g3.ic span i svg{width:12px;height:12px}
+#fl-ablauf .ui .r5x .kc .mb{position:absolute;left:12px;right:12px;bottom:9px;display:flex;align-items:flex-end;gap:3px;height:22px}#fl-ablauf .ui .r5x .kc .mb u{flex:1;border-radius:2px;background:#C7DBFB}#fl-ablauf .ui .r5x .kc .mb u:last-child{background:#0177FC}
+/* 6F auf der Seite: Auswahl volle Breite */
+#fl-ablauf .ui .r6x .ls.full{margin:12px 0 0}
+#fl-ablauf .ui .r6x .ls.full .rw{padding:11px 12px;border-radius:12px}
+#fl-ablauf .ui .r6x .ls.full .rw b{font-size:12.5px}
+#fl-ablauf .ui .r6x .ls.div{margin:12px 0 0;padding:4px 0;border-top:1px solid #EEF1F6;border-bottom:1px solid #EEF1F6}
+#fl-ablauf .ui .r6x .ls.div .rw{box-shadow:none;border-radius:10px;padding:9px 6px}
+#fl-ablauf .ui .r6x .ls.div .rw+.rw{margin-top:0;border-top:1px solid #F3F5F9}
+#fl-ablauf .ui .r6x .ls.div .rw.on{background:#F3F8FF;box-shadow:none}
+#fl-ablauf .ui .r6x .ms.kx .ai svg{width:15px;height:16px}
+'''
+KIT = f'<span class="tg b kx">{KIX}KI</span>'
+# 2F mit Hero-KI-Symbol
+S2F9 = f'''<div class="v7 r2x">{H("Ideen-Remix","Wähle Beiträge als Vorlage",KIT)}<div class="hr"></div>
+{r2f("lena","@fitlab.berlin","Morgenroutine in 5 Schritten","instagram","12.400","89",True)}{r2f("jonas","@brandhaus","Der Workflow, der alles ändert","tiktok","24.100","312",True)}{r2f("mia","@studio.mira","Warum dieses Reel viral ging","instagram","8.200","42",False)}
+<div class="bt kx">{KIX} 2 Beiträge remixen</div></div>'''
+# 3F-Varianten
+HD3 = f'<div class="hd3"><span class="rg">{ring(47.1)}<b>2/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>noch etwa 1 Minute</small></span><span class="tg g">{CK}1 fertig</span></div><div class="hr"></div>'
+DONE = r3row("anna","Reel · Morgenroutine",("instagram","tiktok"),"Text, Bilder, Musik",OKR)
+WAIT = r3row("luca","Story · Fragerunde",("instagram",),"startet gleich",'<span class="wt"></span>')
+STRIP = lambda nums=False: '<div class="strip">' + f'<span>{ph("mia")}<b>{CK}</b></span><span>{ph("luca")}<b>{CK}</b></span><span class="g">{KIX}</span>' + ''.join(f'<span>{"<em>"+str(n)+"</em>" if nums else ""}</span>' for n in (4,5)) + '</div>'
+S3F1 = f'''<div class="v7 r3x">{HD3}{DONE}
+<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">60 %</span>')}{STRIP(True)}<div class="sub2"><span>2 fertig · Bild 3 entsteht</span><b>3 / 5</b></div></div>{WAIT}</div>'''
+S3F2 = f'''<div class="v7 r3x">{HD3}{DONE}
+<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bild 3 von 5",'<span class="pc">60 %</span>')}<div class="big2"><span class="pv">{KIX}<small>Bild 3</small></span><span class="sm"><span>{ph("mia")}</span><span>{ph("luca")}</span><span></span><span></span></span></div>
+<div class="chs"><span class="d">{CK}Text</span><span class="a"><i class="sp"></i>Bilder</span><span class="w">Musik</span></div></div>{WAIT}</div>'''
+S3F3 = f'''<div class="v7 r3x"><div class="nv"><div class="hd3"><span class="rg">{ring(47.1,"#5EA2FF","rgba(255,255,255,.15)")}<b>2/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>noch etwa 1 Minute</small></span></div><div class="seg3"><i><u style="width:100%"></u></i><i><u style="width:60%"></u></i><i></i></div></div>
+{DONE}<div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bild 3 von 5",'<span class="pc">60 %</span>')}{STRIP()}</div>{WAIT}</div>'''
+# 5F-Varianten
+def bars2(cur, on=4, tip=None, avg=None, cls='solo', vals=None):
+    out = ''
+    for k, c in enumerate(cur):
+        t = f'<span class="tp">{tip}</span>' if (tip and k == on) else ''
+        v = f'<i class="v">{vals[k]}</i>' if vals and vals[k] else ''
+        out += f'<span class="{"on" if k == on else ""}"><u style="height:{c}%">{t}{v}</u></span>'
+    a = f'<div class="avg l" style="bottom:{avg}%"><em>Ø 520</em></div>' if avg else ''
+    ax = ''.join(f'<span class="{"on" if k == on else ""}">{d}</span>' for k, d in enumerate(DAYS))
+    return f'<div class="bs {cls}">{out}{a}</div><div class="ax">{ax}</div>'
+B7 = [34,46,40,58,92,70,62]
+S5F1 = f'''<div class="v7 r5x">{H("Interaktionen","letzte 7 Tage",DD)}
+<div class="kp"><b>4.820</b><span class="tg g">{UP}24 %</span></div>
+{bars2(B7,4,"1.240",48,"solo rd")}
+<div class="best hl">{ph("anna")}<span class="tx"><b>Reel · Café-Test</b><small>Fr, 18:00 · 2,1× dein Schnitt</small></span><span class="go">Ansehen</span></div></div>'''
+S5F2 = f'''<div class="v7 r5x">{H("Interaktionen","letzte 7 Tage",DD)}
+<div class="kp"><b>4.820</b><span class="tg g">{UP}24 %</span></div>
+{bars2(B7,4,None,48,"solo rd",["","","","","1.240","",""])}
+<div class="best">{ph("anna")}<span class="tx"><b>Reel · Café-Test</b><span class="ms">{mets("1.240","89",True)}</span></span><span class="tg b">{TRD}2,1×</span></div></div>'''
+S5F3 = f'''<div class="v7 r5x">{H("Interaktionen","letzte 7 Tage",DD)}
+{bars2(B7,4,"1.240",48,"solo rd")}
+<div class="pls"><span><small>Ø pro Tag</small><b>520</b></span><span><small>Bester Tag</small><b>Freitag<em>+138 %</em></b></span></div>
+<div class="best">{ph("anna")}<span class="tx"><b>Reel · Café-Test</b><small>dein stärkster Beitrag</small></span><span class="go">Ansehen</span></div></div>'''
+# 5D/5H-Varianten
+AR = [(0,46),(50,40),(100,43),(150,30),(200,12),(250,20),(300,8)]
+AR2 = [(0,48),(50,46),(100,40),(150,42),(200,34),(250,36),(300,30)]
+S5H1 = f'''<div class="v7 r5x">{H("Diese Woche","alle Beiträge",DD)}
+<div class="big"><div class="t1"><small>Interaktionen</small><span class="tg g">{UP}24 %</span></div><b>4.820</b><svg class="ar" viewBox="0 0 300 56" preserveAspectRatio="none"><path d="{curve(AR2)}" fill="none" stroke="#9AA2B6" stroke-width="2" stroke-dasharray="4 5"/><path d="{curve(AR)} L300,56 L0,56Z" fill="#0177FC" opacity=".15"/><path d="{curve(AR)}" fill="none" stroke="#0177FC" stroke-width="3"/></svg><div class="lg2"><span><i style="background:#0177FC"></i>diese Woche</span><span><i style="background:#9AA2B6"></i>Vorwoche</span></div></div>
+<div class="g3 ic"><span><i>{BM}</i><small>Gespeichert</small><b>312</b><em>↑ 18 %</em></span><span><i>{CM}</i><small>Kommentare</small><b>189</b><em>↑ 9 %</em></span><span><i>{EYE}</i><small>Profilaufrufe</small><b>1.140</b><em>↑ 12 %</em></span></div>
+<div class="bz">{CLK}Bester Zeitpunkt: Freitag, 18 Uhr</div></div>'''
+def kcb(icon, lab, val, d, hs, on=False): return f'<div class="kc{" on" if on else ""}"><small>{icon}{lab}</small><b>{val}</b><span class="tg g">↑ {d}</span><span class="mb">{"".join(f"<u style=height:{h}%></u>" for h in hs)}</span></div>'
+S5H2 = f'''<div class="v7 r5x">{H("Diese Woche","alle Beiträge",DD)}
+<div class="gd">{kcb(HEART,"Interaktionen","4.820","24 %",[30,45,40,55,95,70,62],True)}{kcb(BM,"Gespeichert","312","18 %",[40,35,50,45,80,60,70])}{kcb(CM,"Kommentare","189","9 %",[50,45,55,48,70,52,60])}{kcb(EYE,"Profilaufrufe","1.140","12 %",[45,50,42,58,75,64,68])}</div>
+<div class="heat"><small>{CLK}Bester Zeitpunkt: Freitag, 18 Uhr</small><div class="hs">{"".join(f'<span class="{"on" if k==4 else ""}"><i style="background:{HEAT[k]}"></i>{d}</span>' for k,d in enumerate(DAYS))}</div></div></div>'''
+# 6F auf der Seite + Variante mit Trennlinien
+def r6f9(t, on=False): return f'<div class="rw{" on" if on else ""}"><span class="rd">{CK if on else ""}</span><span class="tx"><b>{t}</b></span></div>'
+def s6f(cls):
+    return f'''<div class="v7 r6x">{H("KI-Vorschlag","aus deinen Auswertungen",KIT)}
+<div class="ms kx"><span class="ai">{KIX}</span><p>Dein <b>Café-Test</b> lief gut. Soll ich daraus eine Serie machen?</p></div>
+<div class="ls {cls}">{r6f9("Neue Cafés in deiner Stadt",True)}{r6f9("Flat-White-Ranking")}{r6f9("Café-Tour am Freitag")}</div>
+<div class="wk">{WK}</div>
+<div class="bt" style="margin-left:0">{CAL} Für Freitag, 18 Uhr einplanen</div></div>'''
+S6F_FULL = s6f('full'); S6F_DIV = s6f('div')
+
+VARIANTS9 = [
+    ('02', 'auf der Seite: 2F mit KI-Symbol aus dem Hero', [('2F', 'steht auf der Seite', S2F9)]),
+    ('03', 'Inhalte mit KI erstellen · 3F verbessert', [('3F', 'Runde 8', S3F), ('3F1', 'Bilderleiste über volle Breite, fertige Bilder mit Haken, „2 fertig · Bild 3 entsteht“', S3F1), ('3F2', 'Großes Feld für das Bild, das gerade entsteht, daneben die fertigen, darunter Schritte', S3F2), ('3F3', 'Dunkler Kopf mit Segmenten, Bilderleiste in der aktiven Zeile', S3F3)]),
+    ('05', 'Ergebnisse auswerten · 5F verbessert', [('5F', 'Runde 8', S5F), ('5F1', 'Ø-Linie links beschriftet, stärkster Beitrag als Karte mit „Ansehen“', S5F1), ('5F2', 'Wert über dem besten Balken, Beitrag mit Herzen und Kommentaren', S5F2), ('5F3', 'Ohne große Zahl: Ø pro Tag und bester Tag als Kacheln, darunter der Beitrag', S5F3)]),
+    ('05', 'Ergebnisse auswerten · Kennzahlen verbessert', [('5H', 'Runde 8', S5H), ('5H1', 'Hauptzahl mit Vorwoche gestrichelt, drei Kacheln mit Symbolen', S5H1), ('5G1', 'Vier Kacheln mit Mini-Balken pro Tag, bester Tag als Leiste', S5H2)]),
+    ('06', 'auf der Seite: 6F mit KI-Symbol, Auswahl volle Breite', [('6F', 'steht auf der Seite: Auswahl als Knöpfe über die volle Breite', S6F_FULL), ('6F2', 'Alternative: Auswahl zwischen zwei Trennlinien', S6F_DIV)]),
+]

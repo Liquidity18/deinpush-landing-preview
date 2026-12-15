@@ -20,6 +20,7 @@ steps.items[4].m.rows = [['Reel · Morgenroutine', 'people/anna.webp'], ['Karuss
 steps.items[5] = { h3: 'Erkenntnisse nutzen', p: 'Die KI fasst zusammen, was in deinen Auswertungen auffällt, und schlägt dir passende Ideen für die nächsten Beiträge vor.',
   m: { ...steps.items[5].m, pics: ['people/sophie.webp', 'people/luca.webp'], tag: 'KI-Vorschlag', when: 'Entwurf',
     text: 'Dein Reel zum Café-Test lief überdurchschnittlich gut. Vorschlag: eine Serie „Neue Cafés in deiner Stadt“, jeden Freitag um 18 Uhr.', follower: 'Als Entwurf speichern', follow: 'Übernehmen' } };
+steps.items[5].m = { ...steps.items[5].m, html: readFileSync(new URL('./dp-step6.html', import.meta.url), 'utf8') };
 
 const reviewItems = structuredClone(base.reviews.items);
 reviewItems[3][1] = 'Die KI-Diashows sparen mir jede Woche Stunden. Inzwischen fragen sogar Restaurants nach einer Zusammenarbeit.';

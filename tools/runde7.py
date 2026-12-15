@@ -17,6 +17,8 @@ w = lambda p, s: open(R + p, 'w').write(s)
 
 w('themes/dp-art.css', '/* Darum-Karten als HTML, erzeugt von tools/runde7.py */\n' + pcss(D.CSS) + '\n')
 w('themes/dp-s7.css', '/* Schritt-Varianten Runde 7, erzeugt von tools/runde7.py */\n' + pcss(S.CSS) + '\n')
+w('build/brands/dp-step2.html', phtml(S.S2F9))
+w('build/brands/dp-step6.html', phtml(S.S6F_FULL))
 w('build/brands/dp-why.json', json.dumps([phtml(D.wrap(h)) for h in D.PAGE], ensure_ascii=False))
 
 HEAD = lambda t: '''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>@@T</title>
@@ -113,3 +115,13 @@ w('darum-runde-9.html', HEAD('DeinPush – Darum, Runde 9').replace('.vg.four{gr
 <div class="vhead"><h1>Darum DeinPush · Runde 9</h1><p>Auf der Seite stehen jetzt D7, E7.1 und H1. Fotos für Content per KI und die Verbindung von G3 + G4 zur Auswahl.</p>
 <nav><a href="index.html">Zur Seite</a><a href="darum-runde-8.html">Runde 8</a></nav></div>{body}<div style="height:80px"></div></body></html>""")
 print('r9 ok')
+
+# ---- Schritte Runde 9 ----
+body = ''
+for n, title, vs in S.VARIANTS9:
+    cells = ''.join(f'<div><div class="mock"><div class="art"><div class="ui">{phtml(h)}</div></div></div><p class="cap{" now" if "Runde" in t else ""}"><b>{k}</b>{t}</p></div>' for k, t, h in vs)
+    body += f'<section class="vsec"><h2>Schritt {n} <small>{title}</small></h2><div id="fl-ablauf" class="vw"><div class="vg four">{cells}</div></div></section>'
+w('schritte-runde-9.html', HEAD('DeinPush – Schritte, Runde 9') + f"""
+<div class="vhead"><h1>Schritte · Runde 9</h1><p>2F und 6F stehen auf der Seite. Grau: Fassung aus Runde 8, daneben die Verbesserungen.</p>
+<nav><a href="index.html">Zur Seite</a><a href="schritte-runde-8.html">Runde 8</a><a href="darum-runde-9.html">Darum · Runde 9</a></nav></div>{body}<div style="height:80px"></div></body></html>""")
+print('s9 ok')
