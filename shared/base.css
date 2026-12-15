@@ -179,7 +179,7 @@ header .kt{display:inline-flex;align-items:center;gap:8px;font:600 17px/1 var(--
 .why .card{display:flex;flex-direction:column;gap:24px;padding:12px}
 .why .tx2{display:flex;flex-direction:column;gap:8px;padding:0 8px 12px}
 .why .art{aspect-ratio:800/560;border-radius:12px;background:var(--brand-sky);overflow:hidden}
-.why .art img{width:100%;height:100%;object-fit:cover}
+.why .art>img{width:100%;height:100%;object-fit:cover}
 .why h3{font:800 24px/32px var(--font)}
 .why .tx2 p{margin:0;font:500 15px/24px var(--font)}
 .cta-line{margin-top:40px}

@@ -59,7 +59,7 @@
 #fl-warum .grid{grid-template-columns:1fr 1fr;gap:16px;text-align:left}
 #fl-warum .card{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;padding:14px;border-radius:20px}
 #fl-warum .art{aspect-ratio:1;border-radius:14px}
-#fl-warum .art img{object-fit:contain;padding:8%}
+#fl-warum .art>img{object-fit:contain;padding:8%}
 #fl-warum .tx2{padding:0 12px 0 0}#fl-warum .tx2 h3{font-size:20px;line-height:1.25}#fl-warum .tx2 p{margin-top:8px;font-size:15px;line-height:1.55}
 @media(max-width:900px){#fl-warum .grid{grid-template-columns:1fr}#fl-warum .card{grid-template-columns:110px 1fr;gap:16px}}
 /* Erfahrungen: E4 – Karten mit Themen-Tag, ohne Sterne/Datum, gleichmäßige Abstände */
@@ -232,7 +232,7 @@
 #fl-warum .grid{grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
 #fl-warum .card{display:flex;flex-direction:column;gap:20px;padding:12px;border-radius:20px}
 #fl-warum .art{aspect-ratio:800/560;border-radius:12px}
-#fl-warum .art img{object-fit:contain;padding:6%}
+#fl-warum .art>img{object-fit:contain;padding:6%}
 #fl-warum .tx2{padding:0 8px 12px}#fl-warum .tx2 h3{font-size:22px;line-height:1.25}#fl-warum .tx2 p{margin-top:8px;font-size:15px;line-height:1.55}
 @media(max-width:1023px){#fl-warum .grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){#fl-warum .grid{grid-template-columns:1fr}#fl-warum .card{display:flex;grid-template-columns:none}}
@@ -240,7 +240,7 @@
 /* Schritte: Verbindungslinie C1 */
 #fl-ablauf .steps::before,#fl-ablauf .step::after{display:none!important}#fl-ablauf .cn{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}#fl-ablauf .cn path{fill:none;stroke:#E1E5EE;stroke-width:1.5}#fl-ablauf .cn circle{fill:#fff;stroke:#D5DBE7;stroke-width:1.5}#fl-ablauf .step{position:relative;z-index:1}#fl-ablauf .steps{gap:120px!important}@media(max-width:900px){#fl-ablauf .cn{display:none}#fl-ablauf .steps{gap:72px!important}}
 /* Darum: Karte 3 = 3X (Bild füllt die Fläche) */
-#fl-warum .card:nth-child(3) .art img{padding:0;object-fit:cover;width:100%;height:100%}
+#fl-warum .card:nth-child(3) .art>img{padding:0;object-fit:cover;width:100%;height:100%}
 
 /* Schritte im Scout-Stil A (Icon, Nummer, Titel, Text) */
 #fl-ablauf .sc{display:flex;flex-direction:column;gap:120px;margin-top:56px}
@@ -273,10 +273,10 @@
 /* Schritte: Bildrahmen niedriger */
 #fl-ablauf .sc-row .mock .art{aspect-ratio:5/4}
 @media(max-width:900px){#fl-ablauf .sc-row .mock .art{aspect-ratio:auto;min-height:340px}}
-#fl-warum .card:nth-child(2) .art img{padding:0;object-fit:cover;width:100%;height:100%}
+#fl-warum .card:nth-child(2) .art>img{padding:0;object-fit:cover;width:100%;height:100%}
 /* Darum: Titel + Text zentriert */
 #fl-warum .card .tx2{text-align:center}#fl-warum .card .tx2 h3{justify-content:center}
 #fl-warum .card .tx2{gap:4px}#fl-warum .card .tx2 p{margin-top:2px}
 @media(min-width:1001px){.ftv .f1 .main{grid-template-columns:1.5fr repeat(3,1fr)}}
 /* Darum: alle sechs Bilder sind jetzt UI-Ausschnitte im gleichen Stil, randlos */
-#fl-warum .card .art img{padding:0;object-fit:cover;width:100%;height:100%}
+#fl-warum .card .art>img{padding:0;object-fit:cover;width:100%;height:100%}

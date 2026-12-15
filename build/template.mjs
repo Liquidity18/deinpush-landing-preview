@@ -282,7 +282,8 @@ ${S.map((s, k) => `   <div class="step reveal">
     starColor: b.rating.starColor || null,
     countdownEnd: b.announce?.countdownEnd || null,
     words: b.text.words || {},
-    whyArt: b.why.art || null, // z. B. 'followerwave/why-{n}.svg'
+    whyArt: b.why.art || null,
+    whyHtml: b.why.html || null, // HTML statt Bild je Karte // z. B. 'followerwave/why-{n}.svg'
   };
 
   return `<!DOCTYPE html>
