@@ -98,6 +98,8 @@ CSS = '''
 .sub-hero h1{margin:18px auto 0;max-width:900px;font:900 clamp(34px,5vw,60px)/1.08 var(--font);letter-spacing:-.02em;color:var(--brand-navy)}
 .sub-hero h1 .hl{color:var(--brand-blue)}
 .sub-hero .lead{max-width:640px;margin:18px auto 0;font:500 17px/1.6 var(--font);color:var(--brand-text,#3D4566)}
+.sub-hero h1 sup{font-size:.45em;vertical-align:top;position:relative;top:.3em;margin-left:2px}
+.fnote{max-width:760px;margin:22px auto 0;padding-top:16px;border-top:1px solid rgba(0,5,61,.08);text-align:center;font:500 12.5px/1.6 var(--font);color:var(--muted)}.fnote sup{margin-right:3px}
 .sub-hero .fine{max-width:620px;margin:10px auto 0;font:500 13.5px/1.55 var(--font);color:var(--muted)}
 .bill-sw{display:inline-flex;align-items:center;gap:4px;margin-top:28px;padding:5px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #E3E8F1,0 10px 24px -16px rgba(10,40,110,.35)}
 .bill-sw button{position:relative;height:42px;padding:0 20px;border:0;border-radius:10px;background:none;font:700 15px/1 var(--font);color:var(--muted);cursor:pointer}
@@ -243,12 +245,12 @@ faq_js = f'<script>typeof D !== "undefined" && (D.faq = {json.dumps(FAQ_PRICING,
 preise_main = f'''
 <section class="sub-hero" id="preise"><div class="wrap">
 {PILL('Preise')}
-<h1>In 30 Tagen zufrieden –<br><span class="hl">oder Geld zurück.</span></h1>
+<h1>In 30 Tagen zufrieden –<br><span class="hl">oder Geld zurück.<sup>*</sup></span></h1>
 <p class="lead">Überzeugt dich der Service in den ersten 30 Tagen nicht, kannst du eine volle Erstattung anfragen (siehe <a href="agb.html">AGB</a>).</p>
-<p class="fine">Followerzahlen und Interaktionen lassen sich nicht zusagen. Ergebnisse hängen von Inhalt, Nische und weiteren Faktoren ab. Pläne ab 1,60 € pro Tag. Jederzeit kündbar.</p>
 <div class="bill-sw" role="tablist"><button type="button" class="on" data-k="m">Monatlich</button><button type="button" data-k="y">Jährlich<em>41 % sparen</em></button></div>
 <div class="plans">{''.join(plan(p) for p in PLANS)}</div>
 <div class="guar"><span>{SHIELD}30 Tage Geld-zurück</span><span>{SHIELD}Jederzeit kündbar</span><span>{SHIELD}Aktivierung innerhalb von 24 Stunden</span></div>
+<p class="fnote"><sup>*</sup>Followerzahlen und Interaktionen lassen sich nicht zusagen. Ergebnisse hängen von Inhalt, Nische und weiteren Faktoren ab. Pläne ab 1,60 € pro Tag. Jederzeit kündbar.</p>
 </div></section>
 <section class="cmp-sec"><div class="wrap"><div class="head">{PILL('Vergleich')}<h2>Pläne <span class="hl">vergleichen</span></h2></div>{cmp_table()}</div></section>
 {faq_pr}'''
