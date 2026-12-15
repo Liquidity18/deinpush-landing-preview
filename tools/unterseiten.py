@@ -91,8 +91,9 @@ FAQ_PRICING = [
 ]
 
 CSS = '''
-.sub-hero{position:relative;padding:72px 0 40px;text-align:center;background:var(--sec-grad),#fff}
-.sub-hero .wrap{position:relative}
+.sub-hero{position:relative;padding:72px 0 40px;text-align:center;background:#F9FAFB url(../hero-bg.webp) top center/max(1920px,100%) auto no-repeat}
+.sub-hero .wrap{position:relative;z-index:1}
+.sub-hero::after,.kt2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(to bottom,rgba(249,250,251,0),#fff);pointer-events:none}.kt2{position:relative}.kt2>.wrap{position:relative;z-index:1}
 .sub-hero h1{margin:18px auto 0;max-width:900px;font:900 clamp(34px,5vw,60px)/1.08 var(--font);letter-spacing:-.02em;color:var(--brand-navy)}
 .sub-hero h1 .hl{color:var(--brand-blue)}
 .sub-hero .lead{max-width:640px;margin:18px auto 0;font:500 17px/1.6 var(--font);color:var(--brand-text,#3D4566)}
@@ -132,7 +133,7 @@ CSS = '''
 .cmp-sec{padding:96px 0 40px}
 .cmp-sec .head{text-align:center}
 .cmp-sec h2{margin-top:14px}
-.cmp{max-width:1120px;margin:34px auto 0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E6E9F1;overflow:hidden;text-align:left}
+.cmp{max-width:1260px;margin:34px auto 0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E6E9F1;overflow:hidden;text-align:left}
 .cr{display:grid;grid-template-columns:1.5fr repeat(3,1fr);align-items:center;border-top:1px solid #EEF1F6}
 .cr>span{padding:14px 18px;font:500 14.5px/1.35 var(--font);color:var(--brand-text,#3D4566)}
 .cr>span:not(:first-child){text-align:center;font-weight:700;color:var(--brand-navy)}
@@ -166,7 +167,7 @@ CSS = '''
 .kt-topics p{margin:6px 0 0;font:500 13.5px/1.5 var(--font);color:var(--muted)}
 .kt-self{margin-top:26px;font:500 15px/1.5 var(--font);color:var(--muted)}.kt-self a{font-weight:800;color:var(--brand-navy)}
 /* Kontakt wie dein-push.de */
-.kt2{padding:80px 0 40px;background:var(--sec-grad),#fff}
+.kt2{padding:80px 0 40px;background:#F9FAFB url(../hero-bg.webp) top center/max(1920px,100%) auto no-repeat}
 .kt2-hd{text-align:center}.kt2-hd h1{margin:0;font:900 clamp(36px,5vw,62px)/1.08 var(--font);letter-spacing:-.02em;color:var(--brand-navy)}.kt2 .hl{color:var(--brand-blue)}
 .kt2-hd p{margin:18px auto 0;max-width:620px;font:500 16.5px/1.6 var(--font);color:#2E3769}
 .kt2-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:1260px;margin:48px auto 0}
@@ -233,7 +234,7 @@ faq_js = f'<script>typeof D !== "undefined" && (D.faq = {json.dumps(FAQ_PRICING,
 preise_main = f'''
 <section class="sub-hero" id="preise"><div class="wrap">
 {PILL('Preise')}
-<h1>In 30 Tagen zufrieden – <span class="hl">oder Geld zurück.</span></h1>
+<h1>In 30 Tagen zufrieden –<br><span class="hl">oder Geld zurück.</span></h1>
 <p class="lead">Überzeugt dich der Service in den ersten 30 Tagen nicht, kannst du eine volle Erstattung anfragen (siehe <a href="agb.html">AGB</a>).</p>
 <p class="fine">Followerzahlen und Interaktionen lassen sich nicht zusagen. Ergebnisse hängen von Inhalt, Nische und weiteren Faktoren ab. Pläne ab 1,60 € pro Tag. Jederzeit kündbar.</p>
 <div class="bill-sw" role="tablist"><button type="button" class="on" data-k="m">Monatlich</button><button type="button" data-k="y">Jährlich<em>41 % sparen</em></button></div>

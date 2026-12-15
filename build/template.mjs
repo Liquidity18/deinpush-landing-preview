@@ -306,8 +306,8 @@ ${b.announce ? b.announce.html : ''}
 ${b.nav.map(([t, h]) => `   <a href="${h}">${t}</a>`).join('\n')}
   </nav>
   <div class="right">
-   <a class="kt" href="${b.header.contactHref || '#fl-fuss'}">${ic.mail}${b.header.contact}</a>
-   <span class="dv"></span><a class="btn sm" href="${b.ctaHref || '#start'}">${b.header.cta}</a>
+   ${b.header.noContact ? '' : `<a class="kt" href="${b.header.contactHref || '#fl-fuss'}">${ic.mail}${b.header.contact}</a>
+   <span class="dv"></span>`}<a class="btn sm${b.header.arrow ? ' hcta' : ''}" href="${b.ctaHref || '#start'}">${b.header.cta}${b.header.arrow ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>' : ''}</a>
   </div>
  </div>
 </header>

@@ -2,6 +2,8 @@
 import os, sys, re
 sys.path.insert(0, os.path.dirname(__file__))
 import unterseiten as U
+import runde3_extra as X
+import kontakt_var as KV
 
 R = U.R
 SP, CK, ARR, MAIL, COPY, EXT, SHIELD = U.SP, U.CK, U.ARR, U.MAIL, U.COPY, U.EXT, U.SHIELD
@@ -39,6 +41,8 @@ def ficon(t):
 def fnum(t):  # Zahlen fett, wie im Vorbild
     return re.sub(r'(\d+)', r'<b>\1</b>', t, count=1)
 
+STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.1 6.4 20l1.1-6.2L2.9 9.4l6.3-.9z"/></svg>'
+FIRE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2.2c.4 3-1 4.8-2.6 6.6C8.4 10.6 6.5 12.6 6.5 15.8A5.5 5.5 0 0 0 12 21.5a5.5 5.5 0 0 0 5.5-5.6c0-2.3-1-4-2.1-5.3-.2 1.4-.9 2.5-2 3 .5-3.3-.1-7.4-.8-11.4z"/></svg>'
 YP = {'starter': '−41 %', 'plus': '−34 %', 'pro': '−37 %'}
 def price(p, cls='amt'):
     return f'<b class="{cls}" data-m="{p["m"][0]} €" data-y="{p["y"][0]} €">{p["m"][0]} €</b>'
@@ -58,7 +62,7 @@ def p1(mod=''):
     cards = ''
     for p in PL:
         feats = ''.join(f'<li><i>{ficon(x)}</i><span>{fnum(x)}</span></li>' for x in SHORT[p['k']])
-        cards += f'''<article class="p1c{' dk' if p.get('top') else ''}"><div class="top"><div class="nm"><span class="pi">{p['ic']}</span><b>{p['n']}</b>{'<span class="tag">Am beliebtesten</span>' if p.get('top') else ''}</div><p>{p['d']}</p></div>
+        cards += f'''<article class="p1c{' dk' if p.get('top') else ''}"><div class="top"><div class="nm"><span class="pi">{p['ic']}</span><b>{p['n']}</b>{'<span class="tag">'+STAR+'Am beliebtesten</span>' if p.get('top') else ''}</div><p>{p['d']}</p></div>
 <div class="body"><div class="pr">{price(p)}<span class="per">/Monat</span><s>{p['old']} €</s></div><p class="sub">{day(p)} · {bill(p)}</p>
 <a class="b" href="{LP}">Jetzt starten</a><hr><p class="mono">{p['inc'].rstrip(':').upper()}:</p><ul>{feats}</ul></div></article>'''
     return f'''<div class="p1 {mod}"><h2 class="vt">Wähle den Plan, <span>der zu dir passt</span></h2><p class="vl">30 Tage Geld-zurück-Garantie · jederzeit kündbar</p>{seg('p1s')}<div class="p1g">{cards}</div></div>'''
@@ -224,7 +228,7 @@ def k14():
     return f'''<div class="k14"><div class="card"><div class="l"><span class="pill dk">{SP}Kontakt</span><h2>Eine Frage? <span>Wir helfen gern.</span></h2>
 <p>{LEAD}</p></div><div class="r"><small>Support-E-Mail</small><b>{MA}</b>{cbtn()}<a class="op" href="mailto:{MA}">{EXT}Im Mail-Programm öffnen</a></div></div></div>'''
 
-CSS = open(os.path.join(os.path.dirname(__file__), 'preise_runde2.css')).read()
+CSS = open(os.path.join(os.path.dirname(__file__), 'preise_runde2.css')).read() + X.CSS + KV.CSS
 JS = '''<script>(function(){
 document.querySelectorAll('.sw2').forEach(sw=>sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,f=sw.closest('.vframe');sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sw.classList.toggle('y',k==='y');f.querySelectorAll('[data-m][data-y]').forEach(el=>{el.textContent=el.dataset[k]})}));
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.copy,s=b.querySelector('span');try{await navigator.clipboard.writeText(v)}catch(e){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}b.classList.add('done');s.textContent='Kopiert';setTimeout(()=>{b.classList.remove('done');s.textContent=s.dataset.l},1800)}));
@@ -240,7 +244,33 @@ P1V = [
     ('P1·e', 'Weiß, obere Karte mit zartem Blau-Verlauf', 'c-e'),
     ('P1·f', 'Weiß mit blauer Linie oben, obere Karte weiß mit Rahmen', 'c-f'),
 ]
+TV = [
+    ('T1', 'Dunkelblau 5 % Deckkraft, feine dunkelblaue Linie', 'tg1'),
+    ('T2', 'Dunkelblau 8 %, ohne Linie', 'tg2'),
+    ('T3', 'Dunkelblau 12 %, etwas kräftiger', 'tg3'),
+    ('T4', 'Dunkelblau 6 %, aktiver Knopf dunkelblau mit weißer Schrift', 'tg4'),
+    ('T5', 'Dunkelblau 90 %, aktiver Knopf weiß', 'tg5'),
+    ('T6', 'Markenblau 8 % statt Dunkelblau, zum Vergleich', 'tg6'),
+]
+def tv(m):
+    return f'<div class="tvx">{seg(m)}</div>'
+_c = p1('c-c'); P1C = '<div class="p1 c-c">' + _c[_c.find('<div class="sw2'):_c.rfind('</div>')] + '</div>'
+def badge_row():
+    out=''
+    for k,t,ic,cls in (('B1','Stern, gefüllt (jetzt auf der Seite)',STAR,''),('B2','Flamme, gefüllt',FIRE,''),('B3','Stern, weißes Abzeichen mit blauem Stern',STAR,'w'),('B4','Flamme, oranges Abzeichen',FIRE,'or')):
+        out+=f'<div class="bd"><div class="p1c dk"><div class="top"><div class="nm"><span class="pi">{SP}</span><b>Plus</b><span class="tag {cls}">{ic}Am beliebtesten</span></div><p>Stärkeres Wachstum mit KI-gestützter Ausrichtung.</p></div></div><p><b>{k}</b>{t}</p></div>'
+    return f'<div class="bd-g">{out}</div>'
+CMPV = [('V1','Wie jetzt, aber auf voller Rasterbreite',''),('V2','Plus-Spalte blau umrandet und hinterlegt, Kopf von Plus dunkel','cv2'),('V3','Kopfzeile dunkel, Zeilen abwechselnd hell/weiß','cv3'),('V4','Ohne Kartenrahmen, Gruppen als blaue Etiketten, nur feine Linien','cv4'),('V5','Jede Gruppe als eigene Karte mit Abstand','cv5'),('V6','Häkchen als blaue Punkte, Striche als graue Kreise, etwas kompakter','cv6')]
+def cmpv(cls):
+    t = U.cmp_table().replace('<div class="cmp">', f'<div class="cmp {cls}">', 1)
+    return f'<div class="cmpw">{t}</div>'
 SECTIONS = [
+    ('Kontakt · Karte und Formular', 'Andere Anordnungen für den Bereich unter „Kontaktiere uns!“. Hintergrund wie auf der Seite.', [(k, t, h, 'kvf') for k, t, h in KV.variants()]),
+    ('Preise · Abzeichen „Am beliebtesten“', 'Mit gefülltem Icon, in unserer Schrift.', [('B', 'Vier Möglichkeiten', badge_row(), 'g')]),
+    ('Preise · Pläne vergleichen', 'Alle auf voller Breite des Rasters (wie Kopfzeile und Footer).', [(k, t, cmpv(c), 'g wide') for k, t, c in CMPV]),
+    ('Preise · Hinweis-Text', 'Wo und wie der Satz „Followerzahlen … nicht zusagen …“ steht. Überschrift jetzt mit „oder“ in neuer Zeile.', [(k, t, h, 'g') for k, t, h in X.build(P1C)]),
+    ('Preise · Icon für Pro', 'Statt der jetzigen Rakete – je links auf heller, rechts auf dunkler Karte.', [('R', 'Acht Möglichkeiten', X.rocket_row(), 'g')]),
+    ('Preise · Umschalter Monatlich/Jährlich', 'Nur der Hintergrund des Umschalters ist anders. Die Umschalter funktionieren.', [(k, t, tv(m), 'g tvf') for k, t, m in TV]),
     ('Preise · P1 in anderen Farben', 'Nur die Farbe der Karten ist anders, alles andere wie P1. Plus bleibt dunkel.', [(k, t, p1(m), 'g') for k, t, m in P1V]),
     ('Preise · Tarif-Karten', 'Alle Umschalter funktionieren – Jährlich zeigt die Jahrespreise. Kopf und Vergleichstabelle bleiben wie gewählt.', [
         ('P1', 'Wie deine Vorlage: oben eine erhöhte Karte mit Name und Text, darunter Preis, runder Button, gepunktete Linie, Liste mit Icons, Plus dunkel', p1(), 'g'),
