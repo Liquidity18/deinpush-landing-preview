@@ -313,7 +313,7 @@ open(R + 'preise-kontakt-runde-2.html', 'w').write(html)
 print('ok runde 2')
 
 # ---- Gewählt: P1·c mit Icon -> auf preise.html übernehmen ----
-LIVE_JS = "<script>(function(){const sw=document.querySelector('.pl-live .sw2');if(!sw)return;sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pl-live [data-m][data-y]').forEach(el=>{el.textContent=el.dataset[k]})})})();</script>"
+LIVE_JS = "<script>(function(){const sws=document.querySelectorAll('.pl-live .sw2,.cmp-live .sw2');sws.forEach(sw=>sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;sws.forEach(s=>s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k===k)));document.querySelectorAll('.pl-live [data-m][data-y]').forEach(el=>{el.textContent=el.dataset[k]})}))})();</script>"
 def p1_cards():
     h = p1('c-c').replace('<div class="sw2 p1s"', '<div class="sw2 p1s tg1"')
     return h[h.find('<div class="sw2'):h.rfind('</div>')]
@@ -322,8 +322,8 @@ a = pr.find('<div class="bill-sw"'); b = pr.find('<div class="guar">')
 pr = pr[:a] + '<div class="p1 c-c pl-live">' + p1_cards() + '</div>\n' + pr[b:]
 pr = re.sub(r"<script>\(function\(\)\{const sw=document\.querySelector\('\.bill-sw'\).*?</script>", '', pr, flags=re.S)
 a = pr.find('<div class="cmp">'); b = pr.find('</div></section>', a)
-pr = pr[:a] + VV.table('t7', 'lin', tip=True, sticky=True, fic=True).replace('<div class="cmpw">', '<div class="cmpw cmp-live">', 1) + pr[b:]
-pr = pr.replace('</body>', LIVE_JS.replace("document.querySelectorAll('.pl-live [data-m][data-y]')", "document.querySelectorAll('.pl-live [data-m][data-y],.cmpw.cmp-live [data-m][data-y]')") + '</body>')
+pr = pr[:a] + VV.table('t7 w7 w8 wp nl', 'lin', tip=False, sticky=True, fic=True, hk='k5').replace('<div class="cmpw">', '<div class="cmpw cmp-live">', 1) + pr[b:]
+pr = pr.replace('</body>', VV.STUCK_JS + LIVE_JS.replace("document.querySelectorAll('.pl-live [data-m][data-y]')", "document.querySelectorAll('.pl-live [data-m][data-y],.cmpw.cmp-live [data-m][data-y]')") + '</body>')
 pr = pr.replace('<link rel="stylesheet" href="themes/dp-sub.css">', '<link rel="stylesheet" href="themes/dp-sub.css"><link rel="stylesheet" href="themes/dp-p1.css">', 1)
 open(R + 'preise.html', 'w').write(pr)
 _css = open(os.path.join(os.path.dirname(__file__), 'preise_runde2.css')).read()
