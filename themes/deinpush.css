@@ -278,3 +278,5 @@
 #fl-warum .card .tx2{text-align:center}#fl-warum .card .tx2 h3{justify-content:center}
 #fl-warum .card .tx2{gap:4px}#fl-warum .card .tx2 p{margin-top:2px}
 @media(min-width:1001px){.ftv .f1 .main{grid-template-columns:1.5fr repeat(3,1fr)}}
+/* Darum: alle sechs Bilder sind jetzt UI-Ausschnitte im gleichen Stil, randlos */
+#fl-warum .card .art img{padding:0;object-fit:cover;width:100%;height:100%}

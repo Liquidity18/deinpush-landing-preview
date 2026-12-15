@@ -122,7 +122,7 @@ export const de = (N) => ({
       [`Ist ${N} ein Social-Media-Tool?`, `Ja. ${N} ist eine Software für Konkurrenzanalyse, KI-Content, Planung und Automatisierung. Wir sind kein Bot-Dienst und verkaufen keine leeren Kennzahlen.`],
       ['Wie funktioniert die Rückerstattung?', 'Innerhalb von 30 Tagen nach dem Kauf kannst du eine Erstattung beantragen, unser Support prüft jeden Antrag einzeln. Gratisguthaben und Aktionsleistungen sind davon ausgenommen. Bestimmte Ergebnisse auf den Plattformen können wir nicht garantieren. Alle Details findest du in unseren Erstattungs- und Abrechnungsrichtlinien.'],
     ],
-    more: 'Deine Frage war nicht dabei? <a href="#">Alle FAQ’s anschauen.</a>',
+    more: 'Deine Frage war nicht dabei? <a href="#">Alle FAQs anschauen.</a>',
   },
   final: { h2: 'Social Media,<br>endlich entspannt', cta: 'Jetzt starten', small: 'Keine Vertragsbindung · Jederzeit kündbar' },
   footer: {

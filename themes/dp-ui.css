@@ -626,3 +626,17 @@
 #fl-ablauf .ui .s3k .wide .ex14 .r14::after{left:2px}
 #fl-ablauf .ui .s3k .pn14{width:100%;padding:0;background:none;box-shadow:none;border-radius:0}#fl-ablauf .ui .s3k .ex14{margin:4px -8px;padding:2px 8px 11px}
 #fl-ablauf .ui .s3k .pn14.w2.fine{width:100%;max-width:100%;padding:0;box-sizing:border-box}
+
+/* Schritt 2: Ideen-Remix mit Vorschaubildern statt Dokument-Symbol */
+#fl-ablauf .ui .mk.s2 .mh b{font:800 15px/1.2 var(--font)}
+#fl-ablauf .ui .tg.b{display:inline-flex;align-items:center;gap:4px;background:#EAF2FE;color:var(--brand-blue)}#fl-ablauf .ui .tg.b svg{width:11px;height:11px}
+#fl-ablauf .ui .s2sub{margin:-2px 0 8px;font:500 11.5px/1.35 var(--font);color:#8A93A6}
+#fl-ablauf .ui .s2r .md em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fl-ablauf .ui .s2r .pl3 img{width:13px;height:13px}
+#fl-ablauf .ui .s2k{display:inline-flex;gap:9px;margin-left:6px;font:700 11px/1 var(--font);color:#8A93A6}
+#fl-ablauf .ui .s2k>span{display:inline-flex;align-items:center;gap:3px}#fl-ablauf .ui .s2k svg{width:11px;height:11px}
+#fl-ablauf .ui .s2r.me .s2k .lk{color:var(--brand-navy)}#fl-ablauf .ui .s2r.me .s2k .lk svg{color:#F2456B}
+#fl-ablauf .ui .s2top{flex:none;align-self:flex-start;padding:4px 7px;border-radius:6px;background:var(--brand-blue);color:#fff;font:800 10px/1 var(--font)}
+#fl-ablauf .ui .s2r.me{box-shadow:inset 0 0 0 1px #CFE2FD}
+#fl-ablauf .ui .s2 .bt2 svg{width:13px}
+#fl-ablauf .ui .s2r>.s2top{flex:0 0 auto!important;width:auto!important;margin-left:auto}
