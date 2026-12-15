@@ -2,7 +2,7 @@
 # Maße sind auf eine 800 × 560 große Fläche geschrieben (px) und werden beim
 # Erzeugen in em umgerechnet: 1em = 1/50 der Kartenbreite (Container-Einheit).
 
-import re
+import os, re
 
 def em(s):
     return re.sub(r'(-?\d*\.?\d+)px', lambda m: f'{float(m.group(1)) / 16:.4g}em', s)
@@ -572,3 +572,116 @@ VARIANTS8 = [
         ('G4', 'Deine kleine Agentur: vier Rollen, ein Konto', G4_HTML),
     ]),
 ]
+
+# =================== Runde 9 ===================
+KIX = open(os.path.join(os.path.dirname(__file__), '..', 'ki-spark.svg')).read()
+KIX = re.sub(r'<svg[^>]*>', '<svg viewBox="0 0 24 26" fill="currentColor">', KIX, 1).replace('fill="#0176FB"', '').strip()
+CHR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>'
+RLD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg>'
+CLK2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
+KIP = f'<span class="pl b kx">{KIX}KI</span>'
+R9_CSS = '''
+.kx svg{width:22px!important;height:24px!important}
+/* D7 = D4 überarbeitet */
+.d4 .th i.pb{left:auto;right:6px;top:auto;bottom:6px;width:28px;height:28px;margin:0;background:#fff;color:#0177FC;box-shadow:0 4px 10px -3px rgba(0,5,61,.45)}
+.d4 .th i.pb svg{width:12px;height:12px;margin-left:2px}
+.d4 .th em{position:absolute;left:6px;bottom:6px;padding:3px 6px;border-radius:6px;background:rgba(0,5,61,.6);color:#fff;font-style:normal;font-weight:800;font-size:14px}
+.d4 .kb{display:flex;align-items:center;gap:14px;margin-top:14px;padding:10px 12px 10px 10px;border-radius:18px;background:#00053D;color:#fff;box-shadow:0 18px 32px -18px rgba(0,5,61,.7)}
+.d4 .kb .ic{flex:none;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#2B8CFF,#0160D6);display:grid;place-items:center;color:#fff}.d4 .kb .ic svg{width:26px;height:28px}
+.d4 .kb .tx2{flex:1;min-width:0}.d4 .kb small{display:block;font-weight:700;font-size:16px;color:#8FB8FF;letter-spacing:.04em}.d4 .kb b{display:block;margin-top:3px;font-weight:700;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d4 .kb .go{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center}.d4 .kb .go svg{width:20px;height:20px}
+/* E4-Fotos */
+.e4 .fd small svg{width:17px!important;height:18px!important}
+.e4 .im.p2 .ct{position:absolute;right:10px;top:10px;padding:6px 10px;border-radius:9px;background:rgba(0,5,61,.6);color:#fff;font-weight:800;font-size:16px}
+.e4 .im.p2 .ds{position:absolute;left:0;right:0;bottom:52px;display:flex;justify-content:center;gap:6px}.e4 .im.p2 .ds i{width:8px;height:8px;border-radius:5px;background:rgba(255,255,255,.55)}.e4 .im.p2 .ds i:first-child{width:22px;background:#fff}
+.e4 .stk{position:relative;flex:none;width:200px;height:290px}
+.e4 .stk span{position:absolute;inset:0;border-radius:20px;overflow:hidden;box-shadow:0 14px 26px -14px rgba(10,40,110,.5)}.e4 .stk span img{width:100%;height:100%;object-fit:cover}
+.e4 .stk span:nth-child(1){transform:rotate(-8deg) translate(-14px,8px) scale(.9);opacity:.7}.e4 .stk span:nth-child(2){transform:rotate(5deg) translate(12px,4px) scale(.94);opacity:.85}
+.e4 .stk u{position:absolute;left:10px;bottom:10px;z-index:3;padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.94);color:#00053D;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.04em}
+.e4 .im.p4::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,5,40,0) 45%,rgba(0,5,40,.78))}
+.e4 .im.p4 .hk{position:absolute;left:14px;right:14px;bottom:16px;z-index:1;color:#fff;font-weight:800;font-size:24px;line-height:1.15}
+.e4 .im.p4 .kb2{position:absolute;left:10px;top:10px;z-index:1;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.94);color:#0177FC;font-weight:800;font-size:16px}.e4 .im.p4 .kb2 svg{width:18px;height:20px}
+.e4 .gl{position:relative;flex:none;width:200px;height:290px;padding:4px;border-radius:22px;background:linear-gradient(135deg,#0177FC,#8B5CF6,#EC4899)}
+.e4 .gl .im{width:100%;height:100%;border-radius:18px}
+.e4 .gl .kb2{position:absolute;left:14px;top:14px;z-index:1;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.94);color:#7C3AED;font-weight:800;font-size:16px}.e4 .gl .kb2 svg{width:18px;height:20px}
+.e4 .gl .rg{position:absolute;right:14px;bottom:14px;z-index:1;width:44px;height:44px;border-radius:50%;background:#fff;color:#00053D;display:grid;place-items:center;box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}.e4 .gl .rg svg{width:22px;height:22px}
+/* H · Montag + Agentur */
+.h1{left:64px;top:36px;width:672px;height:560px;padding:28px 32px}
+.h1 .sl{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center}
+.h1 .sl+.sl{margin-top:10px}
+.h1 .sl>small{font-weight:700;font-size:20px;color:#9AA2B6}
+.h1 .tl{margin-top:20px}
+.h1 .ev{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;background:#F5F7FB}
+.h1 .rv{position:relative;flex:none;width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#0177FC;box-shadow:0 0 0 2px #E3EAF5}.h1 .rv svg{width:24px;height:24px}
+.h1 .rv u{position:absolute;right:-5px;bottom:-5px;width:24px;height:24px;border-radius:50%;background:#16A34A;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #F5F7FB}.h1 .rv u svg{width:12px;height:12px}
+.h1 .ev .tx{flex:1}.h1 .ev b{display:block;font-weight:800;font-size:22px}.h1 .ev small{display:block;margin-top:4px;font-weight:600;font-size:18px;color:#7D849B}
+.h1 .ev em{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-weight:800;font-size:17px;color:#0177FC}.h1 .ev em svg{width:18px;height:20px}
+.h1 .fr{justify-content:center;gap:12px;height:96px;background:repeating-linear-gradient(135deg,#E9F8EF 0 14px,#F2FBF5 14px 28px);box-shadow:inset 0 0 0 2.5px #BFE8CF;color:#127A3D}
+.h1 .fr b{font-size:28px}.h1 .fr span{font-weight:600;font-size:19px;color:#3E8B5D}
+.h1 .ft{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 18px;border-radius:18px;background:#00053D}
+.h1 .ft img{height:30px;width:auto;filter:brightness(0) invert(1)}.h1 .ft span{flex:1;font-weight:700;font-size:19px;color:#C9D2EA}
+.h1 .ft i{width:34px;height:34px;border-radius:50%;background:#16A34A;display:grid;place-items:center;color:#fff}.h1 .ft i svg{width:17px;height:17px}
+.h2{left:40px;top:40px;width:720px;padding:28px 30px 30px}
+.h2 .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.h2 .lb{font-weight:800;font-size:17px;letter-spacing:.08em;color:#9AA2B6;margin-bottom:12px}
+.h2 .rl{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;background:#F5F7FB}
+.h2 .rl+.rl{margin-top:8px}
+.h2 .rl .av{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#0177FC;box-shadow:0 0 0 2px #E3EAF5}.h2 .rl .av svg{width:22px;height:22px}
+.h2 .rl b{flex:1;font-weight:800;font-size:21px}
+.h2 .rl i{width:28px;height:28px;border-radius:50%;background:#16A34A;color:#fff;display:grid;place-items:center}.h2 .rl i svg{width:14px;height:14px}
+.h2 .fb{height:calc(100% - 30px);border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;padding:20px;background:repeating-linear-gradient(135deg,#E9F8EF 0 14px,#F2FBF5 14px 28px);box-shadow:inset 0 0 0 2.5px #BFE8CF}
+.h2 .fb .ck{width:64px;height:64px;border-radius:50%;background:#fff;color:#16A34A;display:grid;place-items:center;box-shadow:0 0 0 3px #BFE8CF}.h2 .fb .ck svg{width:32px;height:32px}
+.h2 .fb b{font-weight:800;font-size:30px;color:#127A3D;line-height:1.1}.h2 .fb span{font-weight:600;font-size:19px;color:#3E8B5D}
+'''
+CSS = em(BASE + scope(A_CSS + B_CSS + C_CSS + D_CSS + E_CSS + F_CSS + R8_CSS + R9_CSS))
+
+# D7 = D4 mit neuem Play, neuem Hinweis, KI-Symbol aus dem Hero
+def d7row(img, h, fmt, plat, val, tr, dur, top=False):
+    return f'<div class="rw{" top" if top else ""}"><span class="th">{ph(img)}<i class="pb">{PLAY}</i></span><span class="tx"><b>{h}</b><small>{pi(plat)}{fmt} · {dur}</small></span><span class="st2"><b>{HEART}{val}</b><span class="pl {"g" if top else "gr"}">{TRD}{tr}</span></span></div>'
+D7_HTML = f'''<div class="p d4"><div class="hd"><div><span class="t">Top in deiner Nische</span><span class="st">Fitness · letzte 30 Tage</span></div>{KIP}</div>
+<div class="tb"><span class="on">Reels</span><span>Karussell</span><span>Stories</span></div>
+{d7row("lena","@fitlab.berlin","Morgenroutine","instagram","12,4 Tsd.","3,2×","0:28",True)}{d7row("jonas","@studio.mira","3 Übungen","tiktok","8.200","1,9×","0:41")}
+<div class="kb"><span class="ic">{KIX}</span><span class="tx2"><small>KI-HINWEIS</small><b>Kurze Reels mit Frage am Anfang</b></span><span class="go">{CHR}</span></div></div>'''
+
+# E7 = E4 mit KI-Symbol, Foto-Varianten
+def e7(photo):
+    return f'''<div class="p e4"><div class="hd"><div><span class="t">Entwurf · Café-Test</span><span class="st">von der KI vorbereitet</span></div>{KIP}</div>
+<div class="bd">{photo}<div class="rt">
+<div class="fd"><small>{KIX}HOOK</small><p>Bester Flat White der Stadt?</p></div>
+<div class="fd on"><small>{KIX}TEXT</small><p>3 Cafés, 1 Nachmittag. Mein Ranking im Video<i></i></p></div>
+<div class="hs"><span>#café</span><span>#flatwhite</span><span>#berlin</span></div></div></div>
+<div class="bts"><div class="btn gh">Speichern</div><div class="btn">{CAL2}Einplanen</div></div></div>'''
+P1 = f'<div class="im">{ph("luca")}<u>DIASHOW</u></div>'
+P2 = f'<div class="im p2">{ph("luca")}<span class="ct">1/5</span><span class="ds"><i></i><i></i><i></i><i></i><i></i></span><u>DIASHOW</u></div>'
+P3 = f'<div class="stk"><span>{ph("anna")}</span><span>{ph("mia")}</span><span>{ph("luca")}</span><u>DIASHOW · 5</u></div>'
+P4 = f'<div class="im p4">{ph("luca")}<span class="kb2">{KIX}KI</span><span class="hk">Bester Flat White der Stadt?</span></div>'
+P5 = f'<div class="gl"><div class="im">{ph("luca")}</div><span class="kb2">{KIX}KI-Bild</span><span class="rg">{RLD}</span></div>'
+
+# H · G3 + G4
+def hrow(t, icon, b, s): return f'<div class="sl"><small>{t}</small><div class="ev"><span class="rv">{icon}<u>{CK}</u></span><span class="tx"><b>{b}</b><small>{s}</small></span><em>{KIX}KI</em></div></div>'
+H1_HTML = f'''<div class="p h1"><div class="hd"><div><span class="t">Dein Montag</span><span class="st">deine kleine KI-Agentur arbeitet</span></div><span class="pl g">{CK}3 erledigt</span></div>
+<div class="tl">{hrow("09:00",I_BAR,"Analyse","Trends der Nische geprüft")}{hrow("10:00",I_TXT,"Texte","3 Captions geschrieben")}{hrow("10:30",I_CAL,"Planung","Woche eingeplant")}
+<div class="sl"><small>11:00</small><div class="ev fr"><b>Frei</b><span>Zeit für dich</span></div></div></div></div>'''
+H2_HTML = f'''<div class="p h1"><div class="hd"><div><span class="t">Deine kleine Agentur</span><span class="st">Montag, erledigt bis 11 Uhr</span></div></div>
+<div class="tl">{hrow("09:00",I_BAR,"Analyse","Trends der Nische geprüft")}{hrow("10:00",I_TXT,"Texte & Design","Captions und Bilder fertig")}
+<div class="sl"><small>11:00</small><div class="ev fr"><b>Frei</b><span>Zeit für Kunden oder Feierabend</span></div></div></div>
+<div class="ft"><img src="deinpush-logo.svg" alt=""><span>ein Konto statt eines Teams</span><i>{CK}</i></div></div>'''
+def hr2(icon, b): return f'<div class="rl"><span class="av">{icon}</span><b>{b}</b><i>{CK}</i></div>'
+H3_HTML = f'''<div class="p h2"><div class="hd"><div><span class="t">Dein Montag</span><span class="st">mit deiner kleinen KI-Agentur</span></div>{KIP}</div>
+<div class="cols"><div><div class="lb">ERLEDIGT VON DER KI</div>{hr2(I_BAR,"Analyse")}{hr2(I_TXT,"Texte")}{hr2(I_PEN,"Design")}{hr2(I_CAL,"Planung")}</div>
+<div><div class="lb">DU</div><div class="fb"><span class="ck">{CK}</span><b>Ab 11 Uhr<br>frei</b><span>Zeit für Kunden, Training oder Feierabend</span></div></div></div></div>'''
+
+VARIANTS9 = [
+    ('Konkurrenz im Blick', [('D4', 'vorher', D4_HTML), ('D7', 'D4 überarbeitet: Play mittig mit Länge, Hinweis als Knopf mit Pfeil, KI-Symbol wie im Hero', D7_HTML)]),
+    ('Content per KI · Foto-Varianten (KI-Symbol wie im Hero)', [
+        ('E7.1', 'Foto mit Format-Etikett', e7(P1)), ('E7.2', 'Diashow: Zähler 1/5 und Punkte', e7(P2)),
+        ('E7.3', 'Fotos als Stapel (mehrere Bilder)', e7(P3)), ('E7.4', 'Hook direkt auf dem Foto, KI-Plakette', e7(P4)),
+        ('E7.5', 'Farbiger KI-Rahmen, „KI-Bild“ und Neu-erstellen-Knopf', e7(P5)),
+    ]),
+    ('Spart Zeit und Geld · G3 + G4 vereint', [
+        ('H1', 'Montag: jede erledigte Aufgabe ist eine Rolle der KI-Agentur, dann frei', H1_HTML),
+        ('H2', 'Wie H1 kompakter, unten „ein Konto statt eines Teams“', H2_HTML),
+        ('H3', 'Zwei Spalten: links die vier Rollen erledigt, rechts „ab 11 Uhr frei“', H3_HTML),
+    ]),
+]
+PAGE = [A_HTML, b1('pill'), C_HTML, D7_HTML, e7(P1), H1_HTML]

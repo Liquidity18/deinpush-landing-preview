@@ -102,3 +102,14 @@ w('schritte-runde-8.html', HEAD('DeinPush – Schritte, Runde 8') + f"""
 <div class="vhead"><h1>Schritte · Runde 8</h1><p>Grau: Ausgangsfassung. Daneben die Verbesserungen. Bei Schritt 06 sind 6C und 6D zu einer Ansicht vereint.</p>
 <nav><a href="index.html">Zur Seite</a><a href="schritte-runde-7.html">Runde 7</a><a href="darum-runde-8.html">Darum · Runde 8</a></nav></div>{body}<div style="height:80px"></div></body></html>""")
 print('s8 ok')
+
+# ---- Darum Runde 9 ----
+body = ''
+for title, vs in D.VARIANTS9:
+    cl = ' four' if len(vs) != 3 else ''
+    body += f'<section class="vsec"><h2>{title}</h2><div id="fl-warum" class="why vw"><div class="vg{cl}">' + ''.join(
+        f'<div>{card(title.split(" · ")[0], h)}<p class="cap{" now" if t == "vorher" else ""}"><b>{k}</b>{t}</p></div>' for k, t, h in vs) + '</div></div></section>'
+w('darum-runde-9.html', HEAD('DeinPush – Darum, Runde 9').replace('.vg.four{grid-template-columns:repeat(4,1fr)}', '.vg.four{grid-template-columns:repeat(2,minmax(0,1fr))}') + f"""
+<div class="vhead"><h1>Darum DeinPush · Runde 9</h1><p>Auf der Seite stehen jetzt D7, E7.1 und H1. Fotos für Content per KI und die Verbindung von G3 + G4 zur Auswahl.</p>
+<nav><a href="index.html">Zur Seite</a><a href="darum-runde-8.html">Runde 8</a></nav></div>{body}<div style="height:80px"></div></body></html>""")
+print('r9 ok')
