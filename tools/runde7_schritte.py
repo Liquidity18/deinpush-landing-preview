@@ -586,3 +586,19 @@ VARIANTS9 = [
 HD3P = f'<div class="hd3"><span class="rg">{ring(31.4)}<b>1/3</b></span><span class="tx"><b>KI erstellt 3 Beiträge</b><small>1 von 3 fertig · noch etwa 1 Minute</small></span></div><div class="hr" style="margin:10px 0 6px"></div>'
 S3F1P = f'''<div class="v7 r3x">{HD3P}{DONE}
 <div class="ex">{r3row("mia","Diashow · Café-Test",("instagram",),"Bilder entstehen",'<span class="pc">60 %</span>')}{STRIP(True)}<div class="sub2"><span>Bilder: 2 von 5 fertig</span><b>Bild 3 entsteht</b></div></div>{WAIT}</div>'''
+
+# =================== Runde 12 · Feinschliff ===================
+CKB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>'
+CSS += '''
+#fl-ablauf .ui .r2x .mp{background:#fff;box-shadow:inset 0 0 0 1px #E1E6EF;color:#3A4260}
+#fl-ablauf .ui .r2x .mp.hot{background:#fff;box-shadow:inset 0 0 0 1px #F7C9D4;color:#00053D}
+#fl-ablauf .ui .r2x .cb.ck2{width:22px;height:22px;border-radius:0;background:none!important;box-shadow:none!important;color:#C9D2E4}
+#fl-ablauf .ui .r2x .cb.ck2.on{color:#0177FC}
+#fl-ablauf .ui .r2x .cb.ck2 svg{width:18px;height:18px}
+#fl-ablauf .ui .r3x .wt{box-shadow:none;border:2px dashed #C9D2E4}
+'''
+def r2f12(img, h, t, plat, l, c, on):
+    return f'<div class="rw{" sel" if on else ""}"><span class="cb ck2{" on" if on else ""}">{CKB}</span>{th8(img,False)}<span class="tx"><b>{h}</b><em>{t}</em><span class="ms">{pi(plat)}{mets(l,c,on)}</span></span></div>'
+S2F12 = f'''<div class="v7 r2x">{H("Ideen-Remix","Wähle Beiträge als Vorlage",KIT)}<div class="hr"></div>
+{r2f12("lena","@fitlab.berlin","Morgenroutine in 5 Schritten","instagram","12.400","89",True)}{r2f12("jonas","@brandhaus","Der Workflow, der alles ändert","tiktok","24.100","312",True)}{r2f12("mia","@studio.mira","Warum dieses Reel viral ging","instagram","8.200","42",False)}
+<div class="bt kx">{KIX} 2 Beiträge remixen</div></div>'''

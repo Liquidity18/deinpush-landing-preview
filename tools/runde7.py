@@ -17,7 +17,7 @@ w = lambda p, s: open(R + p, 'w').write(s)
 
 w('themes/dp-art.css', '/* Darum-Karten als HTML, erzeugt von tools/runde7.py */\n' + pcss(D.CSS) + '\n')
 w('themes/dp-s7.css', '/* Schritt-Varianten Runde 7, erzeugt von tools/runde7.py */\n' + pcss(S.CSS) + '\n')
-w('build/brands/dp-step2.html', phtml(S.S2F9))
+w('build/brands/dp-step2.html', phtml(S.S2F12))
 w('build/brands/dp-step6.html', phtml(S.S6F_FULL))
 w('build/brands/dp-step3.html', phtml(S.S3F1P))
 w('build/brands/dp-step5.html', phtml(S.S5F3))
