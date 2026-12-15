@@ -169,7 +169,7 @@ CSS = '''
 .kt2{padding:80px 0 40px;background:var(--sec-grad),#fff}
 .kt2-hd{text-align:center}.kt2-hd h1{margin:0;font:900 clamp(36px,5vw,62px)/1.08 var(--font);letter-spacing:-.02em;color:var(--brand-navy)}.kt2 .hl{color:var(--brand-blue)}
 .kt2-hd p{margin:18px auto 0;max-width:620px;font:500 16.5px/1.6 var(--font);color:#2E3769}
-.kt2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1260px;margin:48px auto 0}
+.kt2-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:1260px;margin:48px auto 0}
 .kc{display:flex;flex-direction:column;padding:12px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #E6E9F1}
 .kc .kb{display:flex;flex:1;flex-direction:column;align-items:center;padding:22px 18px 16px;text-align:center}
 .kc h2{margin:0;font:900 clamp(24px,2.3vw,32px)/1.15 var(--font);color:var(--brand-navy)}
@@ -178,12 +178,12 @@ CSS = '''
 .hrs{display:flex;align-items:center;gap:6px;margin:12px 0 0;font:600 13px/1 var(--font);color:var(--muted)}.hrs svg{width:14px;height:14px}
 .ill{position:relative;height:160px;border-radius:16px;background:#E9F2FF;overflow:hidden}
 .lm{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-blue);color:#fff}.lm svg{width:13px;height:14px}
-.ill.ph .dev{position:absolute;left:50%;top:18px;width:58%;height:170px;transform:translateX(-50%);padding:10px 14px;border-radius:26px;background:#fff;box-shadow:0 0 0 3px #D4E4FB}
+.ill.ph .dev{position:absolute;left:50%;top:18px;width:min(58%,250px);height:170px;transform:translateX(-50%);padding:10px 14px;border-radius:26px;background:#fff;box-shadow:0 0 0 3px #D4E4FB}
 .ill.ph .notch{display:block;width:44px;height:8px;margin:0 auto 12px;border-radius:9px;background:#E3ECF9}
 .ill.ph .call{display:flex;align-items:center;gap:10px}.ill.ph .lm{width:36px;height:36px}.ill.ph .lm svg{width:16px;height:18px}
 .ill.ph small{display:block;font:600 10px/1 var(--font);color:var(--muted)}.ill.ph b{display:block;margin-top:3px;font:800 14px/1 var(--font);color:var(--brand-navy)}
 .ill.ph .keys{display:flex;justify-content:space-between;margin-top:18px}.ill.ph .keys span{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 8.5px/1 var(--font);color:var(--muted)}.ill.ph .keys i{width:26px;height:26px;border-radius:50%;background:#EEF2F8}
-.ill.ml .win{position:absolute;left:14px;right:14px;top:14px;bottom:-10px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #D9E5F7}
+.ill.ml .win{position:absolute;left:50%;width:min(calc(100% - 28px),420px);transform:translateX(-50%);top:14px;bottom:-10px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #D9E5F7}
 .ill.ml .wh{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #EEF1F6}.ill.ml .wh b{font:800 12px/1 var(--font);color:var(--brand-navy)}.ill.ml .wh span{width:16px;height:16px;border-radius:5px;background:var(--brand-blue)}
 .ill.ml .row{display:flex;align-items:center;gap:10px;margin-top:10px}.ill.ml small{width:62px;font:700 11.5px/1 var(--font);color:var(--brand-navy)}
 .ill.ml em{flex:1;padding:7px 9px;border-radius:7px;box-shadow:0 0 0 1px #E3E8F1;font:600 11px/1 var(--font);font-style:normal;color:var(--brand-navy)}
@@ -273,12 +273,11 @@ kontakt_main = f'''
 <div class="kt2-grid">
 {kcard(ILL_PHONE, 'Telefonsupport', 'Unser Telefonsupport steht dir für direkte und persönliche Unterstützung zur Verfügung. Bei dringenden Fragen oder Problemen erreichst du uns.', 'tel:'+PHONE[1], I_PHONE, PHONE[0], 'Mo.–Fr.: 9:00 – 18:00 Uhr')}
 {kcard(ILL_MAIL, 'E-Mail-Support', 'Unser E-Mail-Support ist täglich für dich da. Schicke uns deine Anfrage, und wir werden schnell und effizient antworten. Dein Anliegen wird zeitnah bearbeitet.', 'mailto:'+MAILADR, I_MAILF, MAILADR, 'Täglich: 9:00 – 23:00 Uhr')}
-{kcard(ILL_CHAT, 'Live-Chat-Support', 'Nutze unseren Live-Chat für sofortige Hilfe. Unser Team steht dir täglich zur Verfügung, um deine Fragen in Echtzeit zu beantworten und schnelle Lösungen zu bieten.', '#', I_CHATF, 'unten rechts klicken', 'Täglich: 9:00 – 23:00 Uhr', 'chat')}
 </div>
 <div class="kt2-row">
 <article class="kt2-info"><h2><span class="hl">Schnelle Antwort?</span><br>Schau in die FAQ.</h2><p>Viele Fragen zu Plänen, Einrichtung und Kündigung sind schon beantwortet.</p>
 <a class="faqb" href="index.html#fl-fragen">Zu den häufigen Fragen {I_SENDA}</a>
-<ul><li><b>E-Mail- & Live-Chat-Support</b><span>Täglich: 9:00 – 23:00 Uhr</span></li><li><b>Telefonsupport</b><span>Mo.–Fr.: 9:00 – 18:00 Uhr</span></li></ul></article>
+<ul><li><b>E-Mail-Support</b><span>Täglich: 9:00 – 23:00 Uhr</span></li><li><b>Telefonsupport</b><span>Mo.–Fr.: 9:00 – 18:00 Uhr</span></li></ul></article>
 <article class="kt2-form"><span class="tg">Support</span><h2>Wir freuen uns auf deine Nachricht</h2><p class="s">Unser Support-Team steht dir gerne zur Verfügung. Kontaktiere uns gerne über das Formular.</p>
 <form id="ktForm" novalidate><div class="two"><label>Dein Name *<input name="name" required placeholder="Max Mustermann" autocomplete="name"></label><label>Bestell-ID<input name="order" placeholder="#123456"></label></div>
 <label>Deine E-Mail-Adresse *<input name="email" type="email" required placeholder="max@mustermann.de" autocomplete="email"></label>
@@ -286,7 +285,7 @@ kontakt_main = f'''
 <label class="cb"><input type="checkbox" name="ok" required><span>Ja, ich habe die Hinweise zum <a href="datenschutz.html">Datenschutz</a> zur Kenntnis genommen und bin damit einverstanden, dass meine Angaben zur Kontaktaufnahme verarbeitet werden.</span></label>
 <button type="submit">Nachricht senden {I_SENDA}</button><p class="err" hidden>Bitte fülle alle Pflichtfelder aus und bestätige den Datenschutz-Hinweis.</p></form></article>
 </div></div></section>'''
-FORM_JS = '''<script>(function(){const f=document.getElementById('ktForm');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const er=f.querySelector('.err');if(!f.checkValidity()){er.hidden=false;f.classList.add('tried');return}er.hidden=true;const d=Object.fromEntries(new FormData(f));const sub='Kontaktanfrage'+(d.order?' · Bestellung '+d.order:'');const body='Name: '+d.name+'\\nE-Mail: '+d.email+(d.order?'\\nBestell-ID: '+d.order:'')+'\\n\\n'+d.msg;location.href='mailto:support@dein-push.de?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)});document.querySelectorAll('.kc.chat .kbtn').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))})();</script>'''
+FORM_JS = '''<script>(function(){const f=document.getElementById('ktForm');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const er=f.querySelector('.err');if(!f.checkValidity()){er.hidden=false;f.classList.add('tried');return}er.hidden=true;const d=Object.fromEntries(new FormData(f));const sub='Kontaktanfrage'+(d.order?' · Bestellung '+d.order:'');const body='Name: '+d.name+'\\nE-Mail: '+d.email+(d.order?'\\nBestell-ID: '+d.order:'')+'\\n\\n'+d.msg;location.href='mailto:support@dein-push.de?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)})})();</script>'''
 html = page('Kontakt | DeinPush – Vorschau', kontakt_main).replace('</body>', FORM_JS + '</body>')
 open(R + 'kontakt.html', 'w').write(html)
 open(R + 'themes/dp-sub.css', 'w').write('/* Unterseiten Preise und Kontakt, erzeugt von tools/unterseiten.py */\n' + CSS)
