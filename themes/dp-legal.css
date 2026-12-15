@@ -3,7 +3,7 @@
 .legal-hero{padding:64px 0 34px;text-align:center;background:var(--sec-grad),#fff}
 .legal-hero h1{margin:16px 0 0;font:900 clamp(32px,4.4vw,52px)/1.08 var(--font);letter-spacing:-.02em;color:var(--brand-navy)}
 .legal-hero p{margin:12px 0 0;font:600 17px/1.5 var(--font);color:var(--muted)}
-.legal-wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1120px;margin:0 auto;padding:0 0 110px;align-items:start}
+.legal-wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;max-width:1260px;margin:0 auto;padding:0 0 110px;align-items:start}
 .legal-nav{position:sticky;top:88px;padding:10px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E6E9F1}
 .legal-nav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;font:700 14.5px/1.2 var(--font);color:var(--brand-navy);text-decoration:none}
 .legal-nav a i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:#F3F5F9;color:var(--muted)}.legal-nav a i svg{width:16px;height:16px}
