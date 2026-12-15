@@ -52,7 +52,7 @@ export default {
   // daher hier auf die Plattform-Auswahl der Live-Seite. Beim Einbau in Next: data-destination → landingNavigate.
   ctaHref: 'https://deinpush.de/start#fl-plattform',
   tileHref: 'https://deinpush.de/start#fl-plattform',
-  hero: { ...base.hero, h1a: 'Dein KI-Arbeitsplatz für', h1b: 'Content, Planung und Analyse', checks: FEATURES, trustHtml: '<span class="tbar"><span class="ti"><i class="ldot"></i>Aktiv in 50+ Ländern</span><i class="tdv"></i><span class="ti"><span class="tav s"><img src="people/lena.webp" alt=""><img src="people/jonas.webp" alt=""><img src="people/sophie.webp" alt=""></span>25.000+ Creator</span></span>',
+  hero: { ...base.hero, h1a: 'Dein KI-Arbeitsplatz für', h1b: 'Content, Planung und Analyse', checks: FEATURES, trustHtml: '<span class="tbar"><span class="ti"><i class="ldot"></i>Aktiv in 20+ Ländern</span><i class="tdv"></i><span class="ti"><span class="tav s"><img src="people/lena.webp" alt=""><img src="people/jonas.webp" alt=""><img src="people/sophie.webp" alt=""></span>48.000+ Creator</span></span>',
     tilesSub: '👉 Wähle dein Netzwerk, verbinde dein Profil und die KI analysiert deine Nische.', tileCta: 'Verbinden' },
   rating: { ...base.rating, score: '', label: '', people: 'Für Creator, Coaches und kleine Marken' },
   text: { ...base.text, words: { ...(base.text.words || {}), you: '' },
