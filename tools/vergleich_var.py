@@ -14,7 +14,7 @@ def where(r):
     if len(inc) == 1: return f'Nur in {inc[0]} enthalten.'
     return f'In {" und ".join(inc)} enthalten.'
 def head(cls_btn=True, sticky=False):
-    cells = ''.join(f'''<div class="h{' top' if p.get('top') else ''}">{'<span class="bdg">Beliebt</span>' if p.get('top') else ''}<b>{p['n']}</b><span class="pr"><em>{p['m'][0]} €</em>/Monat</span>{f'<a href="{LP}">Starten</a>' if cls_btn else ''}</div>''' for p in PL)
+    cells = ''.join(f'''<div class="h{' top' if p.get('top') else ''}">{'<span class="bdg">Beliebt</span>' if p.get('top') else ''}<b>{p['n']}</b><span class="pr"><em data-m="{p['m'][0]} €" data-y="{p['y'][0]} €">{p['m'][0]} €</em>/Monat</span>{f'<a href="{LP}">Starten</a>' if cls_btn else ''}</div>''' for p in PL)
     return f'<div class="vh{" st" if sticky else ""}"><div class="h0"><b>Pläne vergleichen</b><span>Alle Preise inkl. MwSt.</span></div>{cells}</div>'
 def val(v, mode):
     if v == YES:
@@ -48,7 +48,7 @@ CSS = '''
 .vt2{max-width:1260px;margin:0 auto;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #E6E9F1;text-align:left;--cols:1.45fr repeat(3,1fr)}
 .vt2 .vh,.vt2 .vr{display:grid;grid-template-columns:var(--cols);align-items:center}
 .vt2 .vh{padding:8px 0;border-radius:20px 20px 0 0;background:#fff}
-.vt2 .vh.st{position:sticky;top:72px;z-index:5;box-shadow:0 1px 0 #EEF1F6,0 12px 20px -18px rgba(0,16,75,.35)}
+.vt2 .vh.st{position:sticky;top:72px;z-index:5;box-shadow:0 1px 0 #E6E9F1}
 .vt2 .h0{padding:18px 22px}.vt2 .h0 b{display:block;font:900 20px/1.2 var(--font);color:var(--brand-navy)}.vt2 .h0 span{display:block;margin-top:6px;font:500 13px/1 var(--font);color:var(--muted)}
 .vt2 .h{position:relative;padding:18px 14px;text-align:center}
 .vt2 .h b{display:block;font:800 17px/1 var(--font);color:var(--brand-navy)}

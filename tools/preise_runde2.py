@@ -319,10 +319,12 @@ pr = open(R + 'preise.html').read()
 a = pr.find('<div class="bill-sw"'); b = pr.find('<div class="guar">')
 pr = pr[:a] + '<div class="p1 c-c pl-live">' + p1_cards() + '</div>\n' + pr[b:]
 pr = re.sub(r"<script>\(function\(\)\{const sw=document\.querySelector\('\.bill-sw'\).*?</script>", '', pr, flags=re.S)
-pr = pr.replace('</body>', LIVE_JS + '</body>')
+a = pr.find('<div class="cmp">'); b = pr.find('</div></section>', a)
+pr = pr[:a] + VV.table('t7', 'lin', tip=True, sticky=True).replace('<div class="cmpw">', '<div class="cmpw cmp-live">', 1) + pr[b:]
+pr = pr.replace('</body>', LIVE_JS.replace("document.querySelectorAll('.pl-live [data-m][data-y]')", "document.querySelectorAll('.pl-live [data-m][data-y],.cmpw.cmp-live [data-m][data-y]')") + '</body>')
 pr = pr.replace('<link rel="stylesheet" href="themes/dp-sub.css">', '<link rel="stylesheet" href="themes/dp-sub.css"><link rel="stylesheet" href="themes/dp-p1.css">', 1)
 open(R + 'preise.html', 'w').write(pr)
 _css = open(os.path.join(os.path.dirname(__file__), 'preise_runde2.css')).read()
 _keep = [l for l in _css.split('\n') if l.startswith(('.sw2', '.p1', '.ico')) and not l.startswith('.p1g,')]
-open(R + 'themes/dp-p1.css', 'w').write('/* Tarif-Karten P1·c, erzeugt von tools/preise_runde2.py */\n' + '\n'.join(_keep) + '\n.pl-live ul{margin:0;padding:0;list-style:none}.pl-live *{box-sizing:border-box}.pl-live{margin-top:30px}.pl-live .p1g{max-width:1260px;text-align:left}\n@media(max-width:900px){.pl-live .p1g{grid-template-columns:1fr;max-width:480px}}\n')
+open(R + 'themes/dp-p1.css', 'w').write('/* Tarif-Karten P1·c, erzeugt von tools/preise_runde2.py */\n' + '\n'.join(_keep) + '\n' + VV.CSS + '\n.cmpw.cmp-live{margin-top:34px;padding:0}\n.pl-live ul{margin:0;padding:0;list-style:none}.pl-live *{box-sizing:border-box}.pl-live{margin-top:30px}.pl-live .p1g{max-width:1260px;text-align:left}\n@media(max-width:900px){.pl-live .p1g{grid-template-columns:1fr;max-width:480px}}\n')
 print('ok preise.html mit P1·c')
