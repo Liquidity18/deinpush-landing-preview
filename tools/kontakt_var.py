@@ -47,3 +47,42 @@ CSS = '''
 .kv6 .kb{align-items:stretch;text-align:left;padding:30px 30px 28px}.kv6 .tg{align-self:flex-start}.kv6 h2{margin-top:14px}.kv6 .kb>p:not(.hrs){margin-bottom:10px}
 @media(max-width:900px){.kv2,.kv3,.kv5,.kv4 .top{grid-template-columns:1fr}}
 '''
+
+def zrow(kind, ic, small, big, href, hrs, act):
+    CL_ = CL
+    if kind == 'z2':
+        return f'<a class="zr z2" href="{href}"><i>{ic}</i><span class="m"><small>{small}</small><b>{big}</b></span><em>{CL_}{hrs}</em></a>'
+    if kind == 'z3':
+        return f'<a class="zr z3" href="{href}"><i>{ic}</i><small>{small}</small><b>{big}</b><em>{CL_}{hrs}</em></a>'
+    if kind == 'z4':
+        return f'<div class="zr z4"><i>{ic}</i><span class="m"><small>{small}</small><b>{big}</b><em>{CL_}{hrs}</em></span><a class="go" href="{href}">{act}</a></div>'
+    if kind == 'z5':
+        return f'<a class="zr z5" href="{href}"><i>{ic}</i><b>{big}</b><em>{hrs}</em></a>'
+    if kind == 'z6':
+        return f'<a class="zr z6" href="{href}"><span class="m"><small><i>{ic}</i>{small}</small><b>{big}</b><em>{CL_}{hrs}</em></span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span></a>'
+def zvariants():
+    out = []
+    for k, t in (('z2', 'Nummer groß links, Zeiten als graue Plakette rechts'), ('z3', 'Zwei Kacheln nebeneinander, alles mittig gestapelt'),
+                 ('z4', 'Mit eigenem Button rechts: „Anrufen“ / „E-Mail schreiben“'), ('z5', 'Kompakte Zeile: Icon, Nummer, Zeiten in einer Zeile'),
+                 ('z6', 'Ohne großes Icon-Feld: kleines Icon beim Label, rechts runder Pfeil-Button')):
+        rows = zrow(k, IP, 'Telefon', P[0], 'tel:' + P[1], 'Mo.–Fr.: 9:00 – 18:00 Uhr', 'Anrufen') + zrow(k, IM, 'E-Mail', M, 'mailto:' + M, 'Täglich: 9:00 – 23:00 Uhr', 'E-Mail schreiben')
+        out.append((k.upper(), t, f'<div class="zbox"><div class="zcard"><span class="tg">Direkt erreichen</span><h2>Ruf an oder schreib uns</h2><p>Unser Team ist persönlich für dich da und kümmert sich zeitnah um dein Anliegen.</p><div class="zl {k}l">{rows}</div></div></div>'))
+    return out
+CSS += """
+.zbox{max-width:560px;margin:0 auto}.zcard{padding:30px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #E6E9F1;text-align:center}
+.zcard h2{margin:14px 0 0;font:900 28px/1.15 var(--font);color:var(--brand-navy)}.zcard>p{margin:12px 0 18px;font:500 15.5px/1.6 var(--font);color:#3D4566}
+.zl{display:grid;gap:12px;text-align:left}.zl.z3l{grid-template-columns:1fr 1fr}
+.zr{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E6E9F1;text-decoration:none;color:var(--brand-navy)}
+a.zr:hover{box-shadow:0 0 0 2px var(--brand-blue)}
+.zr i{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:8px;background:var(--brand-blue);color:#fff}.zr i svg{width:24px;height:24px}
+.zr small{display:block;font:700 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.zr b{display:block;font:800 19px/1.2 var(--font);word-break:break-all}.zr em{display:flex;align-items:center;gap:5px;font:600 12.5px/1.2 var(--font);font-style:normal;color:var(--muted)}.zr em svg{width:13px;height:13px;flex:none}
+.zr .m{flex:1;min-width:0}.zr .m b{margin-top:6px}
+.z2 em{flex:none;padding:7px 10px;border-radius:8px;background:#F3F5F9}
+.z3{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:22px 14px}.z3 b{font-size:16.5px}.z3 em{justify-content:center}
+.z4 .m em{margin-top:6px}.z4 .go{flex:none;display:flex;align-items:center;height:42px;padding:0 16px;border-radius:8px;background:var(--brand-blue);color:#fff;font:800 14px/1 var(--font);text-decoration:none}
+.z5{padding:12px 14px}.z5 i{width:38px;height:38px}.z5 i svg{width:19px;height:19px}.z5 b{flex:1;font-size:17px}.z5 em{flex:none}
+.z6 small{display:flex;align-items:center;gap:7px}.z6 small i{width:22px;height:22px;border-radius:6px;background:var(--brand-sky);color:var(--brand-blue)}.z6 small i svg{width:13px;height:13px}
+.z6 .m em{margin-top:6px}.z6 .ar{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:8px;background:var(--brand-blue);color:#fff}.z6 .ar svg{width:18px;height:18px}
+@media(max-width:560px){.zl.z3l{grid-template-columns:1fr}.z2,.z4{flex-wrap:wrap}}
+"""

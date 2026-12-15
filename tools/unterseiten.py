@@ -133,7 +133,7 @@ CSS = '''
 .plan li i{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:#E6F6EC;color:#16A34A}.plan li i svg{width:11px;height:11px}
 .guar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font:600 14px/1 var(--font);color:var(--muted)}
 .guar span{display:inline-flex;align-items:center;gap:7px}.guar svg{width:17px;height:17px;color:#16A34A}
-.cmp-sec{padding:96px 0 40px}
+.cmp-sec{padding:96px 0 40px;background:var(--sec-grad),#fff}
 .cmp-sec .head{text-align:center}
 .cmp-sec h2{margin-top:14px}
 .cmp{max-width:1260px;margin:34px auto 0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E6E9F1;overflow:hidden;text-align:left}
@@ -224,7 +224,7 @@ CSS = '''
 .kv-row b{display:block;margin-top:6px;font:800 19px/1.2 var(--font);color:var(--brand-navy);word-break:break-all}
 .kv-row em{display:flex;align-items:center;gap:5px;margin-top:6px;font:600 12.5px/1 var(--font);font-style:normal;color:var(--muted)}.kv-row em svg{width:13px;height:13px}
 .kv-row .ch{flex:none;width:18px;height:18px;color:var(--brand-blue)}
-.kc.kv6 .kb{align-items:stretch;text-align:left;padding:30px 30px 28px}.kc.kv6 .tg{align-self:flex-start;padding:6px 10px;border-radius:7px;background:var(--brand-sky);color:var(--brand-blue);font:800 13px/1 var(--font)}.kc.kv6 h2{margin-top:14px}.kc.kv6 .kb>p{flex:none;margin-bottom:10px}
+.kc.kv6 .kb{align-items:stretch;text-align:center;padding:30px 30px 28px}.kc.kv6 .tg{align-self:center;padding:6px 10px;border-radius:7px;background:var(--brand-sky);color:var(--brand-blue);font:800 13px/1 var(--font)}.kc.kv6 h2{margin-top:14px}.kc.kv6 .kb>p{flex:none;margin-bottom:10px}
 @media(max-width:960px){.kt2-grid,.kt2-row{grid-template-columns:1fr}.kt2-grid{max-width:520px}}
 @media(max-width:560px){.kt2{padding:52px 0 24px}.kt2-form .two{grid-template-columns:1fr}.kt2-info,.kt2-form{padding:26px 20px}}
 @media(max-width:960px){.plans{grid-template-columns:1fr;max-width:480px;gap:30px}.cr{grid-template-columns:1.2fr repeat(3,1fr)}.cr>span{padding:12px 8px;font-size:13px}.cr.ch em{font-size:18px}.cr.ch a{font-size:11.5px;height:34px}}

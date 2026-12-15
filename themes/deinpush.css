@@ -304,3 +304,8 @@
 /* Kopfzeilen-Button: breiter, mit Pfeil */
 header .btn.hcta{gap:8px;min-width:176px;padding:0 22px 0 26px}header .btn.hcta svg{width:17px;height:17px;flex:none}
 @media(max-width:640px){header .btn.hcta{min-width:0;padding:0 14px 0 18px}}
+
+/* Einheitliche Ecken wie der Button im CTA-Banner (8px) */
+html body .btn,html body .cf-btn,html body .p1c .b,html body .cr.ch a,html body .kt2-form button,html body .kbtn,html body .faqb,html body .wd-form button,html body .vt2 .h a,html body .pbtn{border-radius:8px}
+html body .kt2-form input:not([type=checkbox]),html body .kt2-form textarea,html body .wd-form input,html body .wd-form textarea{border-radius:8px}
+html body .kv-row>i,html body .p1c .nm .pi,html body .ico,html body .rk .pi{border-radius:8px}

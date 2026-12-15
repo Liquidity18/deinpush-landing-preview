@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import unterseiten as U
 import runde3_extra as X
 import kontakt_var as KV
+import vergleich_var as VV
 
 R = U.R
 SP, CK, ARR, MAIL, COPY, EXT, SHIELD = U.SP, U.CK, U.ARR, U.MAIL, U.COPY, U.EXT, U.SHIELD
@@ -228,7 +229,7 @@ def k14():
     return f'''<div class="k14"><div class="card"><div class="l"><span class="pill dk">{SP}Kontakt</span><h2>Eine Frage? <span>Wir helfen gern.</span></h2>
 <p>{LEAD}</p></div><div class="r"><small>Support-E-Mail</small><b>{MA}</b>{cbtn()}<a class="op" href="mailto:{MA}">{EXT}Im Mail-Programm öffnen</a></div></div></div>'''
 
-CSS = open(os.path.join(os.path.dirname(__file__), 'preise_runde2.css')).read() + X.CSS + KV.CSS
+CSS = open(os.path.join(os.path.dirname(__file__), 'preise_runde2.css')).read() + X.CSS + KV.CSS + VV.CSS
 JS = '''<script>(function(){
 document.querySelectorAll('.sw2').forEach(sw=>sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,f=sw.closest('.vframe');sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sw.classList.toggle('y',k==='y');f.querySelectorAll('[data-m][data-y]').forEach(el=>{el.textContent=el.dataset[k]})}));
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.copy,s=b.querySelector('span');try{await navigator.clipboard.writeText(v)}catch(e){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}b.classList.add('done');s.textContent='Kopiert';setTimeout(()=>{b.classList.remove('done');s.textContent=s.dataset.l},1800)}));
@@ -266,6 +267,8 @@ def cmpv(cls):
     t = U.cmp_table().replace('<div class="cmp">', f'<div class="cmp {cls}">', 1)
     return f'<div class="cmpw">{t}</div>'
 SECTIONS = [
+    ('Kontakt · Telefon- und E-Mail-Zeile', 'Andere Anordnungen der beiden Kontakt-Zeilen in der Karte „Direkt erreichen“. Ecken überall 8 px wie im CTA-Banner.', [(k, t, h, 'g') for k, t, h in KV.zvariants()]),
+    ('Preise · Pläne vergleichen, Runde 2', 'Neue Ideen nach Linear, Notion & Co. Auf voller Rasterbreite. V7 und V12: beim Scrollen bleibt der Kopf oben.', [(k, t, h, 'g wide ' + c) for k, t, h, c in VV.variants()]),
     ('Preise · Karten wie Umschalter T1', 'Starter und Pro in Dunkelblau 5 % mit feiner Linie, die obere Karte weiß. Umschalter schon T1.', [('P1·g', 'neu', p1('c-g'), 'g')]),
     ('Kontakt · Karte und Formular', 'Andere Anordnungen für den Bereich unter „Kontaktiere uns!“. Hintergrund wie auf der Seite.', [(k, t, h, 'kvf') for k, t, h in KV.variants()]),
     ('Preise · Abzeichen „Am beliebtesten“', 'Mit gefülltem Icon, in unserer Schrift.', [('B', 'Vier Möglichkeiten', badge_row(), 'g')]),
@@ -303,7 +306,7 @@ body = ''.join(f'<section class="vsec"><h2>{t}</h2><p class="d">{d}</p>' + ''.jo
 head = U.head.replace('</head>', f'<link rel="stylesheet" href="themes/dp-sub.css"><link rel="stylesheet" href="shared/variants.css"><style>.pill svg{{width:15px;height:16px}}{CSS}</style></head>')
 head = re.sub(r'<title>[^<]*</title>', '<title>DeinPush – Preise und Kontakt, Runde 2</title>', head)
 html = head + U.body_tag + f'''<div class="vhead"><h1>Preise und Kontakt · Runde 2</h1><p>10 neue Varianten für die Tarif-Karten und 10 für die Kontaktseite. Die erste Runde bleibt unter <a href="unterseiten-varianten.html">Runde 1</a>.</p>
-<nav><a href="preise.html">Preise</a><a href="kontakt.html">Kontakt</a><a href="unterseiten-varianten.html">Runde 1</a><a href="index.html">Startseite</a></nav></div>{body}<div style="height:80px"></div>{JS}</body></html>'''
+<nav><a href="preise.html">Preise</a><a href="kontakt.html">Kontakt</a><a href="unterseiten-varianten.html">Runde 1</a><a href="index.html">Startseite</a></nav></div>{body}<div style="height:80px"></div>{JS}{VV.JS}</body></html>'''
 open(R + 'preise-kontakt-runde-2.html', 'w').write(html)
 print('ok runde 2')
 
