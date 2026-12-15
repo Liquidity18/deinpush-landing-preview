@@ -311,4 +311,5 @@ html body .kt2-form input:not([type=checkbox]),html body .kt2-form textarea,html
 html body .kv-row>i,html body .p1c .nm .pi,html body .ico,html body .rk .pi{border-radius:8px}
 
 /* Hinweis unter den Start-Buttons */
-.cta-note{margin:12px 0 0;font:600 14px/1.4 var(--font);color:var(--muted);text-align:center}.cf .cta-note{flex-basis:100%;margin:12px 0 4px;color:#AEB7CF}
+.cta-note{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;padding:0;list-style:none}.cta-note li{display:inline-flex;align-items:center;gap:7px;font:500 14px/1 var(--font);color:var(--muted)}.cta-note svg{width:16px;height:16px;flex:none;color:var(--brand-blue)}
+.cf .cta-note{margin:14px 0 0}.cf .cta-note li{color:rgba(255,255,255,.75)}.cf .cta-note svg{color:#5EA2FF}
