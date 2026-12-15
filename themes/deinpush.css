@@ -280,3 +280,12 @@
 @media(min-width:1001px){.ftv .f1 .main{grid-template-columns:1.5fr repeat(3,1fr)}}
 /* Darum: alle sechs Bilder sind jetzt UI-Ausschnitte im gleichen Stil, randlos */
 #fl-warum .card .art>img{padding:0;object-fit:cover;width:100%;height:100%}
+/* Footer: Sprach-/Währungsmenü nicht abschneiden, nach oben öffnen */
+.ftv footer.f1{overflow:visible}
+.ftv .dd.dn .ddm{top:auto;bottom:calc(100% + 8px);transform:translateY(6px)}.ftv .dd.dn.open .ddm{transform:none}
+/* Abschluss-Block: Häkchen statt Trennstriche */
+.cf .cf-ck.chk{gap:8px 26px;margin-top:18px}.cf .cf-ck.chk li{font:700 14px/1 var(--font);color:rgba(255,255,255,.9)}.cf .cf-ck.chk svg{width:16px;height:16px;color:#5EA2FF}
+/* Bilder sind Illustrationen: keine Klicks, kein Fokus */
+.mock .ui,.why .art.wa{pointer-events:none;user-select:none}
+/* Währungsmenü: nur Kürzel und Häkchen, ohne Beschreibung rechts */
+.ddm a small{display:none}

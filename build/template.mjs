@@ -91,7 +91,7 @@ export function cfFrame(f, annot = '') {
     : `<circle class="dg" cx="${x}" cy="${y}" r="12"/><circle class="dt" cx="${x}" cy="${y}" r="6"/>`).join('');
   const ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
   return `<div class="cf"><svg class="cf-bg" viewBox="68 44 1320 476" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cfg" x1="0" y1="44" x2="0" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="cfa" x1="0" y1="97" x2="0" y2="526" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${lines}<path d="${CF_AREA}" fill="url(#cfa)" fill-opacity=".1" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/>${dots}${annot}</svg>
-<div class="cf-in">${f.noIcon ? '' : '<span class="cf-ic"><i></i><i></i><i></i><img src="cta-icon.svg" alt=""></span>'}<h2>${f.h2}</h2><p>${f.sub}</p><div class="cf-act"><a class="cf-btn" href="#start">${f.cta} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><ul class="cf-ck${f.plain ? ' plain' : ''}">${(f.checks||[]).map(c => `<li>${f.plain ? '' : ck}${c}</li>`).join('')}</ul></div></div></div>`;
+<div class="cf-in">${f.noIcon ? '' : '<span class="cf-ic"><i></i><i></i><i></i><img src="cta-icon.svg" alt=""></span>'}<h2>${f.h2}</h2><p>${f.sub}</p><div class="cf-act"><a class="cf-btn" href="#start">${f.cta} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><ul class="cf-ck${f.plain ? ' plain' : ' chk'}">${(f.checks||[]).map(c => `<li>${f.plain ? '' : ck}${c}</li>`).join('')}</ul></div></div></div>`;
 }
 
 export function render(b) {
@@ -181,13 +181,13 @@ ${b.text.lines.map((t) => `   <p data-t="${esc(t)}"></p>`).join('\n')}
   </div>
   ${b.steps.icons ? `<div class="sc">
 ${S.map((s, k) => `   <div class="sc-row reveal">
-    <div class="mock"><div class="art"><div class="ui">${s.m && s.m.html ? s.m.html : mock(k, s.m, R)}</div></div></div>
+    <div class="mock" aria-hidden="true"><div class="art"><div class="ui">${s.m && s.m.html ? s.m.html : mock(k, s.m, R)}</div></div></div>
     <div class="sc-tx"><span class="sc-ic">${b.steps.icons[k]}</span><span class="sn-lb">${b.steps.label} 0${k + 1} <em>/ 0${S.length}</em></span><h3>${s.h3}</h3><p>${s.p}</p></div>
    </div>`).join('\n')}
   </div>` : `<div class="steps">
 ${S.map((s, k) => `   <div class="step reveal">
     <div class="txt"><span class="num">${ic.stepCheck}${b.steps.label} 0${k + 1}</span><h3>${s.h3}</h3><p>${s.p}</p></div>
-    <div class="mock"><div class="art"><div class="ui">${s.m && s.m.html ? s.m.html : mock(k, s.m, R)}</div></div></div>
+    <div class="mock" aria-hidden="true"><div class="art"><div class="ui">${s.m && s.m.html ? s.m.html : mock(k, s.m, R)}</div></div></div>
    </div>`).join('\n')}
   </div>`}
  </div>
@@ -301,7 +301,7 @@ ${b.head || ''}
 ${b.announce ? b.announce.html : ''}
 <header>
  <div class="bar">
-  <a class="logo" href="#"><img src="${u(b.logo.src)}" alt="${b.name}" width="${b.logo.w}" height="${b.logo.h}"></a>
+  <a class="logo" href="#start"><img src="${u(b.logo.src)}" alt="${b.name}" width="${b.logo.w}" height="${b.logo.h}"></a>
   <nav>
 ${b.nav.map(([t, h]) => `   <a href="${h}">${t}</a>`).join('\n')}
   </nav>
