@@ -192,7 +192,8 @@ CSS = '''
 .ill.ch .m{display:flex;align-items:center;gap:8px}.ill.ch .m.r{justify-content:flex-end}
 .ill.ch .m>span:not(.lm){padding:8px 12px;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(0,16,75,.08);font:600 12.5px/1.2 var(--font);color:var(--brand-navy)}
 .ill.ch .m.r>span{background:var(--brand-blue);color:#fff}
-.kt2-row{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;max-width:1260px;margin:24px auto 0;align-items:start}
+.kt2-row{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;max-width:1260px;margin:48px auto 0;align-items:start}
+.kc.one .kb>p:not(.hrs){flex:none}.kc.one .kbtn+.hrs+.kbtn{margin-top:18px}.kc.one .kb{padding-bottom:22px}
 .kt2-info,.kt2-form{padding:34px 38px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #E6E9F1}
 .kt2-info{text-align:center}
 .kt2-info h2,.kt2-form h2{margin:0;font:900 clamp(24px,2.4vw,32px)/1.2 var(--font);color:var(--brand-navy)}
@@ -270,14 +271,10 @@ def kcard(ill, t, d, href, ic, lab, hours, cls=''):
 kontakt_main = f'''
 <section class="kt2" id="kontakt"><div class="wrap">
 <div class="kt2-hd"><h1><span class="hl">Kontaktiere</span> uns!</h1><p>Du hast Fragen zu DeinPush oder Probleme mit deinem Konto?<br>Unser Team steht dir gerne zur Verfügung.</p></div>
-<div class="kt2-grid">
-{kcard(ILL_PHONE, 'Telefonsupport', 'Unser Telefonsupport steht dir für direkte und persönliche Unterstützung zur Verfügung. Bei dringenden Fragen oder Problemen erreichst du uns.', 'tel:'+PHONE[1], I_PHONE, PHONE[0], 'Mo.–Fr.: 9:00 – 18:00 Uhr')}
-{kcard(ILL_MAIL, 'E-Mail-Support', 'Unser E-Mail-Support ist täglich für dich da. Schicke uns deine Anfrage, und wir werden schnell und effizient antworten. Dein Anliegen wird zeitnah bearbeitet.', 'mailto:'+MAILADR, I_MAILF, MAILADR, 'Täglich: 9:00 – 23:00 Uhr')}
-</div>
 <div class="kt2-row">
-<article class="kt2-info"><h2><span class="hl">Schnelle Antwort?</span><br>Schau in die FAQ.</h2><p>Viele Fragen zu Plänen, Einrichtung und Kündigung sind schon beantwortet.</p>
-<a class="faqb" href="index.html#fl-fragen">Zu den häufigen Fragen {I_SENDA}</a>
-<ul><li><b>E-Mail-Support</b><span>Täglich: 9:00 – 23:00 Uhr</span></li><li><b>Telefonsupport</b><span>Mo.–Fr.: 9:00 – 18:00 Uhr</span></li></ul></article>
+<article class="kc one">{ILL_PHONE}<div class="kb"><h2>Direkt erreichen</h2><p>Ruf uns an oder schreib uns eine E-Mail – unser Team ist persönlich für dich da und kümmert sich zeitnah um dein Anliegen.</p>
+<a class="kbtn" href="tel:{PHONE[1]}">{I_PHONE}<span>{PHONE[0]}</span></a><p class="hrs">{I_CLOCK}Telefon: Mo.–Fr.: 9:00 – 18:00 Uhr</p>
+<a class="kbtn" href="mailto:{MAILADR}">{I_MAILF}<span>{MAILADR}</span></a><p class="hrs">{I_CLOCK}E-Mail: Täglich: 9:00 – 23:00 Uhr</p></div></article>
 <article class="kt2-form"><span class="tg">Support</span><h2>Wir freuen uns auf deine Nachricht</h2><p class="s">Unser Support-Team steht dir gerne zur Verfügung. Kontaktiere uns gerne über das Formular.</p>
 <form id="ktForm" novalidate><div class="two"><label>Dein Name *<input name="name" required placeholder="Max Mustermann" autocomplete="name"></label><label>Bestell-ID<input name="order" placeholder="#123456"></label></div>
 <label>Deine E-Mail-Adresse *<input name="email" type="email" required placeholder="max@mustermann.de" autocomplete="email"></label>
