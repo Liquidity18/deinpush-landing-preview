@@ -54,14 +54,14 @@ SHORT = {'starter': ['Aktivierung innerhalb von 24 Stunden', 'Auswertung in Echt
          'plus': PL[1]['f'][:6], 'pro': PL[2]['f'][1:7]}
 
 # ---------- P1 · Stil wie Vorlage ----------
-def p1():
+def p1(mod=''):
     cards = ''
     for p in PL:
         feats = ''.join(f'<li><i>{ficon(x)}</i><span>{fnum(x)}</span></li>' for x in SHORT[p['k']])
         cards += f'''<article class="p1c{' dk' if p.get('top') else ''}"><div class="top"><div class="nm"><b>{p['n']}</b>{'<span class="tag">Am beliebtesten</span>' if p.get('top') else ''}</div><p>{p['d']}</p></div>
 <div class="body"><div class="pr">{price(p)}<span class="per">/Monat</span><s>{p['old']} €</s></div><p class="sub">{day(p)} · {bill(p)}</p>
 <a class="b" href="{LP}">Jetzt starten</a><hr><p class="mono">{p['inc'].rstrip(':').upper()}:</p><ul>{feats}</ul></div></article>'''
-    return f'''<div class="p1"><h2 class="vt">Wähle den Plan, <span>der zu dir passt</span></h2><p class="vl">30 Tage Geld-zurück-Garantie · jederzeit kündbar</p>{seg('p1s')}<div class="p1g">{cards}</div></div>'''
+    return f'''<div class="p1 {mod}"><h2 class="vt">Wähle den Plan, <span>der zu dir passt</span></h2><p class="vl">30 Tage Geld-zurück-Garantie · jederzeit kündbar</p>{seg('p1s')}<div class="p1g">{cards}</div></div>'''
 
 # ---------- P2 · Leuchtender Rahmen ----------
 def p2():
@@ -232,7 +232,16 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 
 def item(k, t, h, cls=''):
     return f'<div class="vitem"><p class="vcap"><b>{k}</b>{t}</p><div class="vframe {cls}">{h}</div></div>'
+P1V = [
+    ('P1·a', 'Weiß mit feiner Linie, die obere Karte hellblau (Markenfarbe)', 'c-a'),
+    ('P1·b', 'Körper hellblau, obere Karte weiß', 'c-b'),
+    ('P1·c', 'Ganz weiß, obere Karte grau abgesetzt (umgekehrt)', 'c-c'),
+    ('P1·d', 'Milchglas: halbtransparentes Weiß, Verlauf scheint durch', 'c-d'),
+    ('P1·e', 'Weiß, obere Karte mit zartem Blau-Verlauf', 'c-e'),
+    ('P1·f', 'Weiß mit blauer Linie oben, obere Karte weiß mit Rahmen', 'c-f'),
+]
 SECTIONS = [
+    ('Preise · P1 in anderen Farben', 'Nur die Farbe der Karten ist anders, alles andere wie P1. Plus bleibt dunkel.', [(k, t, p1(m), 'g') for k, t, m in P1V]),
     ('Preise · Tarif-Karten', 'Alle Umschalter funktionieren – Jährlich zeigt die Jahrespreise. Kopf und Vergleichstabelle bleiben wie gewählt.', [
         ('P1', 'Wie deine Vorlage: oben eine erhöhte Karte mit Name und Text, darunter Preis, runder Button, gepunktete Linie, Liste mit Icons, Plus dunkel', p1(), 'g'),
         ('P2', 'Plus mit leuchtendem Verlaufsrahmen, große Preise, „nur … € pro Tag“ in Grün', p2(), 'g'),
